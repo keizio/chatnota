@@ -1,6 +1,31 @@
 'use client';
 
 import React from 'react';
+import {
+	LineChart,
+	Line,
+	AreaChart,
+	Area,
+	XAxis,
+	YAxis,
+	CartesianGrid,
+	Tooltip,
+	ResponsiveContainer,
+	PieChart,
+	Pie,
+	Cell,
+	BarChart,
+	Bar,
+} from 'recharts'
+import {
+	DollarSign,
+	Users,
+	FileText,
+	Activity,
+	ArrowUpRight,
+	ArrowDownRight,
+} from 'lucide-react'
+import { SocialIcon, getPlatformColor, getPlatformLabel } from '@/components/icons/SocialIcons';
 
 interface SocialLead {
   id: string;
@@ -46,168 +71,454 @@ const socialLeads: SocialLead[] = [
   },
 ];
 
+const revenueData = [
+	{ month: 'Jan', revenue: 4200, invoices: 12 },
+	{ month: 'Feb', revenue: 5800, invoices: 18 },
+	{ month: 'Mar', revenue: 4900, invoices: 15 },
+	{ month: 'Apr', revenue: 7200, invoices: 22 },
+	{ month: 'May', revenue: 8100, invoices: 28 },
+	{ month: 'Jun', revenue: 9500, invoices: 32 },
+	{ month: 'Jul', revenue: 12450, invoices: 38 },
+]
+
+const leadSourceData = [
+	{ name: 'Instagram', value: 42, color: '#E1306C' },
+	{ name: 'WhatsApp', value: 35, color: '#25D366' },
+	{ name: 'Twitter', value: 23, color: '#1DA1F2' },
+]
+
+const monthlyLeadsData = [
+	{ month: 'Jan', leads: 24, converted: 8 },
+	{ month: 'Feb', leads: 32, converted: 12 },
+	{ month: 'Mar', leads: 28, converted: 10 },
+	{ month: 'Apr', leads: 45, converted: 18 },
+	{ month: 'May', leads: 52, converted: 22 },
+	{ month: 'Jun', leads: 61, converted: 28 },
+	{ month: 'Jul', leads: 58, converted: 25 },
+]
+
 export default function Dashboard() {
-  const platformIcons: Record<string, React.ReactNode> = {
-    instagram: (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 110-2.88 1.44 1.44 0 010 2.88z" />
-      </svg>
-    ),
-    whatsapp: (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.47-.148-.67.15-.23.297-.921.967-1.129 1.167-.168.199-.337.223-.634.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371 0-.57 0-.198 0-.52.075-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-5.031 1.378c-3.055 2.289-5.044 5.933-5.044 9.869 0 1.193.147 2.366.428 3.491L2 22l3.585-.897a9.875 9.875 0 004.614 1.176h.005c5.487 0 9.975-4.488 9.975-9.975 0-2.665-1.035-5.171-2.914-7.055-1.879-1.883-4.37-2.919-7.006-2.92zm7.897 17.76h.005c-.6 0-1.193-.15-1.738-.434l-.124-.067-4.804 1.266.287-4.401-.028-.045a9.926 9.926 0 01-1.512-5.228c0-5.487 4.487-9.974 9.974-9.974 2.661 0 5.147 1.029 7.021 2.904 1.875 1.876 2.905 4.362 2.905 7.021 0 5.487-4.487 9.975-9.975 9.975z" />
-      </svg>
-    ),
-    twitter: (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M23.953 4.57a10 10 0 002.856-3.215 10.007 10.007 0 01-2.857 2.859c.042-.45.038-.902 0-1.35A10.007 10.007 0 0023 4.57z" />
-        <path d="M23.953 4.57a10 10 0 01-2.825 2.834c-1.396 1.397-2.758 2.763-4.116 4.133 1.359-1.371 2.722-2.738 4.117-4.134.988-.989 1.98-1.976 2.824-2.833zM12.46 5c-4.552 0-8.666 2.127-11.357 5.364.68-.133 1.37-.195 2.069-.195 4.552 0 8.668-2.127 11.357-5.364-.68.132-1.371.194-2.069.194z" />
-        <path d="M1.103 11.364C1.035 10.91 1 10.45 1 9.98c0-4.552 2.127-8.668 5.364-11.357-.132.68-.194 1.371-.194 2.069 0 4.552 2.127 8.668 5.364 11.357.68-.132 1.371-.194 2.069-.194 4.552 0 8.668-2.127 11.357-5.364-.68.132-1.371.194-2.069.194-4.552 0-8.668 2.127-11.357 5.364-.68-.132-1.371-.194-2.069-.194z" />
-      </svg>
-    ),
-  };
 
-  const getPlatformColor = (platform: string) => {
-    switch (platform) {
-      case 'instagram':
-        return 'bg-pink-50 text-pink-600';
-      case 'whatsapp':
-        return 'bg-green-50 text-green-600';
-      case 'twitter':
-        return 'bg-blue-50 text-blue-600';
-      default:
-        return 'bg-gray-50 text-gray-600';
-    }
-  };
+  const stats = [
+		{
+			title: 'Total Revenue',
+			value: '$52,150',
+			change: '+12.5%',
+			trend: 'up',
+			icon: <DollarSign className="w-5 h-5" />,
+			color: 'text-emerald-600',
+			bgColor: 'bg-emerald-50',
+		},
+		{
+			title: 'Active Leads',
+			value: '58',
+			change: '+23%',
+			trend: 'up',
+			icon: <Users className="w-5 h-5" />,
+			color: 'text-violet-600',
+			bgColor: 'bg-violet-50',
+		},
+		{
+			title: 'Invoices Sent',
+			value: '165',
+			change: '+8.2%',
+			trend: 'up',
+			icon: <FileText className="w-5 h-5" />,
+			color: 'text-amber-600',
+			bgColor: 'bg-amber-50',
+		},
+		{
+			title: 'Conversion Rate',
+			value: '42%',
+			change: '-2.1%',
+			trend: 'down',
+			icon: <Activity className="w-5 h-5" />,
+			color: 'text-rose-600',
+			bgColor: 'bg-rose-50',
+		},
+	]
 
-  const getPlatformLabel = (platform: string) => {
-    const labels: Record<string, string> = {
-      instagram: 'IG',
-      whatsapp: 'WA',
-      twitter: 'X',
-    };
-    return labels[platform] || platform;
-  };
+	const CustomTooltip = ({ active, payload, label }: any) => {
+		if (active && payload && payload.length) {
+			return (
+				<div className="bg-white p-4 rounded-xl shadow-lg border border-gray-100">
+					<p className="font-semibold text-gray-900 mb-2">{label}</p>
+					{payload.map((entry: any, index: number) => (
+						<p key={index} className="text-sm" style={{ color: entry.color }}>
+							{entry.name}:{' '}
+							{entry.name === 'revenue'
+								? `$${entry.value.toLocaleString()}`
+								: entry.value}
+						</p>
+					))}
+				</div>
+			)
+		}
+		return null
+	}
 
   return (
-    <div className="min-h-screen bg-[#fafafa] relative">
-      {/* Main Content */}
-      <main className="p-8 relative z-10">
-        {/* Greeting Section */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-[#0f0f0f] mb-2">AI Business Assistant</h1>
-          <p className="text-sm text-gray-500">
-            Smart lead identification and invoice management powered by AI
-          </p>
-        </div>
+		<div className="min-h-screen bg-[#fafafa] relative">
+			{/* Main Content */}
+			<main className="p-8 relative z-10">
+				{/* Greeting Section */}
+				<div className="mb-8">
+					<h1 className="text-4xl font-bold text-[#0f0f0f] mb-2">
+						AI Business Assistant
+					</h1>
+					<p className="text-sm text-gray-500">
+						Smart lead identification and invoice management powered by AI
+					</p>
+				</div>
 
-        {/* Status Matrix */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {/* Awaiting Payment Card */}
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Awaiting Payment</p>
-                <p className="text-4xl font-bold text-[#0f0f0f]">$12,450</p>
-              </div>
-              <div className="w-3 h-3 rounded-full bg-[#00FFCC]"></div>
-            </div>
-            <p className="text-xs text-gray-400">
-              3 invoices pending · Last payment 5 days ago
-            </p>
-          </div>
+				{/* Stats Grid */}
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+					{stats.map((stat, index) => (
+						<div
+							key={stat.title}
+							className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group"
+							style={{ animationDelay: `${index * 100}ms` }}
+						>
+							<div className="flex items-start justify-between mb-4">
+								<div
+									className={`p-3 rounded-xl ${stat.bgColor} ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+								>
+									{stat.icon}
+								</div>
+								<div
+									className={`flex items-center gap-1 text-sm font-semibold ${
+										stat.trend === 'up' ? 'text-emerald-600' : 'text-rose-600'
+									}`}
+								>
+									{stat.trend === 'up' ? (
+										<ArrowUpRight className="w-4 h-4" />
+									) : (
+										<ArrowDownRight className="w-4 h-4" />
+									)}
+									{stat.change}
+								</div>
+							</div>
+							<p className="text-3xl font-bold text-[#0f0f0f] mb-1">
+								{stat.value}
+							</p>
+							<p className="text-sm text-gray-500">{stat.title}</p>
+						</div>
+					))}
+				</div>
 
-          {/* Draft Invoices Card */}
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Draft Invoices</p>
-                <p className="text-4xl font-bold text-[#0f0f0f]">8</p>
-              </div>
-              <div className="w-3 h-3 rounded-full bg-gray-200"></div>
-            </div>
-            <p className="text-xs text-gray-400">
-              Ready to send · Total value: $18,200
-            </p>
-          </div>
-        </div>
+				{/* Charts Row */}
+				<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+					{/* Revenue Chart */}
+					<div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+						<div className="flex items-center justify-between mb-6">
+							<div>
+								<h3 className="text-lg font-bold text-[#0f0f0f]">
+									Revenue Overview
+								</h3>
+								<p className="text-sm text-gray-500">Monthly revenue trend</p>
+							</div>
+							<div className="flex items-center gap-2">
+								<span className="flex items-center gap-2 text-sm text-gray-500">
+									<span className="w-3 h-3 rounded-full bg-[#00FFCC]"></span>
+									Revenue
+								</span>
+							</div>
+						</div>
+						<div className="h-72">
+							<ResponsiveContainer width="100%" height="100%">
+								<AreaChart
+									data={revenueData}
+									margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+								>
+									<defs>
+										<linearGradient
+											id="colorRevenue"
+											x1="0"
+											y1="0"
+											x2="0"
+											y2="1"
+										>
+											<stop offset="5%" stopColor="#00FFCC" stopOpacity={0.3} />
+											<stop offset="95%" stopColor="#00FFCC" stopOpacity={0} />
+										</linearGradient>
+									</defs>
+									<CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+									<XAxis
+										dataKey="month"
+										axisLine={false}
+										tickLine={false}
+										tick={{ fill: '#9CA3AF', fontSize: 12 }}
+									/>
+									<YAxis
+										axisLine={false}
+										tickLine={false}
+										tick={{ fill: '#9CA3AF', fontSize: 12 }}
+										tickFormatter={(value) => `$${value / 1000}k`}
+									/>
+									<Tooltip content={<CustomTooltip />} />
+									<Area
+										type="monotone"
+										dataKey="revenue"
+										stroke="#00FFCC"
+										strokeWidth={3}
+										fillOpacity={1}
+										fill="url(#colorRevenue)"
+									/>
+								</AreaChart>
+							</ResponsiveContainer>
+						</div>
+					</div>
 
-        {/* Social Intent Pipeline */}
-        <div>
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-[#0f0f0f] mb-1">Social Intent Pipeline</h2>
-            <p className="text-sm text-gray-500">
-              Recent social DMs identified as sales leads
-            </p>
-          </div>
+					{/* Lead Sources Pie Chart */}
+					<div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+						<div className="mb-6">
+							<h3 className="text-lg font-bold text-[#0f0f0f]">Lead Sources</h3>
+							<p className="text-sm text-gray-500">Distribution by platform</p>
+						</div>
+						<div className="h-48">
+							<ResponsiveContainer width="100%" height="100%">
+								<PieChart>
+									<Pie
+										data={leadSourceData}
+										cx="50%"
+										cy="50%"
+										innerRadius={50}
+										outerRadius={70}
+										paddingAngle={5}
+										dataKey="value"
+									>
+										{leadSourceData.map((entry, index) => (
+											<Cell key={`cell-${index}`} fill={entry.color} />
+										))}
+									</Pie>
+									<Tooltip />
+								</PieChart>
+							</ResponsiveContainer>
+						</div>
+						<div className="space-y-3 mt-4">
+							{leadSourceData.map((source) => (
+								<div
+									key={source.name}
+									className="flex items-center justify-between"
+								>
+									<div className="flex items-center gap-2">
+										<span
+											className="w-3 h-3 rounded-full"
+											style={{ backgroundColor: source.color }}
+										></span>
+										<span className="text-sm text-gray-600">{source.name}</span>
+									</div>
+									<span className="text-sm font-semibold text-[#0f0f0f]">
+										{source.value}%
+									</span>
+								</div>
+							))}
+						</div>
+					</div>
+				</div>
 
-          {/* Lead Items */}
-          <div className="space-y-3">
-            {socialLeads.map((lead) => (
-              <div
-                key={lead.id}
-                className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex items-center justify-between group hover:border-[#00FFCC] hover:shadow-md transition-all duration-200"
-              >
-                {/* Left Section - Platform & Lead Info */}
-                <div className="flex items-start gap-4 flex-1">
-                  {/* Platform Icon */}
-                  <div className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${getPlatformColor(lead.platform)}`}>
-                    {platformIcons[lead.platform]}
-                  </div>
+				{/* Second Charts Row */}
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+					{/* Bar Chart - Leads & Conversions */}
+					<div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+						<div className="flex items-center justify-between mb-6">
+							<div>
+								<h3 className="text-lg font-bold text-[#0f0f0f]">
+									Lead Pipeline
+								</h3>
+								<p className="text-sm text-gray-500">Leads vs Conversions</p>
+							</div>
+						</div>
+						<div className="h-64">
+							<ResponsiveContainer width="100%" height="100%">
+								<BarChart
+									data={monthlyLeadsData}
+									margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+								>
+									<CartesianGrid
+										strokeDasharray="3 3"
+										stroke="#f0f0f0"
+										vertical={false}
+									/>
+									<XAxis
+										dataKey="month"
+										axisLine={false}
+										tickLine={false}
+										tick={{ fill: '#9CA3AF', fontSize: 12 }}
+									/>
+									<YAxis
+										axisLine={false}
+										tickLine={false}
+										tick={{ fill: '#9CA3AF', fontSize: 12 }}
+									/>
+									<Tooltip content={<CustomTooltip />} />
+									<Bar
+										dataKey="leads"
+										name="Leads"
+										fill="#8B5CF6"
+										radius={[4, 4, 0, 0]}
+									/>
+									<Bar
+										dataKey="converted"
+										name="Converted"
+										fill="#00FFCC"
+										radius={[4, 4, 0, 0]}
+									/>
+								</BarChart>
+							</ResponsiveContainer>
+						</div>
+					</div>
 
-                  {/* Lead Details */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <p className="font-bold text-sm text-[#0f0f0f]">{lead.author}</p>
-                      <span className="text-xs text-gray-400">@{getPlatformLabel(lead.platform)}</span>
-                    </div>
-                    <p className="text-sm text-gray-500 mb-2 truncate">
-                      {lead.message}
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-semibold text-[#00FFCC] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
-                        {lead.intent}
-                      </span>
-                      <span className="text-xs text-gray-400">{lead.timestamp}</span>
-                    </div>
-                  </div>
-                </div>
+					{/* Line Chart - Invoice Trend */}
+					<div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+						<div className="flex items-center justify-between mb-6">
+							<div>
+								<h3 className="text-lg font-bold text-[#0f0f0f]">
+									Invoice Trend
+								</h3>
+								<p className="text-sm text-gray-500">Monthly invoice count</p>
+							</div>
+						</div>
+						<div className="h-64">
+							<ResponsiveContainer width="100%" height="100%">
+								<LineChart
+									data={revenueData}
+									margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+								>
+									<CartesianGrid
+										strokeDasharray="3 3"
+										stroke="#f0f0f0"
+										vertical={false}
+									/>
+									<XAxis
+										dataKey="month"
+										axisLine={false}
+										tickLine={false}
+										tick={{ fill: '#9CA3AF', fontSize: 12 }}
+									/>
+									<YAxis
+										axisLine={false}
+										tickLine={false}
+										tick={{ fill: '#9CA3AF', fontSize: 12 }}
+									/>
+									<Tooltip content={<CustomTooltip />} />
+									<Line
+										type="monotone"
+										dataKey="invoices"
+										stroke="#F59E0B"
+										strokeWidth={3}
+										dot={{ fill: '#F59E0B', strokeWidth: 2, r: 4 }}
+										activeDot={{ r: 6, fill: '#F59E0B' }}
+									/>
+								</LineChart>
+							</ResponsiveContainer>
+						</div>
+					</div>
+				</div>
 
-                {/* Action Button */}
-                <button className="flex-shrink-0 ml-4 whitespace-nowrap px-6 py-3 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors">
-                  Draft Invoice
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+				{/* Status Matrix */}
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+					{/* Awaiting Payment Card */}
+					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+						<div className="flex items-start justify-between mb-4">
+							<div>
+								<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
+									Awaiting Payment
+								</p>
+								<p className="text-4xl font-bold text-[#0f0f0f]">$12,450</p>
+							</div>
+							<div className="w-3 h-3 rounded-full bg-[#00FFCC]"></div>
+						</div>
+						<p className="text-xs text-gray-400">
+							3 invoices pending · Last payment 5 days ago
+						</p>
+					</div>
 
-        {/* Footer Info */}
-        <footer className="border-t border-gray-100 pt-6 mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-            <div>
-              <p className="font-semibold text-[#0f0f0f] mb-1">Active Leads</p>
-              <p className="text-gray-400">4 qualified prospects</p>
-            </div>
-            <div>
-              <p className="font-semibold text-[#0f0f0f] mb-1">Last Sync</p>
-              <p className="text-gray-400">Just now</p>
-            </div>
-            <div>
-              <p className="font-semibold text-[#0f0f0f] mb-1">Status</p>
-              <p className="text-[#00CC99] font-semibold">AI Assistant Active</p>
-            </div>
-          </div>
-        </footer>
-      </main>
+					{/* Draft Invoices Card */}
+					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+						<div className="flex items-start justify-between mb-4">
+							<div>
+								<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
+									Draft Invoices
+								</p>
+								<p className="text-4xl font-bold text-[#0f0f0f]">8</p>
+							</div>
+							<div className="w-3 h-3 rounded-full bg-gray-200"></div>
+						</div>
+						<p className="text-xs text-gray-400">
+							Ready to send · Total value: $18,200
+						</p>
+					</div>
+				</div>
 
-      {/* Floating Action Button */}
-      <button
-        className="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-[#00FFCC] text-[#0f0f0f] font-bold text-3xl flex items-center justify-center hover:bg-[#00e6b8] transition-all duration-200 active:scale-95 shadow-xl z-50"
-        aria-label="Create new invoice"
-      >
-        +
-      </button>
-    </div>
-  );
+				{/* Social Intent Pipeline */}
+				<div>
+					<div className="mb-6">
+						<h2 className="text-2xl font-bold text-[#0f0f0f] mb-1">
+							Social Intent Pipeline
+						</h2>
+						<p className="text-sm text-gray-500">
+							Recent social DMs identified as sales leads
+						</p>
+					</div>
+
+					{/* Lead Items */}
+					<div className="space-y-3">
+						{socialLeads.map((lead) => (
+							<div
+								key={lead.id}
+								className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex items-center justify-between group hover:border-[#00FFCC] hover:shadow-md transition-all duration-200"
+							>
+								{/* Left Section - Platform & Lead Info */}
+								<div className="flex items-start gap-4 flex-1">
+									{/* Platform Icon */}
+									<div
+										className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${getPlatformColor(lead.platform)}`}
+									>
+										<SocialIcon platform={lead.platform} className="w-5 h-5" />
+									</div>
+
+									{/* Lead Details */}
+									<div className="flex-1 min-w-0">
+										<div className="flex items-center gap-2 mb-1">
+											<p className="font-bold text-sm text-[#0f0f0f]">
+												{lead.author}
+											</p>
+											<span className="text-xs text-gray-400">
+												@{getPlatformLabel(lead.platform)}
+											</span>
+										</div>
+										<p className="text-sm text-gray-500 mb-2 truncate">
+											{lead.message}
+										</p>
+										<div className="flex items-center gap-3">
+											<span className="text-xs font-semibold text-[#00FFCC] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
+												{lead.intent}
+											</span>
+											<span className="text-xs text-gray-400">
+												{lead.timestamp}
+											</span>
+										</div>
+									</div>
+								</div>
+
+								{/* Action Button */}
+								<button className="flex-shrink-0 ml-4 whitespace-nowrap px-6 py-3 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors">
+									Draft Invoice
+								</button>
+							</div>
+						))}
+					</div>
+				</div>
+			</main>
+
+			{/* Floating Action Button */}
+			<button
+				className="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-[#00FFCC] text-[#0f0f0f] font-bold text-3xl flex items-center justify-center hover:bg-[#00e6b8] transition-all duration-200 active:scale-95 shadow-xl z-50"
+				aria-label="Create new invoice"
+			>
+				+
+			</button>
+		</div>
+	)
 }

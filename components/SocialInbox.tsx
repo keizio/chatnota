@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { SocialIcon } from '@/components/icons/SocialIcons';
 
 interface Message {
   id: string;
@@ -71,14 +72,6 @@ const conversations: Conversation[] = [
     ],
   },
 ];
-
-const platformIcons: Record<string, React.ReactNode> = {
-  instagram: (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 110-2.88 1.44 1.44 0 010 2.88z" />
-    </svg>
-  ),
-};
 
 const getAiTagColor = (tag: string): string => {
   if (tag === 'Purchase Intent Found') {
@@ -192,7 +185,7 @@ export default function SocialInbox() {
                 <div className="flex items-start gap-3">
                   <div className="flex-shrink-0">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
-                      {platformIcons[conversation.platform]}
+                      <SocialIcon platform={conversation.platform} className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
@@ -239,7 +232,7 @@ export default function SocialInbox() {
                 
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
-                    {platformIcons[selectedConversation.platform]}
+                    <SocialIcon platform={selectedConversation.platform} className="w-5 h-5 text-white" />
                   </div>
                   <div>
                     <p className="font-semibold text-[#0f0f0f]">{selectedConversation.username}</p>

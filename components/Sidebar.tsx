@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-type ScreenType = 'dashboard' | 'inbox' | 'analytics' | 'integrations' | 'settings';
+type ScreenType = 'dashboard' | 'inbox' | 'invoice-list' | 'integrations' | 'settings';
 
 const navItems: { id: ScreenType; label: string; href: string; icon: React.ReactNode }[] = [
   { 
@@ -31,12 +31,13 @@ const navItems: { id: ScreenType; label: string; href: string; icon: React.React
     )
   },
   { 
-    id: 'analytics', 
-    label: 'Analytics', 
-    href: '/user/analytics',
+    id: 'invoice-list', 
+    label: 'Invoices', 
+    href: '/user/invoice-list',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M18 20V10m-6 10V10m-6 10V10m6 10v-6m-6 0H6" />
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
       </svg>
     )
   },
@@ -98,9 +99,9 @@ export default function Sidebar() {
 
       {/* Sidebar */}
       <aside className={`
-        fixed top-0 left-0 z-50 h-full bg-[#0f0f0f] flex flex-col transition-transform duration-300 ease-in-out
+        fixed top-0 left-0 z-50 h-screen bg-[#0f0f0f] flex flex-col transition-transform duration-300 ease-in-out
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
-        lg:translate-x-0 lg:static lg:z-auto
+        lg:translate-x-0
         w-64
       `}>
         {/* Logo */}
