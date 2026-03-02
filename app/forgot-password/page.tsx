@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
                 We sent a password reset link to <span className="font-medium text-[#0f0f0f]">{email}</span>
               </p>
               <Link 
-                href="/" 
+                href="/login" 
                 className="inline-flex items-center justify-center w-full py-3 px-4 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors"
               >
                 Back to Sign In
@@ -126,7 +126,7 @@ export default function ForgotPasswordPage() {
 
               <div className="mt-8">
                 <Link 
-                  href="/" 
+                  href="/login" 
                   className="flex items-center justify-center gap-2 text-gray-500 hover:text-[#0f0f0f] transition-colors"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
