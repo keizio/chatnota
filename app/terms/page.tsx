@@ -19,12 +19,12 @@ export default function TermsPage() {
             <div className="flex items-center gap-4">
               <Link href="/login">
                 <Button variant="ghost" className="text-[#0f0f0f] hover:text-[#00FFCC]">
-                  Sign In
+                  Masuk
                 </Button>
               </Link>
               <Link href="/register">
                 <Button className="bg-[#00FFCC] text-[#0f0f0f] hover:bg-[#00e6b8] font-semibold">
-                  Get Started
+                  Daftar Gratis
                 </Button>
               </Link>
             </div>
@@ -144,11 +144,11 @@ export default function TermsPage() {
       <footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 border-t border-gray-100">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            © 2026 Bright Flow. All rights reserved.
+            © 2026 Bright Flow. Semua hak dilindungi.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="text-sm text-gray-500 hover:text-[#0f0f0f]">Privacy Policy</Link>
-            <Link href="/terms" className="text-sm text-[#0f0f0f] font-medium">Terms of Service</Link>
+            <Link href="/privacy" className="text-sm text-gray-500 hover:text-[#0f0f0f]">Kebijakan Privasi</Link>
+            <Link href="/terms" className="text-sm text-[#0f0f0f] font-medium">Ketentuan Layanan</Link>
           </div>
         </div>
       </footer>

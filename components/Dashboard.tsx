@@ -41,33 +41,33 @@ const socialLeads: SocialLead[] = [
     id: '1',
     platform: 'instagram',
     author: 'Sarah Chen',
-    message: 'Your product looks perfect for our startup needs',
-    timestamp: '2 min ago',
-    intent: 'High-intent inquiry',
+    message: 'Produk Anda terlihat sempurna untuk kebutuhan startup kami',
+    timestamp: '2 menit lalu',
+    intent: 'Minat tinggi',
   },
   {
     id: '2',
     platform: 'whatsapp',
     author: 'Marcus Rodriguez',
-    message: 'How much for a 3-month contract?',
-    timestamp: '15 min ago',
-    intent: 'Pricing request',
+    message: 'Berapa biaya untuk kontrak 3 bulan?',
+    timestamp: '15 menit lalu',
+    intent: 'Permintaan harga',
   },
   {
     id: '3',
     platform: 'twitter',
     author: 'Alex Kumar',
-    message: '@company your solution would solve our workflow issues',
-    timestamp: '47 min ago',
-    intent: 'Problem match',
+    message: '@company solusi Anda akan menyelesaikan masalah alur kerja kami',
+    timestamp: '47 menit lalu',
+    intent: 'Cocok dengan masalah',
   },
   {
     id: '4',
     platform: 'instagram',
     author: 'Jordan Blake',
-    message: 'Is this available for enterprise use?',
-    timestamp: '1h ago',
-    intent: 'Enterprise inquiry',
+    message: 'Apakah ini tersedia untuk penggunaan enterprise?',
+    timestamp: '1 jam lalu',
+    intent: 'Permintaan enterprise',
   },
 ];
 
@@ -101,7 +101,7 @@ export default function Dashboard() {
 
   const stats = [
 		{
-			title: 'Total Revenue',
+			title: 'Total Pendapatan',
 			value: '$52,150',
 			change: '+12.5%',
 			trend: 'up',
@@ -110,7 +110,7 @@ export default function Dashboard() {
 			bgColor: 'bg-emerald-50',
 		},
 		{
-			title: 'Active Leads',
+			title: 'Lead Aktif',
 			value: '58',
 			change: '+23%',
 			trend: 'up',
@@ -119,7 +119,7 @@ export default function Dashboard() {
 			bgColor: 'bg-violet-50',
 		},
 		{
-			title: 'Invoices Sent',
+			title: 'Invoice Terkirim',
 			value: '165',
 			change: '+8.2%',
 			trend: 'up',
@@ -128,7 +128,7 @@ export default function Dashboard() {
 			bgColor: 'bg-amber-50',
 		},
 		{
-			title: 'Conversion Rate',
+			title: 'Tingkat Konversi',
 			value: '42%',
 			change: '-2.1%',
 			trend: 'down',
@@ -164,10 +164,10 @@ export default function Dashboard() {
 				{/* Greeting Section */}
 				<div className="mb-8">
 					<h1 className="text-4xl font-bold text-[#0f0f0f] mb-2">
-						AI Business Assistant
+						Asisten Bisnis AI
 					</h1>
 					<p className="text-sm text-gray-500">
-						Smart lead identification and invoice management powered by AI
+						Identifikasi lead cerdas dan manajemen invoice berbasis AI
 					</p>
 				</div>
 
@@ -213,14 +213,14 @@ export default function Dashboard() {
 						<div className="flex items-center justify-between mb-6">
 							<div>
 								<h3 className="text-lg font-bold text-[#0f0f0f]">
-									Revenue Overview
+									Ringkasan Pendapatan
 								</h3>
-								<p className="text-sm text-gray-500">Monthly revenue trend</p>
+								<p className="text-sm text-gray-500">Tren pendapatan bulanan</p>
 							</div>
 							<div className="flex items-center gap-2">
 								<span className="flex items-center gap-2 text-sm text-gray-500">
 									<span className="w-3 h-3 rounded-full bg-[#00FFCC]"></span>
-									Revenue
+									Pendapatan
 								</span>
 							</div>
 						</div>
@@ -272,8 +272,8 @@ export default function Dashboard() {
 					{/* Lead Sources Pie Chart */}
 					<div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
 						<div className="mb-6">
-							<h3 className="text-lg font-bold text-[#0f0f0f]">Lead Sources</h3>
-							<p className="text-sm text-gray-500">Distribution by platform</p>
+							<h3 className="text-lg font-bold text-[#0f0f0f]">Sumber Lead</h3>
+							<p className="text-sm text-gray-500">Distribusi berdasarkan platform</p>
 						</div>
 						<div className="h-48">
 							<ResponsiveContainer width="100%" height="100%">
@@ -324,9 +324,9 @@ export default function Dashboard() {
 						<div className="flex items-center justify-between mb-6">
 							<div>
 								<h3 className="text-lg font-bold text-[#0f0f0f]">
-									Lead Pipeline
+									Pipeline Lead
 								</h3>
-								<p className="text-sm text-gray-500">Leads vs Conversions</p>
+								<p className="text-sm text-gray-500">Lead vs Konversi</p>
 							</div>
 						</div>
 						<div className="h-64">
@@ -374,9 +374,9 @@ export default function Dashboard() {
 						<div className="flex items-center justify-between mb-6">
 							<div>
 								<h3 className="text-lg font-bold text-[#0f0f0f]">
-									Invoice Trend
+									Tren Invoice
 								</h3>
-								<p className="text-sm text-gray-500">Monthly invoice count</p>
+								<p className="text-sm text-gray-500">Jumlah invoice bulanan</p>
 							</div>
 						</div>
 						<div className="h-64">
@@ -423,14 +423,14 @@ export default function Dashboard() {
 						<div className="flex items-start justify-between mb-4">
 							<div>
 								<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
-									Awaiting Payment
+									Menunggu Pembayaran
 								</p>
 								<p className="text-4xl font-bold text-[#0f0f0f]">$12,450</p>
 							</div>
 							<div className="w-3 h-3 rounded-full bg-[#00FFCC]"></div>
 						</div>
 						<p className="text-xs text-gray-400">
-							3 invoices pending · Last payment 5 days ago
+							3 invoice tertunda · Pembayaran terakhir 5 hari lalu
 						</p>
 					</div>
 
@@ -439,14 +439,14 @@ export default function Dashboard() {
 						<div className="flex items-start justify-between mb-4">
 							<div>
 								<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
-									Draft Invoices
+									Invoice Draft
 								</p>
 								<p className="text-4xl font-bold text-[#0f0f0f]">8</p>
 							</div>
 							<div className="w-3 h-3 rounded-full bg-gray-200"></div>
 						</div>
 						<p className="text-xs text-gray-400">
-							Ready to send · Total value: $18,200
+							Siap dikirim · Total nilai: $18,200
 						</p>
 					</div>
 				</div>
@@ -455,10 +455,10 @@ export default function Dashboard() {
 				<div>
 					<div className="mb-6">
 						<h2 className="text-2xl font-bold text-[#0f0f0f] mb-1">
-							Social Intent Pipeline
+							Pipeline Intent Sosial
 						</h2>
 						<p className="text-sm text-gray-500">
-							Recent social DMs identified as sales leads
+							DM sosial terbaru yang diidentifikasi sebagai lead penjualan
 						</p>
 					</div>
 
@@ -504,7 +504,7 @@ export default function Dashboard() {
 
 								{/* Action Button */}
 								<button className="flex-shrink-0 ml-4 whitespace-nowrap px-6 py-3 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors">
-									Draft Invoice
+									Buat Invoice
 								</button>
 							</div>
 						))}

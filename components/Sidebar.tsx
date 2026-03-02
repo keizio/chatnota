@@ -22,7 +22,7 @@ const navItems: { id: ScreenType; label: string; href: string; icon: React.React
   },
   { 
     id: 'inbox', 
-    label: 'Social Inbox', 
+    label: 'Kotak Masuk Sosial', 
     href: '/user/inbox',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -32,7 +32,7 @@ const navItems: { id: ScreenType; label: string; href: string; icon: React.React
   },
   { 
     id: 'invoice-list', 
-    label: 'Invoices', 
+    label: 'Invoice', 
     href: '/user/invoice-list',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -43,7 +43,7 @@ const navItems: { id: ScreenType; label: string; href: string; icon: React.React
   },
   { 
     id: 'integrations', 
-    label: 'Integrations', 
+    label: 'Integrasi', 
     href: '/user/integrations',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -53,7 +53,7 @@ const navItems: { id: ScreenType; label: string; href: string; icon: React.React
   },
   { 
     id: 'settings', 
-    label: 'Settings', 
+    label: 'Pengaturan', 
     href: '/user/settings',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -155,7 +155,7 @@ export default function Sidebar() {
               <span className="text-white font-bold text-sm">A</span>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white font-medium text-sm truncate">Admin User</p>
+              <p className="text-white font-medium text-sm truncate">Pengguna Admin</p>
               <p className="text-gray-500 text-xs truncate">admin@brightflow.io</p>
             </div>
             <Link href="/" className="text-gray-500 hover:text-white transition-colors">

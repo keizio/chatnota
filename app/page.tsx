@@ -10,8 +10,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
     ),
-    title: 'Smart Lead Detection',
-    description: 'Our AI automatically identifies potential customers from your social media interactions and conversations.'
+    title: 'Deteksi Lead Cerdas',
+    description: 'AI kami secara otomatis mengidentifikasi calon pelanggan potensial dari interaksi dan percakapan media sosial Anda.'
   },
   {
     icon: (
@@ -19,8 +19,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
-    title: 'Automated Invoices',
-    description: 'Generate professional invoices instantly. Send them directly to clients with a single click.'
+    title: 'Invoice Otomatis',
+    description: 'Buat invoice profesional secara instan. Kirim langsung ke klien hanya dengan satu klik.'
   },
   {
     icon: (
@@ -28,8 +28,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
       </svg>
     ),
-    title: 'Real-time Analytics',
-    description: 'Track your sales, revenue, and customer engagement with detailed analytics dashboards.'
+    title: 'Analytics Real-time',
+    description: 'Lacak penjualan, pendapatan, dan keterlibatan pelanggan dengan dashboard analytics terperinci.'
   },
   {
     icon: (
@@ -37,8 +37,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
       </svg>
     ),
-    title: 'Client Management',
-    description: 'Manage all your clients in one place. Track communication history and payment status.'
+    title: 'Manajemen Klien',
+    description: 'Kelola semua klien Anda di satu tempat. Lacak riwayat komunikasi dan status pembayaran.'
   },
   {
     icon: (
@@ -46,8 +46,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
       </svg>
     ),
-    title: 'Mobile Responsive',
-    description: 'Access your dashboard from any device. Works seamlessly on desktop, tablet, and mobile.'
+    title: 'Responsif Seluler',
+    description: 'Akses dashboard Anda dari perangkat apa pun. Berfungsi dengan mulus di desktop, tablet, dan seluler.'
   },
   {
     icon: (
@@ -55,8 +55,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
     ),
-    title: 'Secure & Private',
-    description: 'Your data is encrypted and secure. We follow industry best practices for data protection.'
+    title: 'Aman & Terjamin',
+    description: 'Data Anda terenkripsi dan aman. Kami mengikuti praktik terbaik industri untuk perlindungan data.'
   }
 ];
 
@@ -64,44 +64,44 @@ const pricingPlans = [
   {
     name: 'Starter',
     price: '0',
-    description: 'Perfect for freelancers and small businesses',
+    description: 'Sempurna untuk freelancer dan bisnis kecil',
     features: [
-      'Up to 10 clients',
-      '5 invoices per month',
-      'Basic analytics',
-      'Email support'
+      ' hingga 10 klien',
+      '5 invoice per bulan',
+      'Analytics dasar',
+      'Dukungan email'
     ],
-    cta: 'Get Started',
+    cta: 'Mulai Sekarang',
     popular: false
   },
   {
     name: 'Professional',
     price: '29',
-    description: 'Best for growing businesses',
+    description: 'Terbaik untuk bisnis yang berkembang',
     features: [
-      'Unlimited clients',
-      'Unlimited invoices',
-      'Advanced analytics',
-      'Priority support',
-      'Custom branding',
-      'API access'
+      'Klien tak terbatas',
+      'Invoice tak terbatas',
+      'Analytics lanjutan',
+      'Dukungan prioritas',
+      'Branding kustom',
+      'Akses API'
     ],
-    cta: 'Start Free Trial',
+    cta: 'Mulai Gratis 14 Hari',
     popular: true
   },
   {
     name: 'Enterprise',
     price: '99',
-    description: 'For large organizations',
+    description: 'Untuk organisasi besar',
     features: [
-      'Everything in Professional',
-      'Dedicated account manager',
-      'Custom integrations',
-      'SLA guarantee',
-      'Advanced security',
-      'On-premise option'
+      'Semua yang ada di Professional',
+      'Manajer akun khusus',
+      'Integrasi kustom',
+      'Jaminan SLA',
+      'Keamanan lanjutan',
+      'Opsi on-premise'
     ],
-    cta: 'Contact Sales',
+    cta: 'Hubungi Sales',
     popular: false
   }
 ];
@@ -121,20 +121,20 @@ export default function LandingPage() {
             </div>
             
             <nav className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-gray-600 hover:text-[#0f0f0f] transition-colors">Features</a>
-              <a href="#pricing" className="text-gray-600 hover:text-[#0f0f0f] transition-colors">Pricing</a>
-              <a href="#about" className="text-gray-600 hover:text-[#0f0f0f] transition-colors">About</a>
+              <a href="#features" className="text-gray-600 hover:text-[#0f0f0f] transition-colors">Fitur</a>
+              <a href="#pricing" className="text-gray-600 hover:text-[#0f0f0f] transition-colors">Harga</a>
+              <a href="#about" className="text-gray-600 hover:text-[#0f0f0f] transition-colors">Tentang</a>
             </nav>
 
             <div className="flex items-center gap-4">
               <Link href="/login">
                 <Button variant="ghost" className="text-[#0f0f0f] hover:text-[#00FFCC]">
-                  Sign In
+                  Masuk
                 </Button>
               </Link>
               <Link href="/register">
                 <Button className="bg-[#00FFCC] text-[#0f0f0f] hover:bg-[#00e6b8] font-semibold">
-                  Get Started
+                  Daftar Gratis
                 </Button>
               </Link>
             </div>
@@ -147,26 +147,26 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="text-5xl md:text-6xl font-bold text-[#0f0f0f] mb-6 leading-tight">
-              AI-Powered Social Commerce{' '}
-              <span className="text-[#00FFCC]">Platform</span>
+              Platform Social Commerce{' '}
+              <span className="text-[#00FFCC]">Powered AI</span>
             </h1>
             <p className="text-xl text-gray-600 mb-10">
-              Automatically identify leads from social media, generate invoices, and track your revenue — all in one powerful platform.
+              Identifikasi lead secara otomatis dari media sosial, hasilkan invoice, dan lacak pendapatan Anda — semua dalam satu platform yang powerful.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/register">
                 <Button className="w-full sm:w-auto px-8 py-4 bg-[#00FFCC] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold text-lg rounded-xl">
-                  Start Free Trial
+                  Mulai Gratis 14 Hari
                 </Button>
               </Link>
               <Link href="#features">
                 <Button variant="outline" className="w-full sm:w-auto px-8 py-4 border-2 border-gray-200 text-[#0f0f0f] hover:border-[#00FFCC] hover:text-[#00FFCC] font-semibold text-lg rounded-xl">
-                  Learn More
+                  Pelajari Lebih Lanjut
                 </Button>
               </Link>
             </div>
             <p className="mt-6 text-gray-500">
-              No credit card required • 14-day free trial • Cancel anytime
+              Tanpa kartu kredit • Gratis 14 hari • Batalkan kapan saja
             </p>
           </div>
 
@@ -204,10 +204,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-[#0f0f0f] mb-4">
-              Everything You Need to Grow Your Business
+              Semuanya yang Anda butuhkan untuk Mengembangkan Bisnis
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Powerful features designed to help you automate your workflow and focus on what matters most.
+              Fitur powerful yang dirancang untuk membantu Anda mengotomatiskan alur kerja dan fokus pada hal yang paling penting.
             </p>
           </div>
 
@@ -234,31 +234,31 @@ export default function LandingPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-4xl font-bold text-[#0f0f0f] mb-6">
-                Streamline Your Business with AI
+                Sederhanakan Bisnis Anda dengan AI
               </h2>
               <div className="space-y-6">
                 <div>
                   <h3 className="text-xl font-semibold text-[#0f0f0f] mb-2">
-                    Smart Lead Detection
+                    Deteksi Lead Cerdas
                   </h3>
                   <p className="text-gray-600">
-                    Our AI analyzes your social media interactions to automatically identify and qualify potential customers, saving you hours of manual research.
+                    AI kami menganalisis interaksi media sosial Anda untuk secara otomatis mengidentifikasi dan mengkualifikasi calon pelanggan, menghemat waktu riset manual Anda.
                   </p>
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-[#0f0f0f] mb-2">
-                    Effortless Invoicing
+                    Invoice Tanpa Ribet
                   </h3>
                   <p className="text-gray-600">
-                    Create professional invoices in seconds. Send them directly to clients via email and track payment status in real-time.
+                    Buat invoice profesional dalam hitungan detik. Kirim langsung ke klien melalui email dan lacak status pembayaran secara real-time.
                   </p>
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-[#0f0f0f] mb-2">
-                    Actionable Insights
+                    Wawasan yang Dapat Ditindaklanjuti
                   </h3>
                   <p className="text-gray-600">
-                    Make data-driven decisions with comprehensive analytics on your sales, revenue, and customer behavior.
+                    Buat keputusan berbasis data dengan analytics komprehensif tentang penjualan, pendapatan, dan perilaku pelanggan Anda.
                   </p>
                 </div>
               </div>
@@ -267,7 +267,7 @@ export default function LandingPage() {
               <div className="bg-gradient-to-br from-[#00FFCC]/20 to-[#00FFCC]/5 rounded-2xl p-8">
                 <div className="bg-white rounded-xl shadow-lg p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-sm font-medium text-gray-500">Total Revenue</span>
+                    <span className="text-sm font-medium text-gray-500">Total Pendapatan</span>
                     <span className="text-2xl font-bold text-[#00FFCC]">+24.5%</span>
                   </div>
                   <div className="h-32 flex items-end gap-2">
@@ -295,10 +295,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-[#0f0f0f] mb-4">
-              Simple, Transparent Pricing
+              Harga Sederhana dan Transparan
             </h2>
             <p className="text-xl text-gray-600">
-              Choose the plan that fits your business needs
+              Pilih paket yang sesuai dengan kebutuhan bisnis Anda
             </p>
           </div>
 
@@ -314,7 +314,7 @@ export default function LandingPage() {
               >
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#00FFCC] text-[#0f0f0f] text-sm font-bold rounded-full">
-                    Most Popular
+                    Paling Populer
                   </div>
                 )}
                 <h3 className={`text-xl font-bold mb-2 ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}>
@@ -325,7 +325,7 @@ export default function LandingPage() {
                     ${plan.price}
                   </span>
                   <span className={plan.popular ? 'text-gray-400' : 'text-gray-500'}>
-                    /month
+                    /bulan
                   </span>
                 </div>
                 <p className={`mb-6 ${plan.popular ? 'text-gray-400' : 'text-gray-500'}`}>
@@ -364,15 +364,15 @@ export default function LandingPage() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0f0f0f]">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
-            Ready to Transform Your Business?
+            Siap Mengubah Bisnis Anda?
           </h2>
           <p className="text-xl text-gray-400 mb-10">
-            Join thousands of businesses already using Bright Flow to grow their revenue.
+            Bergabunglah dengan ribuan bisnis yang sudah menggunakan Bright Flow untuk mengembangkan pendapatan mereka.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/register">
               <Button className="px-8 py-4 bg-[#00FFCC] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold text-lg rounded-xl">
-                Start Your Free Trial
+                Mulai Gratis Sekarang
               </Button>
             </Link>
             <Link href="/login">
@@ -380,7 +380,7 @@ export default function LandingPage() {
                 variant="outline" 
                 className="px-8 py-4 border-2 border-gray-600 text-white hover:border-[#00FFCC] hover:text-[#00FFCC] font-semibold text-lg rounded-xl"
               >
-                Sign In
+                Masuk
               </Button>
             </Link>
           </div>
@@ -399,40 +399,40 @@ export default function LandingPage() {
                 <span className="text-xl font-bold text-[#0f0f0f]">Bright Flow</span>
               </div>
               <p className="text-gray-500">
-                AI-powered social commerce platform for modern businesses.
+                Platform social commerce berbasis AI untuk bisnis modern.
               </p>
             </div>
             
             <div>
-              <h4 className="font-semibold text-[#0f0f0f] mb-4">Product</h4>
+              <h4 className="font-semibold text-[#0f0f0f] mb-4">Produk</h4>
               <ul className="space-y-2">
-                <li><a href="#features" className="text-gray-500 hover:text-[#0f0f0f]">Features</a></li>
-                <li><a href="#pricing" className="text-gray-500 hover:text-[#0f0f0f]">Pricing</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-[#0f0f0f]">Integrations</a></li>
+                <li><a href="#features" className="text-gray-500 hover:text-[#0f0f0f]">Fitur</a></li>
+                <li><a href="#pricing" className="text-gray-500 hover:text-[#0f0f0f]">Harga</a></li>
+                <li><a href="#" className="text-gray-500 hover:text-[#0f0f0f]">Integrasi</a></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-semibold text-[#0f0f0f] mb-4">Company</h4>
+              <h4 className="font-semibold text-[#0f0f0f] mb-4">Perusahaan</h4>
               <ul className="space-y-2">
-                <li><a href="#about" className="text-gray-500 hover:text-[#0f0f0f]">About</a></li>
+                <li><a href="#about" className="text-gray-500 hover:text-[#0f0f0f]">Tentang</a></li>
                 <li><a href="#" className="text-gray-500 hover:text-[#0f0f0f]">Blog</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-[#0f0f0f]">Careers</a></li>
+                <li><a href="#" className="text-gray-500 hover:text-[#0f0f0f]">Karir</a></li>
               </ul>
             </div>
             
             <div>
               <h4 className="font-semibold text-[#0f0f0f] mb-4">Legal</h4>
               <ul className="space-y-2">
-                <li><Link href="/privacy" className="text-gray-500 hover:text-[#0f0f0f]">Privacy Policy</Link></li>
-                <li><Link href="/terms" className="text-gray-500 hover:text-[#0f0f0f]">Terms of Service</Link></li>
+                <li><Link href="/privacy" className="text-gray-500 hover:text-[#0f0f0f]">Kebijakan Privasi</Link></li>
+                <li><Link href="/terms" className="text-gray-500 hover:text-[#0f0f0f]">Ketentuan Layanan</Link></li>
               </ul>
             </div>
           </div>
           
           <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-gray-500 text-sm">
-              © 2026 Bright Flow. All rights reserved.
+              © 2026 Bright Flow. Semua hak dilindungi.
             </p>
             <div className="flex items-center gap-4">
               <a href="#" className="text-gray-400 hover:text-[#0f0f0f]">

@@ -8,9 +8,9 @@ type ScreenType = 'dashboard' | 'inbox' | 'analytics' | 'integrations';
 
 const navItems: { id: ScreenType; label: string; href: string }[] = [
   { id: 'dashboard', label: 'Dashboard', href: '/' },
-  { id: 'inbox', label: 'Social Inbox', href: '/?view=inbox' },
+  { id: 'inbox', label: 'Kotak Masuk Sosial', href: '/?view=inbox' },
   { id: 'analytics', label: 'Analytics', href: '/?view=analytics' },
-  { id: 'integrations', label: 'Integrations', href: '/?view=integrations' },
+  { id: 'integrations', label: 'Integrasi', href: '/?view=integrations' },
 ];
 
 export default function Header() {
@@ -37,7 +37,7 @@ export default function Header() {
             <h1 className="text-xl font-bold text-text">Bright Flow</h1>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">Automated Agent</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">Agen Otomatis</span>
             <div className="w-8 h-8 bg-surface border border-border rounded-[4px] flex items-center justify-center">
               <span className="text-xs font-bold">A</span>
             </div>

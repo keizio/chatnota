@@ -36,7 +36,7 @@ export default function LoginPage() {
           </div>
           <h1 className="text-4xl font-bold text-white mb-4">Bright Flow</h1>
           <p className="text-gray-400 text-lg max-w-md">
-            AI-powered social commerce platform that helps you identify leads and manage invoices seamlessly.
+            Platform social commerce berbasis AI yang membantu Anda mengidentifikasi lead dan mengelola invoice dengan mudah.
           </p>
         </div>
         
@@ -47,7 +47,7 @@ export default function LoginPage() {
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <span>Smart lead detection</span>
+            <span>Deteksi lead cerdas</span>
           </div>
           <div className="flex items-center gap-3 text-gray-400">
             <div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
@@ -55,7 +55,7 @@ export default function LoginPage() {
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <span>Automated invoice generation</span>
+            <span>Generasi invoice otomatis</span>
           </div>
           <div className="flex items-center gap-3 text-gray-400">
             <div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
@@ -63,7 +63,7 @@ export default function LoginPage() {
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <span>Real-time analytics</span>
+            <span>Analytics real-time</span>
           </div>
         </div>
       </AuthBranding>
@@ -78,8 +78,8 @@ export default function LoginPage() {
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-[#0f0f0f] mb-2">Welcome back</h2>
-            <p className="text-gray-500">Enter your credentials to access your account</p>
+            <h2 className="text-2xl font-bold text-[#0f0f0f] mb-2">Selamat datang kembali</h2>
+            <p className="text-gray-500">Masukkan kredensial Anda untuk mengakses akun</p>
           </div>
 
           <AuthForm onSubmit={handleSubmit}>
@@ -90,13 +90,13 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00FFCC] focus:ring-2 focus:ring-[#00FFCC]/20 transition-all"
-                placeholder="name@company.com"
+                placeholder="nama@perusahaan.com"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#0f0f0f] mb-2">Password</label>
+              <label className="block text-sm font-semibold text-[#0f0f0f] mb-2">Kata Sandi</label>
               <Input
                 type="password"
                 value={password}
@@ -110,10 +110,10 @@ export default function LoginPage() {
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 cursor-pointer">
                 <Checkbox className="w-4 h-4 rounded border-gray-300 text-[#00FFCC] focus:ring-[#00FFCC]" />
-                <span className="text-sm text-gray-500">Remember me</span>
+                <span className="text-sm text-gray-500">Ingat saya</span>
               </label>
               <Link href="/forgot-password" className="text-sm font-semibold text-[#00FFCC] hover:underline">
-                Forgot password?
+                Lupa kata sandi?
               </Link>
             </div>
 
@@ -122,7 +122,7 @@ export default function LoginPage() {
               disabled={isLoading}
               className="w-full py-3 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? 'Signing in...' : 'Sign in'}
+              {isLoading ? 'Masuk...' : 'Masuk'}
             </Button>
           </AuthForm>
 
@@ -132,7 +132,7 @@ export default function LoginPage() {
                 <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-[#fafafa] text-gray-400">Or continue with</span>
+                <span className="px-4 bg-[#fafafa] text-gray-400">Atau lanjutkan dengan</span>
               </div>
             </div>
 
@@ -156,9 +156,9 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-8 text-center text-gray-500">
-            Don't have an account?{' '}
+            Belum punya akun?{' '}
             <Link href="/register" className="font-semibold text-[#00FFCC] hover:underline">
-              Sign up
+              Daftar
             </Link>
           </p>
         </div>

@@ -27,60 +27,60 @@ const conversations: Conversation[] = [
     id: '1',
     username: 'Username123',
     platform: 'instagram',
-    message: 'Hey! I saw your products and I love them. How much for the premium package?',
-    timestamp: '2 min ago',
-    aiTag: 'Purchase Intent Found',
+    message: 'Hey! Saya lihat produk Anda dan saya suka. Berapa harga paket premium?',
+    timestamp: '2 menit lalu',
+    aiTag: 'Minat Pembelian Ditemukan',
     isPurchaseIntent: true,
     messages: [
-      { id: 'm1', sender: 'customer', content: 'Hey! I saw your products and I love them. How much for the premium package?', timestamp: '2 min ago' },
-      { id: 'm2', sender: 'user', content: 'Hi! Thanks for reaching out. Our premium package is $199/month. Would you like more details?', timestamp: '1 min ago' },
-      { id: 'm3', sender: 'customer', content: 'Yes please! Does it include all features?', timestamp: '30 sec ago' },
+      { id: 'm1', sender: 'customer', content: 'Hey! Saya lihat produk Anda dan saya suka. Berapa harga paket premium?', timestamp: '2 menit lalu' },
+      { id: 'm2', sender: 'user', content: 'Hi! Terima kasih sudah menghubungi. Paket premium kami $199/bulan. Ingin detail lebih lanjut?', timestamp: '1 menit lalu' },
+      { id: 'm3', sender: 'customer', content: 'Ya, tolong! Apakah termasuk semua fitur?', timestamp: '30 detik lalu' },
     ],
   },
   {
     id: '2',
     username: 'Fashionista_Sarah',
     platform: 'instagram',
-    message: 'Hi there! Quick question - do you ship internationally?',
-    timestamp: '15 min ago',
-    aiTag: 'Product Inquiry',
+    message: 'Halo! Pertanyaan cepat - apakah Anda pengiriman internasional?',
+    timestamp: '15 menit lalu',
+    aiTag: 'Tanya Produk',
     messages: [
-      { id: 'm1', sender: 'customer', content: 'Hi there! Quick question - do you ship internationally?', timestamp: '15 min ago' },
+      { id: 'm1', sender: 'customer', content: 'Halo! Pertanyaan cepat - apakah Anda pengiriman internasional?', timestamp: '15 menit lalu' },
     ],
   },
   {
     id: '3',
     username: 'TechGuru_Mike',
     platform: 'instagram',
-    message: 'Your product looks perfect for our startup needs. Can we schedule a call?',
-    timestamp: '1h ago',
-    aiTag: 'High-Value Lead',
+    message: 'Produk Anda terlihat sempurna untuk kebutuhan startup kami. Bisakah kita jadwalkan panggilan?',
+    timestamp: '1 jam lalu',
+    aiTag: 'Lead Bernilai Tinggi',
     messages: [
-      { id: 'm1', sender: 'customer', content: 'Your product looks perfect for our startup needs. Can we schedule a call?', timestamp: '1h ago' },
+      { id: 'm1', sender: 'customer', content: 'Produk Anda terlihat sempurna untuk kebutuhan startup kami. Bisakah kita jadwalkan panggilan?', timestamp: '1 jam lalu' },
     ],
   },
   {
     id: '4',
     username: 'BusinessOwner_Jen',
     platform: 'instagram',
-    message: 'Is there a discount for bulk orders? We need about 50 units.',
-    timestamp: '3h ago',
-    aiTag: 'Bulk Inquiry',
+    message: 'Apakah ada diskon untuk pesanan bulk? Kami butuh sekitar 50 unit.',
+    timestamp: '3 jam lalu',
+    aiTag: 'Tanya Bulk',
     isPurchaseIntent: true,
     messages: [
-      { id: 'm1', sender: 'customer', content: 'Is there a discount for bulk orders? We need about 50 units.', timestamp: '3h ago' },
+      { id: 'm1', sender: 'customer', content: 'Apakah ada diskon untuk pesanan bulk? Kami butuh sekitar 50 unit.', timestamp: '3 jam lalu' },
     ],
   },
 ];
 
 const getAiTagColor = (tag: string): string => {
-  if (tag === 'Purchase Intent Found') {
+  if (tag === 'Minat Pembelian Ditemukan') {
     return 'bg-[#98FF98] text-[#1A5A1A]';
   }
-  if (tag === 'High-Value Lead') {
+  if (tag === 'Lead Bernilai Tinggi') {
     return 'bg-[#FFD700] text-[#4A4000]';
   }
-  if (tag === 'Bulk Inquiry') {
+  if (tag === 'Tanya Bulk') {
     return 'bg-[#E6E6FA] text-[#4A3A8A]';
   }
   return 'bg-[#E0E0E0] text-[#1A1A1A]';
@@ -154,9 +154,9 @@ export default function SocialInbox() {
   return (
     <main className="p-8 relative z-10">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-1">Social Inbox</h1>
+        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-1">Kotak Masuk Sosial</h1>
         <p className="text-sm text-gray-500">
-          AI-powered conversation management
+          Manajemen percakapan berbasis AI
         </p>
       </div>
 
@@ -169,7 +169,7 @@ export default function SocialInbox() {
           <div className="p-4 border-b border-gray-100">
             <input
               type="text"
-              placeholder="Search conversations..."
+              placeholder="Cari percakapan..."
               className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg text-sm font-medium focus:outline-none focus:border-[#00FFCC] focus:ring-2 focus:ring-[#00FFCC]/20 transition-all"
             />
           </div>
@@ -275,15 +275,15 @@ export default function SocialInbox() {
           {selectedConversation.isPurchaseIntent && !invoiceSent && (
             <div className="px-6 py-4 border-t border-gray-100 bg-green-50 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#0f0f0f]">Purchase Intent Detected</span>
-                <span className="text-xs text-[#00CC99]">AI recommends action</span>
+                <span className="text-sm font-semibold text-[#0f0f0f]">Minat Pembelian Terdeteksi</span>
+                <span className="text-xs text-[#00CC99]">AI merekomendasikan aksi</span>
               </div>
               <div className="flex items-center gap-2">
                 <button 
                   onClick={handleApproveInvoice}
                   className="px-5 py-2.5 text-sm font-bold bg-[#00FFCC] text-[#0f0f0f] rounded-lg hover:bg-[#00e6b8] transition-colors"
                 >
-                  Review Invoice
+                  Tinjau Invoice
                 </button>
               </div>
             </div>
@@ -292,8 +292,8 @@ export default function SocialInbox() {
           {invoiceSent && (
             <div className="px-6 py-4 border-t border-gray-100 bg-green-50 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#00CC99]">✓ Invoice Sent</span>
-                <span className="text-xs text-gray-500">Awaiting payment</span>
+                <span className="text-sm font-semibold text-[#00CC99]">✓ Invoice Terkirim</span>
+                <span className="text-xs text-gray-500">Menunggu pembayaran</span>
               </div>
             </div>
           )}
@@ -305,7 +305,7 @@ export default function SocialInbox() {
                 value={messageInput}
                 onChange={(e) => setMessageInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Type a message..."
+                placeholder="Ketik pesan..."
                 className="flex-1 px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#00FFCC] focus:ring-2 focus:ring-[#00FFCC]/20 transition-all"
               />
               <button
@@ -315,7 +315,7 @@ export default function SocialInbox() {
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                 </svg>
-                Send
+                Kirim
               </button>
             </div>
           </div>

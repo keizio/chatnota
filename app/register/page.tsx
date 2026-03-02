@@ -37,7 +37,7 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-4xl font-bold text-white mb-4">Bright Flow</h1>
           <p className="text-gray-400 text-lg max-w-md">
-            AI-powered social commerce platform that helps you identify leads and manage invoices seamlessly.
+            Platform social commerce berbasis AI yang membantu Anda mengidentifikasi lead dan mengelola invoice dengan mudah.
           </p>
         </div>
         
@@ -48,7 +48,7 @@ export default function RegisterPage() {
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <span>Smart lead detection</span>
+            <span>Deteksi lead cerdas</span>
           </div>
           <div className="flex items-center gap-3 text-gray-400">
             <div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
@@ -56,7 +56,7 @@ export default function RegisterPage() {
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <span>Automated invoice generation</span>
+            <span>Generasi invoice otomatis</span>
           </div>
           <div className="flex items-center gap-3 text-gray-400">
             <div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
@@ -64,7 +64,7 @@ export default function RegisterPage() {
                 <path d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <span>Real-time analytics</span>
+            <span>Analytics real-time</span>
           </div>
         </div>
       </AuthBranding>
@@ -79,13 +79,13 @@ export default function RegisterPage() {
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-[#0f0f0f] mb-2">Create an account</h2>
-            <p className="text-gray-500">Start your 14-day free trial</p>
+            <h2 className="text-2xl font-bold text-[#0f0f0f] mb-2">Buat akun</h2>
+            <p className="text-gray-500">Mulai gratis 14 hari</p>
           </div>
 
           <AuthForm onSubmit={handleSubmit}>
             <div>
-              <label className="block text-sm font-semibold text-[#0f0f0f] mb-2">Full Name</label>
+              <label className="block text-sm font-semibold text-[#0f0f0f] mb-2">Nama Lengkap</label>
               <Input
                 type="text"
                 value={name}
@@ -103,13 +103,13 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00FFCC] focus:ring-2 focus:ring-[#00FFCC]/20 transition-all"
-                placeholder="name@company.com"
+                placeholder="nama@perusahaan.com"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#0f0f0f] mb-2">Password</label>
+              <label className="block text-sm font-semibold text-[#0f0f0f] mb-2">Kata Sandi</label>
               <Input
                 type="password"
                 value={password}
@@ -118,16 +118,16 @@ export default function RegisterPage() {
                 placeholder="••••••••"
                 required
               />
-              <p className="mt-2 text-xs text-gray-400">Must be at least 8 characters</p>
+              <p className="mt-2 text-xs text-gray-400">Minimal 8 karakter</p>
             </div>
 
             <div className="flex items-start gap-2">
               <Checkbox className="w-4 h-4 mt-0.5 rounded border-gray-300 text-[#00FFCC] focus:ring-[#00FFCC]" required />
               <span className="text-sm text-gray-500">
-                I agree to the{' '}
-                <Link href="/terms" className="font-semibold text-[#00FFCC] hover:underline">Terms</Link>
-                {' '}and{' '}
-                <Link href="/privacy" className="font-semibold text-[#00FFCC] hover:underline">Privacy Policy</Link>
+                Saya setuju dengan{' '}
+                <Link href="/terms" className="font-semibold text-[#00FFCC] hover:underline">Ketentuan</Link>
+                {' '}dan{' '}
+                <Link href="/privacy" className="font-semibold text-[#00FFCC] hover:underline">Kebijakan Privasi</Link>
               </span>
             </div>
 
@@ -136,7 +136,7 @@ export default function RegisterPage() {
               disabled={isLoading}
               className="w-full py-3 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? 'Creating account...' : 'Create account'}
+              {isLoading ? 'Membuat akun...' : 'Buat akun'}
             </Button>
           </AuthForm>
 
@@ -146,7 +146,7 @@ export default function RegisterPage() {
                 <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-[#fafafa] text-gray-400">Or continue with</span>
+                <span className="px-4 bg-[#fafafa] text-gray-400">Atau lanjutkan dengan</span>
               </div>
             </div>
 
@@ -170,9 +170,9 @@ export default function RegisterPage() {
           </div>
 
           <p className="mt-8 text-center text-gray-500">
-            Already have an account?{' '}
+            Sudah punya akun?{' '}
             <Link href="/login" className="font-semibold text-[#00FFCC] hover:underline">
-              Sign in
+              Masuk
             </Link>
           </p>
         </div>

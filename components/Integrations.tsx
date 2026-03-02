@@ -54,7 +54,7 @@ const PlatformIcon = ({ platform }: { platform: Platform }) => {
   return (
     <button
       className={`${baseClasses} ${iconClasses} hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00FFCC]`}
-      title={`${platform.name} - ${platform.connected ? 'Connected' : 'Disconnected'}`}
+      title={`${platform.name} - ${platform.connected ? 'Terhubung' : 'Terputus'}`}
     >
       {getIcon()}
     </button>
@@ -68,9 +68,9 @@ export default function Integrations() {
     <main className="p-8 space-y-8 relative z-10">
       {/* Page Title */}
       <div>
-        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-2">Integrations</h1>
+        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-2">Integrasi</h1>
         <p className="text-sm text-gray-500">
-          Manage your connected platforms and data sources
+          Kelola platform dan sumber data yang terhubung
         </p>
       </div>
 
@@ -80,12 +80,12 @@ export default function Integrations() {
           <div className="flex items-center gap-3">
             <div className="w-3 h-3 bg-[#00FFCC] rounded-full animate-pulse"></div>
             <div>
-              <p className="font-bold text-sm">Sync Status: Active</p>
-              <p className="text-xs opacity-80">Last synced 2 minutes ago</p>
+              <p className="font-bold text-sm">Status Sinkronisasi: Aktif</p>
+              <p className="text-xs opacity-80">Terakhir disinkronkan 2 menit lalu</p>
             </div>
           </div>
           <div className="text-sm font-bold">
-            {connectedCount}/{platforms.length} Connected
+            {connectedCount}/{platforms.length} Terhubung
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ export default function Integrations() {
       <div className="space-y-8">
         {/* Social Platforms */}
         <section>
-          <h2 className="text-xl font-bold text-[#0f0f0f] mb-4">Social & Sales Channels</h2>
+          <h2 className="text-xl font-bold text-[#0f0f0f] mb-4">Saluran Sosial & Penjualan</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {platforms
               .filter(p => p.category === 'social')
@@ -104,7 +104,7 @@ export default function Integrations() {
                   <div className="text-center">
                     <p className="text-sm font-semibold text-[#0f0f0f]">{platform.name}</p>
                     <p className={`text-xs font-semibold tracking-wider ${platform.connected ? 'text-[#00CC99]' : 'text-gray-400'}`}>
-                      {platform.connected ? 'CONNECTED' : 'DISCONNECTED'}
+                      {platform.connected ? 'TERHUBUNG' : 'TERPUTUS'}
                     </p>
                   </div>
                 </div>
@@ -114,7 +114,7 @@ export default function Integrations() {
 
         {/* Payment Platforms */}
         <section>
-          <h2 className="text-xl font-bold text-[#0f0f0f] mb-4">Payment & Billing</h2>
+          <h2 className="text-xl font-bold text-[#0f0f0f] mb-4">Pembayaran & Tagihan</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {platforms
               .filter(p => p.category === 'payment')
@@ -124,7 +124,7 @@ export default function Integrations() {
                   <div className="text-center">
                     <p className="text-sm font-semibold text-[#0f0f0f]">{platform.name}</p>
                     <p className={`text-xs font-semibold tracking-wider ${platform.connected ? 'text-[#00CC99]' : 'text-gray-400'}`}>
-                      {platform.connected ? 'CONNECTED' : 'DISCONNECTED'}
+                      {platform.connected ? 'TERHUBUNG' : 'TERPUTUS'}
                     </p>
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export default function Integrations() {
 
         {/* Accounting Platforms */}
         <section>
-          <h2 className="text-xl font-bold text-[#0f0f0f] mb-4">Accounting & Finance</h2>
+          <h2 className="text-xl font-bold text-[#0f0f0f] mb-4">Akuntansi & Keuangan</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {platforms
               .filter(p => p.category === 'accounting')
@@ -144,7 +144,7 @@ export default function Integrations() {
                   <div className="text-center">
                     <p className="text-sm font-semibold text-[#0f0f0f]">{platform.name}</p>
                     <p className={`text-xs font-semibold tracking-wider ${platform.connected ? 'text-[#00CC99]' : 'text-gray-400'}`}>
-                      {platform.connected ? 'CONNECTED' : 'DISCONNECTED'}
+                      {platform.connected ? 'TERHUBUNG' : 'TERPUTUS'}
                     </p>
                   </div>
                 </div>
@@ -157,16 +157,16 @@ export default function Integrations() {
       <footer className="border-t border-gray-100 pt-6 mt-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
           <div>
-            <p className="font-semibold text-[#0f0f0f] mb-1">Data Security</p>
-            <p className="text-gray-400">All connections use industry-standard OAuth 2.0 encryption</p>
+            <p className="font-semibold text-[#0f0f0f] mb-1">Keamanan Data</p>
+            <p className="text-gray-400">Semua koneksi menggunakan enkripsi OAuth 2.0 standar industri</p>
           </div>
           <div>
-            <p className="font-semibold text-[#0f0f0f] mb-1">Auto-Sync</p>
-            <p className="text-gray-400">Data synchronizes every 5 minutes automatically</p>
+            <p className="font-semibold text-[#0f0f0f] mb-1">Sinkronisasi Otomatis</p>
+            <p className="text-gray-400">Data disinkronkan setiap 5 menit secara otomatis</p>
           </div>
           <div>
-            <p className="font-semibold text-[#0f0f0f] mb-1">Support</p>
-            <p className="text-gray-400">Need help? Contact our integration team</p>
+            <p className="font-semibold text-[#0f0f0f] mb-1">Dukungan</p>
+            <p className="text-gray-400">Butuh bantuan? Hubungi tim integrasi kami</p>
           </div>
         </div>
       </footer>

@@ -108,10 +108,10 @@ const invoices: Invoice[] = [
 ];
 
 const statusConfig = {
-  paid: { label: 'Paid', color: 'bg-emerald-50 text-emerald-700', icon: CheckCircle },
-  pending: { label: 'Pending', color: 'bg-amber-50 text-amber-700', icon: Clock },
+  paid: { label: 'Lunas', color: 'bg-emerald-50 text-emerald-700', icon: CheckCircle },
+  pending: { label: 'Tertunda', color: 'bg-amber-50 text-amber-700', icon: Clock },
   draft: { label: 'Draft', color: 'bg-gray-50 text-gray-600', icon: FileText },
-  overdue: { label: 'Overdue', color: 'bg-rose-50 text-rose-700', icon: AlertCircle },
+  overdue: { label: 'Jatuh Tempo', color: 'bg-rose-50 text-rose-700', icon: AlertCircle },
 };
 
 export default function InvoiceList() {
@@ -150,33 +150,33 @@ export default function InvoiceList() {
   return (
     <main className="p-8 relative z-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-2">Invoices</h1>
+        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-2">Invoice</h1>
         <p className="text-sm text-gray-500">
-          Manage and track all your invoices
+          Kelola dan lacak semua invoice Anda
         </p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Total Invoiced</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Total Ditagihkan</p>
           <p className="text-2xl font-bold text-[#0f0f0f]">${totalAmount.toLocaleString()}</p>
-          <p className="text-xs text-gray-400 mt-1">{invoices.length} invoices</p>
+          <p className="text-xs text-gray-400 mt-1">{invoices.length} invoice</p>
         </div>
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Paid</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Lunas</p>
           <p className="text-2xl font-bold text-emerald-600">${paidAmount.toLocaleString()}</p>
-          <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'paid').length} invoices</p>
+          <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'paid').length} invoice</p>
         </div>
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Pending</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Tertunda</p>
           <p className="text-2xl font-bold text-amber-600">${pendingAmount.toLocaleString()}</p>
-          <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'pending').length} invoices</p>
+          <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'pending').length} invoice</p>
         </div>
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Overdue</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Jatuh Tempo</p>
           <p className="text-2xl font-bold text-rose-600">${overdueAmount.toLocaleString()}</p>
-          <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'overdue').length} invoices</p>
+          <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'overdue').length} invoice</p>
         </div>
       </div>
 
@@ -188,7 +188,7 @@ export default function InvoiceList() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search invoices..."
+              placeholder="Cari invoice..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00FFCC] focus:border-transparent text-sm"
@@ -202,16 +202,16 @@ export default function InvoiceList() {
               onChange={(e) => setStatusFilter(e.target.value)}
               className="px-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#00FFCC]"
             >
-              <option value="all">All Status</option>
-              <option value="paid">Paid</option>
-              <option value="pending">Pending</option>
+              <option value="all">Semua Status</option>
+              <option value="paid">Lunas</option>
+              <option value="pending">Tertunda</option>
               <option value="draft">Draft</option>
-              <option value="overdue">Overdue</option>
+              <option value="overdue">Jatuh Tempo</option>
             </select>
 
             <button className="flex items-center gap-2 px-4 py-2.5 bg-[#00FFCC] text-[#0f0f0f] font-semibold rounded-lg hover:bg-[#00e6b8] transition-colors">
               <FileText className="w-4 h-4" />
-              New Invoice
+              Invoice Baru
             </button>
           </div>
         </div>
@@ -232,12 +232,12 @@ export default function InvoiceList() {
                   />
                 </th>
                 <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Invoice</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Client</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Amount</th>
+                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Klien</th>
+                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Jumlah</th>
                 <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Status</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Date</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Due Date</th>
-                <th className="text-right p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Actions</th>
+                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Tanggal</th>
+                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Jatuh Tempo</th>
+                <th className="text-right p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -306,24 +306,24 @@ export default function InvoiceList() {
         {filteredInvoices.length === 0 && (
           <div className="p-12 text-center">
             <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">No invoices found</p>
+            <p className="text-gray-500">Tidak ada invoice ditemukan</p>
           </div>
         )}
 
         {/* Pagination */}
         <div className="p-4 border-t border-gray-100 flex items-center justify-between">
           <p className="text-sm text-gray-500">
-            Showing {filteredInvoices.length} of {invoices.length} invoices
+            Menampilkan {filteredInvoices.length} dari {invoices.length} invoice
           </p>
           <div className="flex items-center gap-2">
             <button className="px-3 py-1.5 text-sm text-gray-500 hover:text-[#0f0f0f] disabled:opacity-50" disabled>
-              Previous
+              Sebelumnya
             </button>
             <button className="px-3 py-1.5 text-sm bg-[#00FFCC] text-[#0f0f0f] font-medium rounded-lg">
               1
             </button>
             <button className="px-3 py-1.5 text-sm text-gray-500 hover:text-[#0f0f0f]">
-              Next
+              Berikutnya
             </button>
           </div>
         </div>
