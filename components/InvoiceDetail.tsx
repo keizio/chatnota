@@ -45,7 +45,7 @@ export default function InvoiceDetail() {
   };
 
   const handleBack = () => {
-    router.push('/inbox');
+    router.push('/user/inbox');
   };
 
   if (!customerData || !invoiceData) {

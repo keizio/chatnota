@@ -56,7 +56,7 @@ export default function ReviewScreen() {
     };
     
     localStorage.setItem('invoiceData', JSON.stringify(invoiceData));
-    router.push('/invoice');
+    router.push('/user/invoice')
     
     setIsApproving(false);
   };

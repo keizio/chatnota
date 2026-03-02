@@ -14,7 +14,7 @@ export default function Settings() {
       </div>
 
       <div className="space-y-0 max-w-2xl">
-        <Link href="/settings/security" className="block">
+        <Link href="/user/settings/security" className="block">
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
@@ -34,7 +34,7 @@ export default function Settings() {
           </div>
         </Link>
 
-        <Link href="/settings/ai-confidence" className="block">
+        <Link href="/user/settings/ai-confidence" className="block">
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
@@ -53,7 +53,7 @@ export default function Settings() {
           </div>
         </Link>
 
-        <Link href="/settings/tax-shipping" className="block">
+        <Link href="/user/settings/tax-shipping" className="block">
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
@@ -77,7 +77,7 @@ export default function Settings() {
           </div>
         </Link>
 
-        <Link href="/settings/banking" className="block">
+        <Link href="/user/settings/banking" className="block">
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">

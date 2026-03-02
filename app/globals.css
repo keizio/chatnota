@@ -176,4 +176,40 @@ body {
     background-color: var(--border);
     color: var(--text);
   }
+
+  .text-text {
+    color: var(--text);
+  }
+
+  .text-text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .bg-primary {
+    background-color: var(--primary);
+  }
+
+  .bg-primary-dark {
+    background-color: var(--primary-dark);
+  }
+
+  .bg-secondary {
+    background-color: var(--secondary);
+  }
+
+  .bg-success {
+    background-color: var(--success);
+  }
+
+  .bg-surface {
+    background-color: var(--surface);
+  }
+
+  .bg-border {
+    background-color: var(--border);
+  }
+
+  .border-border {
+    border-color: var(--border);
+  }
 }

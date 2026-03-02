@@ -60,7 +60,7 @@ export default function InvoicePreview() {
     setIsGenerating(true);
     setTimeout(() => {
       setIsGenerating(false);
-      router.push('/invoice-detail');
+      router.push('/user/invoice-detail')
     }, 2000);
   };
 

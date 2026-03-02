@@ -143,7 +143,7 @@ export default function SocialInbox() {
     };
     
     localStorage.setItem('customerData', JSON.stringify(customerData));
-    router.push('/review');
+    router.push('/user/review')
   };
 
   const handleGenerateInvoice = () => {
