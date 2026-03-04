@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Logo from '@/components/icons/Logo'
 
 type ScreenType = 'dashboard' | 'inbox' | 'invoice-list' | 'integrations' | 'settings';
 
@@ -78,94 +79,123 @@ export default function Sidebar() {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <>
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsMobileMenuOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-[#0f0f0f] rounded-lg text-white"
-      >
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M3 12h18M3 6h18M3 18h18" />
-        </svg>
-      </button>
+		<>
+			{/* Mobile Menu Button */}
+			<button
+				onClick={() => setIsMobileMenuOpen(true)}
+				className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-[#0f0f0f] rounded-lg text-white"
+			>
+				<svg
+					className="w-6 h-6"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="2"
+				>
+					<path d="M3 12h18M3 6h18M3 18h18" />
+				</svg>
+			</button>
 
-      {/* Mobile Overlay */}
-      {isMobileMenuOpen && (
-        <div 
-          className="lg:hidden fixed inset-0 bg-black/50 z-40"
-          onClick={closeMobileMenu}
-        />
-      )}
+			{/* Mobile Overlay */}
+			{isMobileMenuOpen && (
+				<div
+					className="lg:hidden fixed inset-0 bg-black/50 z-40"
+					onClick={closeMobileMenu}
+				/>
+			)}
 
-      {/* Sidebar */}
-      <aside className={`
+			{/* Sidebar */}
+			<aside
+				className={`
         fixed top-0 left-0 z-50 h-screen bg-[#0f0f0f] flex flex-col transition-transform duration-300 ease-in-out
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
         lg:translate-x-0
         w-64
-      `}>
-        {/* Logo */}
-        <div className="p-6 border-b border-[#1a1a1a]">
-          <Link href="/user" className="flex items-center gap-3" onClick={closeMobileMenu}>
-            <div className="w-10 h-10 bg-[#00FFCC] rounded-lg flex items-center justify-center">
-              <span className="text-[#0f0f0f] font-bold text-lg">Φ</span>
-            </div>
-            <span className="text-white font-bold text-lg">Bright Flow</span>
-          </Link>
-        </div>
+      `}
+			>
+				{/* Logo */}
+				<div className="p-6 border-b border-[#1a1a1a]">
+					<Link
+						href="/user"
+						className="flex items-center gap-3"
+						onClick={closeMobileMenu}
+					>
+						<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
+					</Link>
+				</div>
 
-        {/* Close Button (Mobile) */}
-        <button 
-          onClick={closeMobileMenu}
-          className="lg:hidden absolute top-4 right-4 p-2 text-gray-400 hover:text-white"
-        >
-          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-        </button>
+				{/* Close Button (Mobile) */}
+				<button
+					onClick={closeMobileMenu}
+					className="lg:hidden absolute top-4 right-4 p-2 text-gray-400 hover:text-white"
+				>
+					<svg
+						className="w-6 h-6"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+					>
+						<path d="M18 6L6 18M6 6l12 12" />
+					</svg>
+				</button>
 
-        {/* Navigation */}
-        <nav className="flex-1 p-4">
-          <div className="space-y-1">
-            {navItems.map(item => {
-              const active = item.id === 'settings' ? isActiveSettings() : isActive(item.id);
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  onClick={closeMobileMenu}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
-                    active
-                      ? 'bg-[#00FFCC] text-[#0f0f0f]'
-                      : 'text-gray-400 hover:bg-[#1a1a1a] hover:text-white'
-                  }`}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
+				{/* Navigation */}
+				<nav className="flex-1 p-4">
+					<div className="space-y-1">
+						{navItems.map((item) => {
+							const active =
+								item.id === 'settings' ? isActiveSettings() : isActive(item.id)
+							return (
+								<Link
+									key={item.id}
+									href={item.href}
+									onClick={closeMobileMenu}
+									className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
+										active
+											? 'bg-[#00E6B8] text-[#0f0f0f]'
+											: 'text-gray-400 hover:bg-[#1a1a1a] hover:text-white'
+									}`}
+								>
+									{item.icon}
+									<span>{item.label}</span>
+								</Link>
+							)
+						})}
+					</div>
+				</nav>
 
-        {/* User Section */}
-        <div className="p-4 border-t border-[#1a1a1a]">
-          <div className="flex items-center gap-3 px-4 py-3">
-            <div className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-sm">A</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-white font-medium text-sm truncate">Pengguna Admin</p>
-              <p className="text-gray-500 text-xs truncate">admin@brightflow.io</p>
-            </div>
-            <Link href="/" className="text-gray-500 hover:text-white transition-colors">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4m16 16v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5m-8 0h8" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      </aside>
-    </>
-  );
+				{/* User Section */}
+				<div className="p-4 border-t border-[#1a1a1a]">
+					<div className="flex items-center gap-3 px-4 py-3">
+						<div className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center">
+							<span className="text-white font-bold text-sm">A</span>
+						</div>
+						<div className="flex-1 min-w-0">
+							<p className="text-white font-medium text-sm truncate">
+								Pengguna Admin
+							</p>
+							<p className="text-gray-500 text-xs truncate">
+								admin@brightflow.io
+							</p>
+						</div>
+						<Link
+							href="/"
+							className="text-gray-500 hover:text-white transition-colors"
+						>
+							<svg
+								className="w-5 h-5"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+							>
+								<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4m16 16v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5m-8 0h8" />
+							</svg>
+						</Link>
+					</div>
+				</div>
+			</aside>
+		</>
+	)
 }

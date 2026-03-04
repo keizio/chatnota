@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --primary: #00FFCC;
-  --primary-dark: #00E6B8;
+  --primary: #00E6B8;
+  --primary-dark: #00CC99;
   --secondary: #1A1A1A;
   --secondary-light: #2D2D2D;
   --background: #FFFFFF;

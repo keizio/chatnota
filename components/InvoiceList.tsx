@@ -191,7 +191,7 @@ export default function InvoiceList() {
               placeholder="Cari invoice..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00FFCC] focus:border-transparent text-sm"
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00E6B8] focus:border-transparent text-sm"
             />
           </div>
 
@@ -200,7 +200,7 @@ export default function InvoiceList() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#00FFCC]"
+              className="px-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#00E6B8]"
             >
               <option value="all">Semua Status</option>
               <option value="paid">Lunas</option>
@@ -209,7 +209,7 @@ export default function InvoiceList() {
               <option value="overdue">Jatuh Tempo</option>
             </select>
 
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-[#00FFCC] text-[#0f0f0f] font-semibold rounded-lg hover:bg-[#00e6b8] transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2.5 bg-[#00E6B8] text-[#0f0f0f] font-semibold rounded-lg hover:bg-[#00e6b8] transition-colors">
               <FileText className="w-4 h-4" />
               Invoice Baru
             </button>
@@ -319,7 +319,7 @@ export default function InvoiceList() {
             <button className="px-3 py-1.5 text-sm text-gray-500 hover:text-[#0f0f0f] disabled:opacity-50" disabled>
               Sebelumnya
             </button>
-            <button className="px-3 py-1.5 text-sm bg-[#00FFCC] text-[#0f0f0f] font-medium rounded-lg">
+            <button className="px-3 py-1.5 text-sm bg-[#00E6B8] text-[#0f0f0f] font-medium rounded-lg">
               1
             </button>
             <button className="px-3 py-1.5 text-sm text-gray-500 hover:text-[#0f0f0f]">

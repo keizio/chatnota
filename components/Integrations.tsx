@@ -21,7 +21,7 @@ const platforms: Platform[] = [
 
 const PlatformIcon = ({ platform }: { platform: Platform }) => {
   const baseClasses = `w-24 h-24 flex items-center justify-center rounded-2xl transition-all duration-200 shadow-sm`;
-  const connectedClasses = 'bg-[#0f0f0f] text-[#00FFCC] border-2 border-[#00FFCC]';
+  const connectedClasses = 'bg-[#0f0f0f] text-[#00E6B8] border-2 border-[#00E6B8]';
   const disconnectedClasses = 'bg-white text-gray-400 border-2 border-gray-100';
   
   const iconClasses = platform.connected ? connectedClasses : disconnectedClasses;
@@ -53,7 +53,7 @@ const PlatformIcon = ({ platform }: { platform: Platform }) => {
 
   return (
     <button
-      className={`${baseClasses} ${iconClasses} hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00FFCC]`}
+      className={`${baseClasses} ${iconClasses} hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E6B8]`}
       title={`${platform.name} - ${platform.connected ? 'Terhubung' : 'Terputus'}`}
     >
       {getIcon()}
@@ -75,10 +75,10 @@ export default function Integrations() {
       </div>
 
       {/* Sync Status Banner */}
-      <div className="bg-[#0f0f0f] text-white rounded-2xl p-6 border-2 border-[#00FFCC]">
+      <div className="bg-[#0f0f0f] text-white rounded-2xl p-6 border-2 border-[#00E6B8]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-3 h-3 bg-[#00FFCC] rounded-full animate-pulse"></div>
+            <div className="w-3 h-3 bg-[#00E6B8] rounded-full animate-pulse"></div>
             <div>
               <p className="font-bold text-sm">Status Sinkronisasi: Aktif</p>
               <p className="text-xs opacity-80">Terakhir disinkronkan 2 menit lalu</p>

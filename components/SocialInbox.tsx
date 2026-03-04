@@ -170,7 +170,7 @@ export default function SocialInbox() {
             <input
               type="text"
               placeholder="Cari percakapan..."
-              className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg text-sm font-medium focus:outline-none focus:border-[#00FFCC] focus:ring-2 focus:ring-[#00FFCC]/20 transition-all"
+              className="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg text-sm font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
             />
           </div>
           <div className="flex-1 overflow-y-auto">
@@ -281,7 +281,7 @@ export default function SocialInbox() {
               <div className="flex items-center gap-2">
                 <button 
                   onClick={handleApproveInvoice}
-                  className="px-5 py-2.5 text-sm font-bold bg-[#00FFCC] text-[#0f0f0f] rounded-lg hover:bg-[#00e6b8] transition-colors"
+                  className="px-5 py-2.5 text-sm font-bold bg-[#00E6B8] text-[#0f0f0f] rounded-lg hover:bg-[#00e6b8] transition-colors"
                 >
                   Tinjau Invoice
                 </button>
@@ -306,11 +306,11 @@ export default function SocialInbox() {
                 onChange={(e) => setMessageInput(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ketik pesan..."
-                className="flex-1 px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#00FFCC] focus:ring-2 focus:ring-[#00FFCC]/20 transition-all"
+                className="flex-1 px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
               />
               <button
                 onClick={handleSendMessage}
-                className="px-6 py-3 bg-[#00FFCC] text-[#0f0f0f] font-bold rounded-xl hover:bg-[#00e6b8] transition-colors flex items-center gap-2"
+                className="px-6 py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-xl hover:bg-[#00e6b8] transition-colors flex items-center gap-2"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />

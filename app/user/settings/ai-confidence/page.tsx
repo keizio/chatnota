@@ -19,7 +19,7 @@ export default function AIConfidenceSettings() {
   const thresholds = [
     { value: 20, label: 'Conservative', desc: 'Minimum false positives', color: '#1A1A1A' },
     { value: 50, label: 'Moderate', desc: 'Balanced approach', color: '#666666' },
-    { value: 80, label: 'Aggressive', desc: 'Maximum lead capture', color: '#00FFCC' },
+    { value: 80, label: 'Aggressive', desc: 'Maximum lead capture', color: '#00E6B8' },
   ];
 
   return (
@@ -69,7 +69,7 @@ export default function AIConfidenceSettings() {
 
           <div className="mt-8 p-4 bg-surface">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: confidenceLevel < 33 ? '#1A1A1A' : confidenceLevel < 66 ? '#666666' : '#00FFCC' }}></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: confidenceLevel < 33 ? '#1A1A1A' : confidenceLevel < 66 ? '#666666' : '#00E6B8' }}></div>
               <p className="font-bold text-text">{confidence.label}</p>
             </div>
             <p className="text-sm text-text-secondary">{confidence.desc}</p>

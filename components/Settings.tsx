@@ -15,7 +15,7 @@ export default function Settings() {
 
       <div className="space-y-0 max-w-2xl">
         <Link href="/user/settings/security" className="block">
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer">
+          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -35,7 +35,7 @@ export default function Settings() {
         </Link>
 
         <Link href="/user/settings/ai-confidence" className="block">
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer mt-3">
+          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -54,7 +54,7 @@ export default function Settings() {
         </Link>
 
         <Link href="/user/settings/tax-shipping" className="block">
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer mt-3">
+          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -78,7 +78,7 @@ export default function Settings() {
         </Link>
 
         <Link href="/user/settings/banking" className="block">
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00FFCC] hover:shadow-md transition-all cursor-pointer mt-3">
+          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
