@@ -3,10 +3,12 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { api, ApiError } from '@/lib/api';
+import { useAuth } from '@/hooks/useAuth';
 
 function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { updateUser } = useAuth();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -37,6 +39,15 @@ function AuthCallbackContent() {
 				const payload = JSON.parse(atob(accessToken.split('.')[1]))
 				setTokenExpiry(payload.exp)
 
+				const profile = await api.auth.getProfile()
+				updateUser({
+					id: profile.id,
+					email: profile.email,
+					firstName: profile.firstName,
+					lastName: profile.lastName,
+					avatar: profile.avatar,
+				})
+
 				router.push('/user')
 			} catch (err) {
 				if (err instanceof ApiError) {
@@ -48,7 +59,7 @@ function AuthCallbackContent() {
 		}
 
 		handleAuthCallback()
-  }, [searchParams, router]);
+  }, [searchParams, router, updateUser]);
 
   if (error) {
     return (

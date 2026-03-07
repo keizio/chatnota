@@ -20,7 +20,7 @@ import { CheckIcon } from '@/components/icons/Icons';
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
@@ -29,6 +29,13 @@ function LoginForm() {
   const [error, setError] = useState('');
 
   const code = searchParams.get('code');
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace('/user');
+      return;
+    }
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
     if (code) {

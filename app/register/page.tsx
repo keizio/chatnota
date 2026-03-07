@@ -20,7 +20,7 @@ import { CheckIcon } from '@/components/icons/Icons';
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, isAuthenticated } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,6 +30,13 @@ function RegisterForm() {
   const [error, setError] = useState('');
 
   const code = searchParams.get('code');
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace('/user');
+      return;
+    }
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
     if (code) {

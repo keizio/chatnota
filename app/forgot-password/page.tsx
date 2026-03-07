@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -12,12 +12,20 @@ import {
   AuthForm,
 } from '@/components/ui/auth-card';
 import Logo from '@/components/icons/Logo'
+import { useAuth } from '@/hooks/useAuth';
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
+  const { isAuthenticated } = useAuth();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace('/user');
+    }
+  }, [isAuthenticated, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
