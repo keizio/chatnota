@@ -10,40 +10,44 @@ function AuthCallbackContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const code = searchParams.get('code');
-    const errorParam = searchParams.get('error');
+    const handleAuthCallback = async () => {
+			const code = searchParams.get('code')
+			const errorParam = searchParams.get('error')
 
-    if (errorParam) {
-      setError('Google login was denied. Please try again.');
-      return;
-    }
+			if (errorParam) {
+				setError('Google login was denied. Please try again.')
+				return
+			}
 
-    if (!code) {
-      setError('No authorization code received.');
-      return;
-    }
+			if (!code) {
+				setError('No authorization code received.')
+				return
+			}
 
-    (async () => {
-      try {
-        const { accessToken, refreshToken } = await api.auth.googleCallback(code);
-        
-        const { setToken, setRefreshToken, setTokenExpiry } = await import('@/lib/cookies');
-        
-        setToken(accessToken, true);
-        setRefreshToken(refreshToken, true);
-        
-        const payload = JSON.parse(atob(accessToken.split('.')[1]));
-        setTokenExpiry(payload.exp);
-        
-        router.push('/user');
-      } catch (err) {
-        if (err instanceof ApiError) {
-          setError(err.message || 'Login failed. Please try again.');
-        } else {
-          setError('An unexpected error occurred.');
-        }
-      }
-    })();
+			try {
+				const { accessToken, refreshToken } =
+					await api.auth.googleCallback(code)
+
+				const { setToken, setRefreshToken, setTokenExpiry } =
+					await import('@/lib/cookies')
+
+				setToken(accessToken, true)
+				setRefreshToken(refreshToken, true)
+
+				const payload = JSON.parse(atob(accessToken.split('.')[1]))
+				setTokenExpiry(payload.exp)
+
+				router.push('/user')
+			} catch (err) {
+				if (err instanceof ApiError) {
+					setError(err.message || 'Login failed. Please try again.')
+				} else {
+					setError('An unexpected error occurred.')
+				}
+			}
+		}
+
+		handleAuthCallback()
   }, [searchParams, router]);
 
   if (error) {
