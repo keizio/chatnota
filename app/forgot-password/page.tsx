@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
 			<AuthFormContainer>
 				<div className="w-full max-w-md">
 					<div className="lg:hidden mb-8">
-						<Logo width={240} height={120} color="#0C2340" bgColor="#0C2340" />
+						<Logo width={240} height={120} color="#0C2340" bgColor="white" />
 					</div>
 
 					{isSubmitted ? (

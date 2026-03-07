@@ -455,7 +455,7 @@ export default function LandingPage() {
 									width={240}
 									height={120}
 									color="#0C2340"
-									bgColor="#0C2340"
+									bgColor="white"
 								/>
 							</div>
 							<p className="text-gray-500">
