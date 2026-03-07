@@ -1,41 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
 
 export default function TermsPage() {
   return (
 		<div className="min-h-screen bg-white">
-			{/* Header */}
-			<header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="flex items-center justify-between h-16">
-						<Link href="/" className="flex items-center gap-2">
-							<div className="w-10 h-10 bg-[#00E6B8] rounded-lg flex items-center justify-center">
-								<span className="text-[#0f0f0f] font-bold text-lg">Φ</span>
-							</div>
-							<span className="text-xl font-bold text-[#0f0f0f]">
-								Bright Flow
-							</span>
-						</Link>
-						<div className="flex items-center gap-4">
-							<Link href="/login">
-								<Button
-									variant="ghost"
-									className="text-[#0f0f0f] hover:text-[#00E6B8]"
-								>
-									Masuk
-								</Button>
-							</Link>
-							<Link href="/register">
-								<Button className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-semibold">
-									Daftar Gratis
-								</Button>
-							</Link>
-						</div>
-					</div>
-				</div>
-			</header>
+			<Navigation showNavLinks={false} />
 
 			{/* Content */}
 			<main className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
@@ -43,7 +15,7 @@ export default function TermsPage() {
 					<h1 className="text-4xl font-bold text-[#0f0f0f] mb-8">
 						Terms of Service
 					</h1>
-
+          Chat Nota
 					<div className="prose prose-lg max-w-none">
 						<p className="text-gray-600 mb-8">Last updated: March 2, 2026</p>
 
@@ -93,7 +65,7 @@ export default function TermsPage() {
 
 						<section className="mb-10">
 							<h2 className="text-2xl font-bold text-[#0f0f0f] mb-4">
-								4. User Content
+								Chat Notatent
 							</h2>
 							<p className="text-gray-600 mb-4">
 								Our Platform allows you to post, link, store, share and
@@ -176,7 +148,7 @@ export default function TermsPage() {
 							</h2>
 							<p className="text-gray-600 mb-4">
 								We may terminate or suspend your account immediately, without
-								prior notice or liability, for any reason whatsoever, including
+								prior notice or liChat Notar any reason whatsoever, including
 								without limitation if you breach the Terms.
 							</p>
 							<p className="text-gray-600">
@@ -228,25 +200,7 @@ export default function TermsPage() {
 				</div>
 			</main>
 
-			{/* Footer */}
-			<footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 border-t border-gray-100">
-				<div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-					<p className="text-gray-500 text-sm">
-						© 2026 Bright Flow. Semua hak dilindungi.
-					</p>
-					<div className="flex items-center gap-6">
-						<Link
-							href="/privacy"
-							className="text-sm text-gray-500 hover:text-[#0f0f0f]"
-						>
-							Kebijakan Privasi
-						</Link>
-						<Link href="/terms" className="text-sm text-[#0f0f0f] font-medium">
-							Ketentuan Layanan
-						</Link>
-					</div>
-				</div>
-			</footer>
+			<Footer variant="minimal" />
 		</div>
 	)
 }

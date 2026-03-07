@@ -1,41 +1,12 @@
 'use client';
 
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
 
 export default function PrivacyPage() {
   return (
 		<div className="min-h-screen bg-white">
-			{/* Header */}
-			<header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="flex items-center justify-between h-16">
-						<Link href="/" className="flex items-center gap-2">
-							<div className="w-10 h-10 bg-[#00E6B8] rounded-lg flex items-center justify-center">
-								<span className="text-[#0f0f0f] font-bold text-lg">Φ</span>
-							</div>
-							<span className="text-xl font-bold text-[#0f0f0f]">
-								Bright Flow
-							</span>
-						</Link>
-						<div className="flex items-center gap-4">
-							<Link href="/login">
-								<Button
-									variant="ghost"
-									className="text-[#0f0f0f] hover:text-[#00E6B8]"
-								>
-									Masuk
-								</Button>
-							</Link>
-							<Link href="/register">
-								<Button className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-semibold">
-									Daftar Gratis
-								</Button>
-							</Link>
-						</div>
-					</div>
-				</div>
-			</header>
+			<Navigation showNavLinks={false} />
 
 			{/* Content */}
 			<main className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
@@ -195,28 +166,7 @@ export default function PrivacyPage() {
 				</div>
 			</main>
 
-			{/* Footer */}
-			<footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 border-t border-gray-100">
-				<div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-					<p className="text-gray-500 text-sm">
-						© 2026 Bright Flow. Semua hak dilindungi.
-					</p>
-					<div className="flex items-center gap-6">
-						<Link
-							href="/privacy"
-							className="text-sm text-[#0f0f0f] font-medium"
-						>
-							Kebijakan Privasi
-						</Link>
-						<Link
-							href="/terms"
-							className="text-sm text-gray-500 hover:text-[#0f0f0f]"
-						>
-							Ketentuan Layanan
-						</Link>
-					</div>
-				</div>
-			</footer>
+			<Footer variant="minimal" />
 		</div>
 	)
 }
