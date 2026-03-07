@@ -1,9 +1,9 @@
-# SPEC.md - Bright Flow Technical Specification
+# SPEC.md - Chat Nota Technical Specification
 
 ## 1. Project Overview
 
 ### Project Name
-**Bright Flow** - AI-powered Social Commerce Platform
+**Chat Nota** - AI-powered Social Commerce Platform
 
 ### Core Functionality
 An AI-powered social commerce platform that helps businesses identify leads from social media interactions, automate invoice generation, and track revenue analytics in real-time.

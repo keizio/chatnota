@@ -126,7 +126,7 @@ export default function PrivacyPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-[#0f0f0f] mb-4">8. Contact Us</h2>
               <p className="text-gray-600">
-                If you have questions or comments about this policy, you may email us at support@brightflow.io.
+                If you have questions or comments about this policy, you may email us at support@chatnota.id.
               </p>
             </section>
           </div>

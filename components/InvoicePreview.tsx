@@ -72,11 +72,11 @@ export default function InvoicePreview() {
             <div className="w-12 h-12 bg-secondary rounded-[4px] flex items-center justify-center mb-4">
               <span className="text-primary font-bold text-xl">⚡</span>
             </div>
-            <h2 className="font-bold text-text text-lg mb-3">Bright Flow</h2>
+            <h2 className="font-bold text-text text-lg mb-3">Chat Nota</h2>
             <p className="text-xs text-text-secondary leading-relaxed">
-              123 Commerce St, San Francisco, CA 94107
+              123 Commerce St, Jakarta, Indonesia
             </p>
-            <p className="text-xs text-text-secondary mt-2">hello@brightflow.io</p>
+            <p className="text-xs text-text-secondary mt-2">hello@chatnota.id</p>
           </div>
 
           <div className="text-right">

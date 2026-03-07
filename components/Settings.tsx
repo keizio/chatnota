@@ -113,7 +113,7 @@ export default function Settings() {
           </div>
           <div>
             <p className="font-semibold text-[#0f0f0f] mb-1">Support</p>
-            <p className="text-gray-400">help@brightflow.io</p>
+            <p className="text-gray-400">help@chatnota.id</p>
           </div>
         </div>
       </footer>

@@ -4,7 +4,7 @@ import './globals.css'
 import { Providers } from './providers'
 
 export const metadata: Metadata = {
-  title: 'Bright Flow',
+  title: 'Chat Nota',
   description: 'AI-powered social commerce platform',
 }
 

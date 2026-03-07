@@ -4,7 +4,7 @@ This document provides guidelines for agentic coding agents operating in this re
 
 ## Project Overview
 
-- **Project Name**: Bright Flow - AI-powered social commerce platform
+- **Project Name**: Chat Nota - AI-powered social commerce platform
 - **Framework**: Next.js 16.x with React 19
 - **Language**: TypeScript (strict mode enabled)
 - **Styling**: Tailwind CSS v4 with shadcn/ui components
