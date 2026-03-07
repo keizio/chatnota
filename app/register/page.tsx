@@ -121,7 +121,7 @@ function RegisterForm() {
 			<AuthFormContainer>
 				<div className="w-full max-w-md">
 					<div className="lg:hidden mb-8">
-						<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
+						<Logo width={240} height={120} color="#0C2340" bgColor="#0C2340" />
 					</div>
 
 					<div className="mb-8">
@@ -228,7 +228,7 @@ function RegisterForm() {
 						</div>
 
 						<div className="mt-6">
-							<button 
+							<button
 								type="button"
 								onClick={handleGoogleLogin}
 								disabled={isProcessing}

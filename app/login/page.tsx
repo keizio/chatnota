@@ -116,7 +116,7 @@ function LoginForm() {
 			<AuthFormContainer>
 				<div className="w-full max-w-md">
 					<div className="lg:hidden mb-8">
-						<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
+						<Logo width={240} height={120} color="#0C2340" bgColor="#0C2340" />
 					</div>
 
 					<div className="mb-8">
@@ -159,10 +159,12 @@ function LoginForm() {
 
 						<div className="flex items-center justify-between">
 							<label className="flex items-center gap-2 cursor-pointer">
-								<Checkbox 
+								<Checkbox
 									checked={rememberMe}
-									onCheckedChange={(checked) => setRememberMe(checked as boolean)}
-									className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]" 
+									onCheckedChange={(checked) =>
+										setRememberMe(checked as boolean)
+									}
+									className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]"
 								/>
 								<span className="text-sm text-gray-500">Ingat saya</span>
 							</label>
@@ -202,7 +204,7 @@ function LoginForm() {
 						</div>
 
 						<div className="mt-6">
-							<button 
+							<button
 								type="button"
 								onClick={handleGoogleLogin}
 								disabled={isProcessing}

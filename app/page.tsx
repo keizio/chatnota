@@ -451,12 +451,12 @@ export default function LandingPage() {
 					<div className="grid md:grid-cols-4 gap-8 mb-8">
 						<div>
 							<div className="flex items-center gap-2 mb-4">
-								<div className="w-10 h-10 bg-[#00E6B8] rounded-lg flex items-center justify-center">
-									<span className="text-[#0f0f0f] font-bold text-lg">Φ</span>
-								</div>
-								<span className="text-xl font-bold text-[#0f0f0f]">
-									Bright Flow
-								</span>
+								<Logo
+									width={240}
+									height={120}
+									color="#0C2340"
+									bgColor="#0C2340"
+								/>
 							</div>
 							<p className="text-gray-500">
 								Platform social commerce berbasis AI untuk bisnis modern.
