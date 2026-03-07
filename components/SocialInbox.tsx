@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { SocialIcon } from '@/components/icons/SocialIcons';
+import { api } from '@/lib/api';
 
 interface Message {
   id: string;
@@ -20,92 +21,101 @@ interface Conversation {
   aiTag: string;
   isPurchaseIntent?: boolean;
   messages: Message[];
+  status: string;
 }
 
-const conversations: Conversation[] = [
-  {
-    id: '1',
-    username: 'Username123',
-    platform: 'instagram',
-    message: 'Hey! Saya lihat produk Anda dan saya suka. Berapa harga paket premium?',
-    timestamp: '2 menit lalu',
-    aiTag: 'Minat Pembelian Ditemukan',
-    isPurchaseIntent: true,
-    messages: [
-      { id: 'm1', sender: 'customer', content: 'Hey! Saya lihat produk Anda dan saya suka. Berapa harga paket premium?', timestamp: '2 menit lalu' },
-      { id: 'm2', sender: 'user', content: 'Hi! Terima kasih sudah menghubungi. Paket premium kami $199/bulan. Ingin detail lebih lanjut?', timestamp: '1 menit lalu' },
-      { id: 'm3', sender: 'customer', content: 'Ya, tolong! Apakah termasuk semua fitur?', timestamp: '30 detik lalu' },
-    ],
-  },
-  {
-    id: '2',
-    username: 'Fashionista_Sarah',
-    platform: 'instagram',
-    message: 'Halo! Pertanyaan cepat - apakah Anda pengiriman internasional?',
-    timestamp: '15 menit lalu',
-    aiTag: 'Tanya Produk',
-    messages: [
-      { id: 'm1', sender: 'customer', content: 'Halo! Pertanyaan cepat - apakah Anda pengiriman internasional?', timestamp: '15 menit lalu' },
-    ],
-  },
-  {
-    id: '3',
-    username: 'TechGuru_Mike',
-    platform: 'instagram',
-    message: 'Produk Anda terlihat sempurna untuk kebutuhan startup kami. Bisakah kita jadwalkan panggilan?',
-    timestamp: '1 jam lalu',
-    aiTag: 'Lead Bernilai Tinggi',
-    messages: [
-      { id: 'm1', sender: 'customer', content: 'Produk Anda terlihat sempurna untuk kebutuhan startup kami. Bisakah kita jadwalkan panggilan?', timestamp: '1 jam lalu' },
-    ],
-  },
-  {
-    id: '4',
-    username: 'BusinessOwner_Jen',
-    platform: 'instagram',
-    message: 'Apakah ada diskon untuk pesanan bulk? Kami butuh sekitar 50 unit.',
-    timestamp: '3 jam lalu',
-    aiTag: 'Tanya Bulk',
-    isPurchaseIntent: true,
-    messages: [
-      { id: 'm1', sender: 'customer', content: 'Apakah ada diskon untuk pesanan bulk? Kami butuh sekitar 50 unit.', timestamp: '3 jam lalu' },
-    ],
-  },
-];
-
 const getAiTagColor = (tag: string): string => {
-  if (tag === 'Minat Pembelian Ditemukan') {
+  if (tag === 'high_interest' || tag === 'Lead Bernilai Tinggi') {
     return 'bg-[#98FF98] text-[#1A5A1A]';
   }
-  if (tag === 'Lead Bernilai Tinggi') {
+  if (tag === 'price_request' || tag === 'Minat Pembelian Ditemukan') {
     return 'bg-[#FFD700] text-[#4A4000]';
   }
-  if (tag === 'Tanya Bulk') {
+  if (tag === 'enterprise_request' || tag === 'Tanya Bulk') {
     return 'bg-[#E6E6FA] text-[#4A3A8A]';
   }
   return 'bg-[#E0E0E0] text-[#1A1A1A]';
 };
 
+const getAiTagLabel = (tag: string): string => {
+  const tagMap: Record<string, string> = {
+    high_interest: 'Lead Bernilai Tinggi',
+    price_request: 'Minat Pembelian Ditemukan',
+    enterprise_request: 'Tanya Bulk',
+    problem_match: 'Cocok dengan Masalah',
+    support: 'Dukungan',
+    general: 'Umum',
+    new: 'Baru',
+    contacted: 'Dihubungi',
+    qualified: 'Qualified',
+    converted: 'Dikonversi',
+    lost: 'Lost',
+    spam: 'Spam',
+  };
+  return tagMap[tag] || tag;
+};
+
 export default function SocialInbox() {
   const router = useRouter();
-  const [selectedConversation, setSelectedConversation] = useState<Conversation>(conversations[0]);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
   const [messageInput, setMessageInput] = useState('');
-  const [messages, setMessages] = useState<Message[]>(conversations[0].messages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [invoiceSent, setInvoiceSent] = useState(false);
   const [showChatOnMobile, setShowChatOnMobile] = useState(false);
 
-  const handleSendMessage = () => {
-    if (!messageInput.trim()) return;
+  useEffect(() => {
+    const fetchLeads = async () => {
+      try {
+        const leads = await api.leads.getAll();
+        const formattedConversations: Conversation[] = leads.map((lead: any) => ({
+          id: lead.id,
+          username: lead.clientName || lead.clientEmail?.split('@')[0] || 'Unknown',
+          platform: 'instagram',
+          message: lead.message || 'No message',
+          timestamp: lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('id-ID', { minute: '2-digit', hour: '2-digit' }) : 'Baru',
+          aiTag: lead.intent || lead.status || 'new',
+          isPurchaseIntent: lead.intent === 'high_interest' || lead.intent === 'price_request',
+          messages: [],
+          status: lead.status,
+        }));
+        setConversations(formattedConversations);
+        if (formattedConversations.length > 0) {
+          setSelectedConversation(formattedConversations[0]);
+          setMessages(formattedConversations[0].messages);
+        }
+      } catch (error) {
+        console.error('Failed to fetch leads:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchLeads();
+  }, []);
+
+  const handleSendMessage = async () => {
+    if (!messageInput.trim() || !selectedConversation) return;
     
     const newMessage: Message = {
       id: `m${Date.now()}`,
       sender: 'user',
       content: messageInput,
-      timestamp: 'Just now',
+      timestamp: 'Baru saja',
     };
     
     setMessages([...messages, newMessage]);
     setMessageInput('');
+
+    try {
+      await api.leads.createInteraction(selectedConversation.id, {
+        type: 'reply',
+        content: messageInput,
+      });
+    } catch (error) {
+      console.error('Failed to send message:', error);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -127,16 +137,9 @@ export default function SocialInbox() {
   };
 
   const handleApproveInvoice = () => {
-    const customerData = {
-      username: selectedConversation.username,
-      platform: selectedConversation.platform,
-      message: selectedConversation.message,
-      aiTag: selectedConversation.aiTag,
-      isPurchaseIntent: selectedConversation.isPurchaseIntent || false,
-    };
+    if (!selectedConversation) return;
     
-    localStorage.setItem('customerData', JSON.stringify(customerData));
-    router.push('/user/review')
+    router.push(`/user/review?leadId=${selectedConversation.id}`);
   };
 
   const handleGenerateInvoice = () => {
@@ -146,10 +149,20 @@ export default function SocialInbox() {
       id: `m${Date.now()}`,
       sender: 'user',
       content: '🎉 Invoice sent! Please find your payment link below.',
-      timestamp: 'Just now',
+      timestamp: 'Baru saja',
     };
     setMessages([...messages, invoiceMessage]);
   };
+
+  if (isLoading) {
+    return (
+      <main className="p-8 relative z-10">
+        <div className="flex items-center justify-center h-[calc(100vh-150px)]">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="p-8 relative z-10">
@@ -179,7 +192,7 @@ export default function SocialInbox() {
                 key={conversation.id}
                 onClick={() => handleSelectConversation(conversation)}
                 className={`p-4 border-b border-gray-100 cursor-pointer transition-all duration-200 hover:bg-gray-50 ${
-                  selectedConversation.id === conversation.id ? 'bg-gray-50' : ''
+                  selectedConversation?.id === conversation.id ? 'bg-gray-50' : ''
                 } ${conversation.isPurchaseIntent ? 'border-l-4 border-l-[#00FFCC]' : ''}`}
               >
                 <div className="flex items-start gap-3">
@@ -232,20 +245,20 @@ export default function SocialInbox() {
                 
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
-                    <SocialIcon platform={selectedConversation.platform} className="w-5 h-5 text-white" />
+                    <SocialIcon platform={selectedConversation?.platform || 'instagram'} className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#0f0f0f]">{selectedConversation.username}</p>
+                    <p className="font-semibold text-[#0f0f0f]">{selectedConversation?.username || 'Unknown'}</p>
                     <p className="text-xs text-gray-500">Instagram</p>
                   </div>
                 </div>
               </div>
               <span
                 className={`inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider ${getAiTagColor(
-                  selectedConversation.aiTag
+                  selectedConversation?.aiTag || 'new'
                 )}`}
               >
-                {selectedConversation.aiTag}
+                {getAiTagLabel(selectedConversation?.aiTag || 'new')}
               </span>
             </div>
           </div>
@@ -272,7 +285,7 @@ export default function SocialInbox() {
             ))}
           </div>
 
-          {selectedConversation.isPurchaseIntent && !invoiceSent && (
+          {selectedConversation?.isPurchaseIntent && !invoiceSent && (
             <div className="px-6 py-4 border-t border-gray-100 bg-green-50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold text-[#0f0f0f]">Minat Pembelian Terdeteksi</span>

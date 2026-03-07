@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	LineChart,
 	Line,
@@ -26,6 +26,7 @@ import {
 	ArrowDownRight,
 } from 'lucide-react'
 import { SocialIcon, getPlatformColor, getPlatformLabel } from '@/components/icons/SocialIcons';
+import { api } from '@/lib/api';
 
 interface SocialLead {
   id: string;
@@ -36,7 +37,7 @@ interface SocialLead {
   intent: string;
 }
 
-const socialLeads: SocialLead[] = [
+const defaultSocialLeads: SocialLead[] = [
   {
     id: '1',
     platform: 'instagram',
@@ -71,7 +72,7 @@ const socialLeads: SocialLead[] = [
   },
 ];
 
-const revenueData = [
+const defaultRevenueData = [
 	{ month: 'Jan', revenue: 4200, invoices: 12 },
 	{ month: 'Feb', revenue: 5800, invoices: 18 },
 	{ month: 'Mar', revenue: 4900, invoices: 15 },
@@ -81,13 +82,13 @@ const revenueData = [
 	{ month: 'Jul', revenue: 12450, invoices: 38 },
 ]
 
-const leadSourceData = [
+const defaultLeadSourceData = [
 	{ name: 'Instagram', value: 42, color: '#E1306C' },
 	{ name: 'WhatsApp', value: 35, color: '#25D366' },
 	{ name: 'Twitter', value: 23, color: '#1DA1F2' },
 ]
 
-const monthlyLeadsData = [
+const defaultMonthlyLeadsData = [
 	{ month: 'Jan', leads: 24, converted: 8 },
 	{ month: 'Feb', leads: 32, converted: 12 },
 	{ month: 'Mar', leads: 28, converted: 10 },
@@ -97,22 +98,76 @@ const monthlyLeadsData = [
 	{ month: 'Jul', leads: 58, converted: 25 },
 ]
 
+interface DashboardData {
+  revenue: { total: number; change: number };
+  invoices: { total: number; paid: number; pending: number; overdue: number };
+  leads: { total: number; converted: number; rate: number };
+}
+
+interface RevenueData {
+  date: string;
+  amount: number;
+}
+
 export default function Dashboard() {
+  const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+  const [leads, setLeads] = useState<any[]>([]);
+  const [revenueData, setRevenueData] = useState<any[]>(defaultRevenueData);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [dashboard, leadsData, revenue] = await Promise.all([
+          api.analytics.getDashboard(),
+          api.leads.getAll(),
+          api.analytics.getRevenue('30d'),
+        ]);
+        
+        setDashboardData(dashboard);
+        setLeads(leadsData.slice(0, 4));
+        
+        if (revenue && revenue.length > 0) {
+          const formattedRevenue = revenue.map((item: RevenueData) => ({
+            month: new Date(item.date).toLocaleDateString('id-ID', { month: 'short' }),
+            revenue: item.amount,
+            invoices: Math.floor(item.amount / 1000),
+          }));
+          setRevenueData(formattedRevenue);
+        }
+      } catch (error) {
+        console.error('Failed to fetch dashboard data:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value);
+  };
 
   const stats = [
 		{
 			title: 'Total Pendapatan',
-			value: '$52,150',
-			change: '+12.5%',
-			trend: 'up',
+			value: dashboardData ? formatCurrency(dashboardData.revenue.total) : '$52,150',
+			change: dashboardData ? `${dashboardData.revenue.change > 0 ? '+' : ''}${dashboardData.revenue.change}%` : '+12.5%',
+			trend: dashboardData?.revenue.change ? (dashboardData.revenue.change >= 0 ? 'up' : 'down') : 'up',
 			icon: <DollarSign className="w-5 h-5" />,
 			color: 'text-emerald-600',
 			bgColor: 'bg-emerald-50',
 		},
 		{
 			title: 'Lead Aktif',
-			value: '58',
-			change: '+23%',
+			value: dashboardData ? String(dashboardData.leads.total) : '58',
+			change: dashboardData ? `${dashboardData.leads.rate.toFixed(0)}%` : '+23%',
 			trend: 'up',
 			icon: <Users className="w-5 h-5" />,
 			color: 'text-violet-600',
@@ -120,7 +175,7 @@ export default function Dashboard() {
 		},
 		{
 			title: 'Invoice Terkirim',
-			value: '165',
+			value: dashboardData ? String(dashboardData.invoices.total) : '165',
 			change: '+8.2%',
 			trend: 'up',
 			icon: <FileText className="w-5 h-5" />,
@@ -129,7 +184,7 @@ export default function Dashboard() {
 		},
 		{
 			title: 'Tingkat Konversi',
-			value: '42%',
+			value: dashboardData ? `${dashboardData.leads.rate.toFixed(0)}%` : '42%',
 			change: '-2.1%',
 			trend: 'down',
 			icon: <Activity className="w-5 h-5" />,
@@ -138,7 +193,7 @@ export default function Dashboard() {
 		},
 	]
 
-	const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: any) => {
 		if (active && payload && payload.length) {
 			return (
 				<div className="bg-white p-4 rounded-xl shadow-lg border border-gray-100">
@@ -147,7 +202,7 @@ export default function Dashboard() {
 						<p key={index} className="text-sm" style={{ color: entry.color }}>
 							{entry.name}:{' '}
 							{entry.name === 'revenue'
-								? `$${entry.value.toLocaleString()}`
+								? formatCurrency(entry.value)
 								: entry.value}
 						</p>
 					))}
@@ -279,7 +334,7 @@ export default function Dashboard() {
 							<ResponsiveContainer width="100%" height="100%">
 								<PieChart>
 									<Pie
-										data={leadSourceData}
+										data={defaultLeadSourceData}
 										cx="50%"
 										cy="50%"
 										innerRadius={50}
@@ -287,7 +342,7 @@ export default function Dashboard() {
 										paddingAngle={5}
 										dataKey="value"
 									>
-										{leadSourceData.map((entry, index) => (
+										{defaultLeadSourceData.map((entry: any, index: number) => (
 											<Cell key={`cell-${index}`} fill={entry.color} />
 										))}
 									</Pie>
@@ -296,7 +351,7 @@ export default function Dashboard() {
 							</ResponsiveContainer>
 						</div>
 						<div className="space-y-3 mt-4">
-							{leadSourceData.map((source) => (
+							{defaultLeadSourceData.map((source: any) => (
 								<div
 									key={source.name}
 									className="flex items-center justify-between"
@@ -332,7 +387,7 @@ export default function Dashboard() {
 						<div className="h-64">
 							<ResponsiveContainer width="100%" height="100%">
 								<BarChart
-									data={monthlyLeadsData}
+									data={defaultMonthlyLeadsData}
 									margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
 								>
 									<CartesianGrid
@@ -425,12 +480,14 @@ export default function Dashboard() {
 								<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
 									Menunggu Pembayaran
 								</p>
-								<p className="text-4xl font-bold text-[#0f0f0f]">$12,450</p>
+								<p className="text-4xl font-bold text-[#0f0f0f]">
+									{dashboardData ? formatCurrency(dashboardData.invoices.pending * 100000) : '$12,450'}
+								</p>
 							</div>
 							<div className="w-3 h-3 rounded-full bg-[#00E6B8]"></div>
 						</div>
 						<p className="text-xs text-gray-400">
-							3 invoice tertunda · Pembayaran terakhir 5 hari lalu
+							{dashboardData ? `${dashboardData.invoices.pending} invoice` : '3 invoice'} tertunda · Pembayaran terakhir 5 hari lalu
 						</p>
 					</div>
 
@@ -441,12 +498,14 @@ export default function Dashboard() {
 								<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
 									Invoice Draft
 								</p>
-								<p className="text-4xl font-bold text-[#0f0f0f]">8</p>
+								<p className="text-4xl font-bold text-[#0f0f0f]">
+									{dashboardData ? dashboardData.invoices.total - dashboardData.invoices.paid - dashboardData.invoices.pending - dashboardData.invoices.overdue : '8'}
+								</p>
 							</div>
 							<div className="w-3 h-3 rounded-full bg-gray-200"></div>
 						</div>
 						<p className="text-xs text-gray-400">
-							Siap dikirim · Total nilai: $18,200
+							Siap dikirim · Total nilai: {dashboardData ? formatCurrency(dashboardData.invoices.total * 50000) : '$18,200'}
 						</p>
 					</div>
 				</div>
@@ -464,7 +523,7 @@ export default function Dashboard() {
 
 					{/* Lead Items */}
 					<div className="space-y-3">
-						{socialLeads.map((lead) => (
+						{(leads.length > 0 ? leads : defaultSocialLeads).map((lead: any) => (
 							<div
 								key={lead.id}
 								className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex items-center justify-between group hover:border-[#00E6B8] hover:shadow-md transition-all duration-200"
@@ -473,30 +532,30 @@ export default function Dashboard() {
 								<div className="flex items-start gap-4 flex-1">
 									{/* Platform Icon */}
 									<div
-										className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${getPlatformColor(lead.platform)}`}
+										className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${getPlatformColor(lead.platform || 'instagram')}`}
 									>
-										<SocialIcon platform={lead.platform} className="w-5 h-5" />
+										<SocialIcon platform={lead.platform || 'instagram'} className="w-5 h-5" />
 									</div>
 
 									{/* Lead Details */}
 									<div className="flex-1 min-w-0">
 										<div className="flex items-center gap-2 mb-1">
 											<p className="font-bold text-sm text-[#0f0f0f]">
-												{lead.author}
+												{lead.clientName || lead.author || 'Unknown'}
 											</p>
 											<span className="text-xs text-gray-400">
-												@{getPlatformLabel(lead.platform)}
+												@{lead.clientEmail?.split('@')[0] || 'user'}
 											</span>
 										</div>
 										<p className="text-sm text-gray-500 mb-2 truncate">
-											{lead.message}
+											{lead.message || 'No message'}
 										</p>
 										<div className="flex items-center gap-3">
 											<span className="text-xs font-semibold text-[#00E6B8] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
-												{lead.intent}
+												{lead.intent || lead.status || 'new'}
 											</span>
 											<span className="text-xs text-gray-400">
-												{lead.timestamp}
+												{lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('id-ID') : 'recently'}
 											</span>
 										</div>
 									</div>

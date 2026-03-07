@@ -1,0 +1,248 @@
+import { getToken } from './cookies';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://chatnota-api.solutip.com';
+
+interface RequestOptions extends RequestInit {
+  token?: string;
+}
+
+class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
+  const { token, ...fetchOptions } = options;
+
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...options.headers,
+  };
+
+  const authToken = token || getToken();
+  if (authToken) {
+    (headers as Record<string, string>)['Authorization'] = `Bearer ${authToken}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...fetchOptions,
+    headers,
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: 'An error occurred' }));
+    throw new ApiError(response.status, error.message);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return response.json();
+}
+
+export const api = {
+  auth: {
+    googleAuthUrl: () => request<{ url: string }>('/auth/google'),
+    googleCallback: (code: string) => request<{ accessToken: string; refreshToken: string }>(`/auth/google/callback?code=${code}`),
+    googleTokenExchange: (idToken: string) => request<{ accessToken: string; refreshToken: string }>('/auth/google/token', { method: 'POST', body: JSON.stringify({ idToken }) }),
+    register: (data: { email: string; password: string; firstName: string; lastName?: string }) => request<{ accessToken: string; refreshToken: string }>('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
+    login: (data: { email: string; password: string }) => request<{ accessToken: string; refreshToken: string }>('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
+    logout: () => request('/auth/logout', { method: 'POST' }),
+    refresh: (refreshToken: string) => request<{ accessToken: string; refreshToken: string }>('/auth/refresh', { method: 'POST', body: JSON.stringify({ refreshToken }) }),
+    getProfile: () => request<{ id: string; email: string; firstName: string; lastName: string; avatar?: string }>('/auth/me'),
+    forgotPassword: (email: string) => request('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+    resetPassword: (token: string, newPassword: string) => request('/auth/reset-password', { method: 'POST', body: JSON.stringify({ token, newPassword }) }),
+  },
+
+  users: {
+    getProfile: () => request('/users/profile'),
+    updateProfile: (data: { firstName?: string; lastName?: string; avatar?: string; preferredPaymentProvider?: 'stripe' | 'xendit' | 'midtrans'; preferences?: object }) => request('/users/profile', { method: 'PATCH', body: JSON.stringify(data) }),
+    changePassword: (currentPassword: string, newPassword: string) => request('/users/password', { method: 'PATCH', body: JSON.stringify({ currentPassword, newPassword }) }),
+    deleteAccount: () => request('/users/account', { method: 'DELETE' }),
+    uploadAvatar: async (file: File) => {
+      const formData = new FormData();
+      formData.append('file', file);
+      const token = getToken();
+      const response = await fetch(`${API_BASE_URL}/users/avatar`, {
+        method: 'POST',
+        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+        body: formData,
+      });
+      if (!response.ok) throw new ApiError(response.status, 'Failed to upload avatar');
+      return response.json();
+    },
+  },
+
+  invoices: {
+    getAll: () => request<Array<{
+      id: string;
+      clientEmail: string;
+      clientName: string;
+      clientPhone?: string;
+      clientAddress?: string;
+      items: Array<{ description: string; quantity: number; unitPrice: number }>;
+      taxRate: number;
+      discountAmount: number;
+      status: 'draft' | 'pending' | 'paid' | 'overdue' | 'cancelled';
+      dueDate: string;
+      notes?: string;
+      total: number;
+      createdAt: string;
+    }>>('/invoices'),
+    getById: (id: string) => request<{
+      id: string;
+      clientEmail: string;
+      clientName: string;
+      clientPhone?: string;
+      clientAddress?: string;
+      items: Array<{ description: string; quantity: number; unitPrice: number }>;
+      taxRate: number;
+      discountAmount: number;
+      status: 'draft' | 'pending' | 'paid' | 'overdue' | 'cancelled';
+      dueDate: string;
+      notes?: string;
+      total: number;
+      createdAt: string;
+    }>(`/invoices/${id}`),
+    create: (data: {
+      clientEmail: string;
+      clientName: string;
+      clientPhone?: string;
+      clientAddress?: string;
+      items: Array<{ description: string; quantity: number; unitPrice: number }>;
+      taxRate?: number;
+      discountAmount?: number;
+      dueDate?: string;
+      notes?: string;
+      leadId?: string;
+    }) => request('/invoices', { method: 'POST', body: JSON.stringify(data) }),
+    update: (id: string, data: Partial<{
+      clientEmail: string;
+      clientName: string;
+      clientPhone: string;
+      clientAddress: string;
+      taxRate: number;
+      discountAmount: number;
+      status: 'draft' | 'pending' | 'paid' | 'overdue' | 'cancelled';
+      dueDate: string;
+      notes: string;
+    }>) => request(`/invoices/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    delete: (id: string) => request(`/invoices/${id}`, { method: 'DELETE' }),
+    send: (id: string) => request(`/invoices/${id}/send`, { method: 'POST' }),
+    markPaid: (id: string) => request(`/invoices/${id}/mark-paid`, { method: 'POST' }),
+    getPdf: (id: string) => request<Blob>(`/invoices/${id}/pdf`),
+  },
+
+  leads: {
+    getAll: () => request<Array<{
+      id: string;
+      clientName: string;
+      clientEmail?: string;
+      clientPhone?: string;
+      message: string;
+      messageTranslated?: string;
+      intent?: string;
+      confidenceScore?: number;
+      status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam';
+      extractedData?: object;
+      createdAt: string;
+    }>>('/leads'),
+    getStats: () => request<{
+      total: number;
+      new: number;
+      contacted: number;
+      qualified: number;
+      converted: number;
+      lost: number;
+    }>('/leads/stats'),
+    getById: (id: string) => request<{
+      id: string;
+      clientName: string;
+      clientEmail?: string;
+      clientPhone?: string;
+      message: string;
+      messageTranslated?: string;
+      intent?: string;
+      confidenceScore?: number;
+      status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam';
+      extractedData?: object;
+      createdAt: string;
+    }>(`/leads/${id}`),
+    update: (id: string, data: Partial<{
+      message: string;
+      messageTranslated: string;
+      intent: 'high_interest' | 'price_request' | 'problem_match' | 'enterprise_request' | 'support' | 'general';
+      confidenceScore: number;
+      status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam';
+      extractedData: object;
+    }>) => request(`/leads/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    delete: (id: string) => request(`/leads/${id}`, { method: 'DELETE' }),
+    updateStatus: (id: string, status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam') => request(`/leads/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+    createInteraction: (id: string, data: {
+      type: 'reply' | 'create_invoice' | 'add_note' | 'status_change';
+      content?: string;
+      metadata?: object;
+    }) => request(`/leads/${id}/interaction`, { method: 'POST', body: JSON.stringify(data) }),
+    convertToInvoice: (id: string, data: {
+      clientName: string;
+      clientEmail: string;
+      clientPhone?: string;
+      clientAddress?: string;
+      dueDate?: string;
+    }) => request(`/leads/${id}/convert`, { method: 'POST', body: JSON.stringify(data) }),
+  },
+
+  settings: {
+    get: () => request<{
+      business: { name: string; logo?: string; address?: string; phone?: string; email?: string; website?: string; taxId?: string };
+      invoice: { prefix: string; nextNumber: number; defaultDueDays: number; defaultTaxRate: number; defaultPaymentTerms?: string; notes?: string; footerText?: string };
+      ai: { confidenceThreshold: number; autoReply: boolean; autoCreateLead: boolean; sentimentAnalysis: boolean };
+      notifications: { newLead: boolean; invoicePaid: boolean; invoiceOverdue: boolean; weeklyReport: boolean };
+      banking: { bankName?: string; accountNumber?: string; accountName?: string; swiftCode?: string };
+    }>('/settings'),
+    update: (data: {
+      business?: object;
+      invoice?: object;
+      ai?: object;
+      notifications?: object;
+      banking?: object;
+    }) => request('/settings', { method: 'PATCH', body: JSON.stringify(data) }),
+    updateBusiness: (data: { name?: string; logo?: string; address?: string; phone?: string; email?: string; website?: string; taxId?: string }) => request('/settings/business', { method: 'PATCH', body: JSON.stringify(data) }),
+    updateInvoiceSettings: (data: { prefix?: string; nextNumber?: number; defaultDueDays?: number; defaultTaxRate?: number; defaultPaymentTerms?: string; notes?: string; footerText?: string }) => request('/settings/invoice', { method: 'PATCH', body: JSON.stringify(data) }),
+    updateAiSettings: (data: { confidenceThreshold?: number; autoReply?: boolean; autoCreateLead?: boolean; sentimentAnalysis?: boolean }) => request('/settings/ai', { method: 'PATCH', body: JSON.stringify(data) }),
+    updateNotifications: (data: { newLead?: boolean; invoicePaid?: boolean; invoiceOverdue?: boolean; weeklyReport?: boolean }) => request('/settings/notifications', { method: 'PATCH', body: JSON.stringify(data) }),
+    updateBanking: (data: { bankName?: string; accountNumber?: string; accountName?: string; swiftCode?: string }) => request('/settings/banking', { method: 'PATCH', body: JSON.stringify(data) }),
+  },
+
+  analytics: {
+    getDashboard: () => request<{
+      revenue: { total: number; change: number };
+      invoices: { total: number; paid: number; pending: number; overdue: number };
+      leads: { total: number; converted: number; rate: number };
+    }>('/analytics/dashboard'),
+    getRevenue: (period?: string) => request<Array<{ date: string; amount: number }>>(`/analytics/revenue?${period ? `period=${period}` : ''}`),
+    getLeads: () => request<{ total: number; byStatus: Record<string, number>; conversionRate: number }>('/analytics/leads'),
+    getInvoices: () => request<{ total: number; byStatus: Record<string, number>; totalRevenue: number }>('/analytics/invoices'),
+    getAiInsights: () => request<Array<{ type: string; message: string; date: string }>>('/analytics/ai-insights'),
+  },
+
+  integrations: {
+    getAll: () => request<Array<{ provider: string; connected: boolean; lastSync?: string }>>('/integrations'),
+    getByProvider: (provider: string) => request<{ provider: string; connected: boolean; lastSync?: string; config?: object }>(`/integrations/${provider}`),
+    connect: (provider: string, data?: object) => request(`/integrations/${provider}/connect`, { method: 'POST', body: JSON.stringify(data || {}) }),
+    disconnect: (provider: string) => request(`/integrations/${provider}/disconnect`, { method: 'POST' }),
+    sync: (provider: string) => request(`/integrations/${provider}/sync`, { method: 'POST' }),
+  },
+
+  notifications: {
+    send: (type: string, data: object) => request('/notifications/send', { method: 'POST', body: JSON.stringify({ type, data }) }),
+    sendEmail: (subject: string, body: string) => request('/notifications/email', { method: 'POST', body: JSON.stringify({ subject, body }) }),
+    sendPush: (title: string, body: string) => request('/notifications/push', { method: 'POST', body: JSON.stringify({ title, body }) }),
+    sendSms: (message: string) => request('/notifications/sms', { method: 'POST', body: JSON.stringify({ message }) }),
+  },
+};
+
+export { API_BASE_URL, ApiError };

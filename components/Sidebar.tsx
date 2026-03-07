@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Logo from '@/components/icons/Logo'
+import { useAuth } from '@/hooks/useAuth';
 
 type ScreenType = 'dashboard' | 'inbox' | 'invoice-list' | 'integrations' | 'settings';
 
@@ -67,7 +68,14 @@ const navItems: { id: ScreenType; label: string; href: string; icon: React.React
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleLogout = async () => {
+    await logout();
+    router.push('/login');
+  };
 
   const isActive = (id: ScreenType): boolean => {
     if (id === 'dashboard') return pathname === '/user';
@@ -169,19 +177,26 @@ export default function Sidebar() {
 				<div className="p-4 border-t border-[#1a1a1a]">
 					<div className="flex items-center gap-3 px-4 py-3">
 						<div className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center">
-							<span className="text-white font-bold text-sm">A</span>
+							{user?.avatar ? (
+								<img src={user.avatar} alt="" className="w-10 h-10 rounded-full object-cover" />
+							) : (
+								<span className="text-white font-bold text-sm">
+									{user?.firstName?.charAt(0).toUpperCase() || 'U'}
+								</span>
+							)}
 						</div>
 						<div className="flex-1 min-w-0">
 							<p className="text-white font-medium text-sm truncate">
-								Pengguna Admin
+								{user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Pengguna'}
 							</p>
 							<p className="text-gray-500 text-xs truncate">
-								admin@brightflow.io
+								{user?.email || 'Loading...'}
 							</p>
 						</div>
-						<Link
-							href="/"
+						<button
+							onClick={handleLogout}
 							className="text-gray-500 hover:text-white transition-colors"
+							title="Logout"
 						>
 							<svg
 								className="w-5 h-5"
@@ -192,7 +207,7 @@ export default function Sidebar() {
 							>
 								<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4m16 16v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5m-8 0h8" />
 							</svg>
-						</Link>
+						</button>
 					</div>
 				</div>
 			</aside>

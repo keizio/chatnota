@@ -13,20 +13,40 @@ import {
   AuthForm,
 } from '@/components/ui/auth-card';
 import Logo from '@/components/icons/Logo'
+import { useAuth } from '@/hooks/useAuth';
+import { ApiError } from '@/lib/api';
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { register } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [agreeTerms, setAgreeTerms] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setTimeout(() => {
-      router.push('/home');
-    }, 1000);
+    setError('');
+
+    try {
+      const nameParts = name.trim().split(' ');
+      const firstName = nameParts[0];
+      const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : undefined;
+      
+      await register(email, password, firstName, lastName);
+      router.push('/user');
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message || 'Registration failed. Please try again.');
+      } else {
+        setError('An unexpected error occurred');
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -145,6 +165,8 @@ export default function RegisterPage() {
 
 						<div className="flex items-start gap-2">
 							<Checkbox
+								checked={agreeTerms}
+								onCheckedChange={(checked) => setAgreeTerms(checked as boolean)}
 								className="w-4 h-4 mt-0.5 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]"
 								required
 							/>
@@ -165,6 +187,12 @@ export default function RegisterPage() {
 								</Link>
 							</span>
 						</div>
+
+						{error && (
+							<div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
+								{error}
+							</div>
+						)}
 
 						<Button
 							type="submit"

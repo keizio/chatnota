@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { 
   Search, 
   MoreVertical, 
@@ -12,126 +13,70 @@ import {
   FileText,
   Eye
 } from 'lucide-react';
+import { api } from '@/lib/api';
 
 interface Invoice {
   id: string;
-  invoiceNumber: string;
-  client: string;
-  email: string;
-  amount: number;
-  status: 'paid' | 'pending' | 'draft' | 'overdue';
-  date: string;
+  invoiceNumber?: string;
+  clientName: string;
+  clientEmail: string;
+  total: number;
+  status: 'paid' | 'pending' | 'draft' | 'overdue' | 'cancelled';
+  createdAt: string;
   dueDate: string;
 }
-
-const invoices: Invoice[] = [
-  {
-    id: '1',
-    invoiceNumber: 'INV-2024-001',
-    client: 'Sarah Chen',
-    email: 'sarah@startup.io',
-    amount: 2500,
-    status: 'paid',
-    date: '2024-01-15',
-    dueDate: '2024-02-15',
-  },
-  {
-    id: '2',
-    invoiceNumber: 'INV-2024-002',
-    client: 'Marcus Rodriguez',
-    email: 'marcus@techcorp.com',
-    amount: 4200,
-    status: 'pending',
-    date: '2024-01-20',
-    dueDate: '2024-02-20',
-  },
-  {
-    id: '3',
-    invoiceNumber: 'INV-2024-003',
-    client: 'Alex Kumar',
-    email: 'alex@workflow.io',
-    amount: 1800,
-    status: 'overdue',
-    date: '2024-01-10',
-    dueDate: '2024-01-25',
-  },
-  {
-    id: '4',
-    invoiceNumber: 'INV-2024-004',
-    client: 'Jordan Blake',
-    email: 'jordan@enterprise.co',
-    amount: 8500,
-    status: 'pending',
-    date: '2024-01-22',
-    dueDate: '2024-02-22',
-  },
-  {
-    id: '5',
-    invoiceNumber: 'INV-2024-005',
-    client: 'Emily Watson',
-    email: 'emily@design.studio',
-    amount: 1200,
-    status: 'draft',
-    date: '2024-01-25',
-    dueDate: '2024-02-25',
-  },
-  {
-    id: '6',
-    invoiceNumber: 'INV-2024-006',
-    client: 'David Kim',
-    email: 'david@startup.io',
-    amount: 3200,
-    status: 'paid',
-    date: '2024-01-18',
-    dueDate: '2024-02-18',
-  },
-  {
-    id: '7',
-    invoiceNumber: 'INV-2024-007',
-    client: 'Lisa Park',
-    email: 'lisa@agency.com',
-    amount: 2100,
-    status: 'pending',
-    date: '2024-01-23',
-    dueDate: '2024-02-23',
-  },
-  {
-    id: '8',
-    invoiceNumber: 'INV-2024-008',
-    client: 'Tom Wilson',
-    email: 'tom@consulting.io',
-    amount: 950,
-    status: 'overdue',
-    date: '2024-01-08',
-    dueDate: '2024-01-23',
-  },
-];
 
 const statusConfig = {
   paid: { label: 'Lunas', color: 'bg-emerald-50 text-emerald-700', icon: CheckCircle },
   pending: { label: 'Tertunda', color: 'bg-amber-50 text-amber-700', icon: Clock },
   draft: { label: 'Draft', color: 'bg-gray-50 text-gray-600', icon: FileText },
   overdue: { label: 'Jatuh Tempo', color: 'bg-rose-50 text-rose-700', icon: AlertCircle },
+  cancelled: { label: 'Dibatalkan', color: 'bg-gray-50 text-gray-400', icon: FileText },
 };
 
 export default function InvoiceList() {
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedInvoices, setSelectedInvoices] = useState<string[]>([]);
 
+  useEffect(() => {
+    const fetchInvoices = async () => {
+      try {
+        const data = await api.invoices.getAll();
+        setInvoices(data);
+      } catch (error) {
+        console.error('Failed to fetch invoices:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchInvoices();
+  }, []);
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0,
+    }).format(amount);
+  };
+
   const filteredInvoices = invoices.filter((invoice) => {
     const matchesSearch = 
-      invoice.client.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      invoice.invoiceNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      invoice.email.toLowerCase().includes(searchQuery.toLowerCase());
+      invoice.clientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (invoice.invoiceNumber || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      invoice.clientEmail.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus = statusFilter === 'all' || invoice.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
 
-  const totalAmount = invoices.reduce((sum, inv) => sum + inv.amount, 0);
-  const paidAmount = invoices.filter(i => i.status === 'paid').reduce((sum, inv) => sum + inv.amount, 0);
-  const pendingAmount = invoices.filter(i => i.status === 'pending').reduce((sum, inv) => sum + inv.amount, 0);
-  const overdueAmount = invoices.filter(i => i.status === 'overdue').reduce((sum, inv) => sum + inv.amount, 0);
+  const totalAmount = invoices.reduce((sum, inv) => sum + inv.total, 0);
+  const paidAmount = invoices.filter(i => i.status === 'paid').reduce((sum, inv) => sum + inv.total, 0);
+  const pendingAmount = invoices.filter(i => i.status === 'pending').reduce((sum, inv) => sum + inv.total, 0);
+  const overdueAmount = invoices.filter(i => i.status === 'overdue').reduce((sum, inv) => sum + inv.total, 0);
 
   const toggleSelectAll = () => {
     if (selectedInvoices.length === filteredInvoices.length) {
@@ -146,6 +91,24 @@ export default function InvoiceList() {
       prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
     );
   };
+
+  const handleSendInvoice = async (id: string) => {
+    try {
+      await api.invoices.send(id);
+    } catch (error) {
+      console.error('Failed to send invoice:', error);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <main className="p-8 relative z-10">
+        <div className="flex items-center justify-center h-[calc(100vh-150px)]">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="p-8 relative z-10">
@@ -261,12 +224,12 @@ export default function InvoiceList() {
                     </td>
                     <td className="p-4">
                       <div>
-                        <p className="font-medium text-sm text-[#0f0f0f]">{invoice.client}</p>
-                        <p className="text-xs text-gray-400">{invoice.email}</p>
+                        <p className="font-medium text-sm text-[#0f0f0f]">{invoice.clientName}</p>
+                        <p className="text-xs text-gray-400">{invoice.clientEmail}</p>
                       </div>
                     </td>
                     <td className="p-4">
-                      <span className="font-semibold text-sm text-[#0f0f0f]">${invoice.amount.toLocaleString()}</span>
+                      <span className="font-semibold text-sm text-[#0f0f0f]">{formatCurrency(invoice.total)}</span>
                     </td>
                     <td className="p-4">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold ${statusConfig[invoice.status].color}`}>
@@ -275,7 +238,7 @@ export default function InvoiceList() {
                       </span>
                     </td>
                     <td className="p-4">
-                      <span className="text-sm text-gray-500">{invoice.date}</span>
+                      <span className="text-sm text-gray-500">{new Date(invoice.createdAt).toLocaleDateString('id-ID')}</span>
                     </td>
                     <td className="p-4">
                       <span className="text-sm text-gray-500">{invoice.dueDate}</span>

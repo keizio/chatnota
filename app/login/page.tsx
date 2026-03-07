@@ -13,19 +13,35 @@ import {
   AuthForm,
 } from '@/components/ui/auth-card';
 import Logo from '@/components/icons/Logo'
+import { useAuth } from '@/hooks/useAuth';
+import { ApiError } from '@/lib/api';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setTimeout(() => {
+    setError('');
+
+    try {
+      await login(email, password, rememberMe);
       router.push('/user');
-    }, 1000);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message || 'Login failed. Please check your credentials.');
+      } else {
+        setError('An unexpected error occurred');
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -131,7 +147,11 @@ export default function LoginPage() {
 
 						<div className="flex items-center justify-between">
 							<label className="flex items-center gap-2 cursor-pointer">
-								<Checkbox className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]" />
+								<Checkbox 
+									checked={rememberMe}
+									onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+									className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]" 
+								/>
 								<span className="text-sm text-gray-500">Ingat saya</span>
 							</label>
 							<Link
@@ -141,6 +161,12 @@ export default function LoginPage() {
 								Lupa kata sandi?
 							</Link>
 						</div>
+
+						{error && (
+							<div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
+								{error}
+							</div>
+						)}
 
 						<Button
 							type="submit"
