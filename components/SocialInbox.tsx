@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { SocialIcon } from '@/components/icons/SocialIcons';
 import { api } from '@/lib/api';
+import { ArrowLeftIcon, SendIcon } from '@/components/icons/Icons';
 
 interface Message {
   id: string;
@@ -238,9 +239,7 @@ export default function SocialInbox() {
                   onClick={handleBackToList}
                   className="lg:hidden mr-2 p-2 hover:bg-gray-200 rounded-lg transition-colors"
                 >
-                  <svg className="w-5 h-5 text-[#0f0f0f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                  </svg>
+                  <ArrowLeftIcon className="w-5 h-5 text-[#0f0f0f]" />
                 </button>
                 
                 <div className="flex items-center gap-3">
@@ -325,9 +324,7 @@ export default function SocialInbox() {
                 onClick={handleSendMessage}
                 className="px-6 py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-xl hover:bg-[#00e6b8] transition-colors flex items-center gap-2"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                </svg>
+                <SendIcon />
                 Kirim
               </button>
             </div>

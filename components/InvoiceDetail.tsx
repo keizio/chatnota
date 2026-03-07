@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { InstagramIcon } from '@/components/icons/SocialIcons';
+import { SendIcon, RefreshIcon, CheckIcon } from '@/components/icons/Icons';
 
 interface CustomerData {
   username: string;
@@ -107,9 +109,7 @@ export default function InvoiceDetail() {
             <p className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-4">Customer</p>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z" />
-                </svg>
+                <InstagramIcon className="w-5 h-5 text-white" />
               </div>
               <div>
                 <p className="font-bold text-text">@{customerData.username}</p>
@@ -128,9 +128,7 @@ export default function InvoiceDetail() {
               <div className="flex flex-col items-center">
                 <div className={`w-4 h-4 rounded-full flex items-center justify-center ${milestone.completed ? 'bg-success' : 'bg-surface border-2 border-border'}`}>
                   {milestone.completed && (
-                    <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
+                    <CheckIcon className="w-2.5 h-2.5 text-white" />
                   )}
                 </div>
                 {index < milestones.length - 1 && (
@@ -157,16 +155,12 @@ export default function InvoiceDetail() {
       >
         {isResending ? (
           <>
-            <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2v4m0 12v4m-10-10h4m12 0h4m-3.5-7.5l-2.8 2.8m-8.4 8.4l-2.8 2.8m0-13l2.8 2.8m8.4 8.4l2.8 2.8" />
-            </svg>
+            <RefreshIcon className="w-5 h-5 animate-spin" />
             Sending...
           </>
         ) : (
           <>
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-            </svg>
+            <SendIcon />
             Resend Invoice Link via DM
           </>
         )}

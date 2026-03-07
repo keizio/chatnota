@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ShieldIcon, ZapIcon, FileTextIcon, CreditCardIcon, ChevronRightIcon } from '@/components/icons/Icons';
 
 export default function Settings() {
   return (
@@ -18,18 +19,13 @@ export default function Settings() {
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0110 0v4" />
-                </svg>
+                <ShieldIcon className="w-6 h-6 text-white" />
               </div>
               <div className="flex-1">
                 <p className="font-bold text-[#0f0f0f]">Account Security</p>
                 <p className="text-xs text-gray-400">Password, 2FA, and session management</p>
               </div>
-              <svg className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
+              <ChevronRightIcon className="w-5 h-5 text-gray-400" />
             </div>
           </div>
         </Link>
@@ -38,17 +34,13 @@ export default function Settings() {
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 2v4m0 12v4m-10-10h4m12 0h4m-3.5-7.5l-2.8 2.8m-8.4 8.4l-2.8 2.8m0-13l2.8 2.8m8.4 8.4l2.8 2.8" />
-                </svg>
+                <ZapIcon className="w-6 h-6 text-white" />
               </div>
               <div className="flex-1">
                 <p className="font-bold text-[#0f0f0f]">AI Confidence Threshold</p>
                 <p className="text-xs text-gray-400">Adjust lead detection sensitivity</p>
               </div>
-              <svg className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
+              <ChevronRightIcon className="w-5 h-5 text-gray-400" />
             </div>
           </div>
         </Link>
@@ -57,11 +49,7 @@ export default function Settings() {
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-                  <rect x="9" y="3" width="6" height="4" rx="1" />
-                  <path d="M9 12h6m-6 4h6" />
-                </svg>
+                <FileTextIcon className="w-6 h-6 text-white" />
               </div>
               <div className="flex-1">
                 <p className="font-bold text-[#0f0f0f]">Tax/Shipping Rules</p>
@@ -69,9 +57,7 @@ export default function Settings() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-[#00CC99]">● Connected</span>
-                <svg className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
+                <ChevronRightIcon className="w-5 h-5 text-gray-400" />
               </div>
             </div>
           </div>
@@ -81,10 +67,7 @@ export default function Settings() {
           <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="1" y="4" width="22" height="16" rx="2" />
-                  <path d="M1 10h22" />
-                </svg>
+                <CreditCardIcon className="w-6 h-6 text-white" />
               </div>
               <div className="flex-1">
                 <p className="font-bold text-[#0f0f0f]">Connected Banking</p>
@@ -92,9 +75,7 @@ export default function Settings() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-[#00CC99]">● 2 Active</span>
-                <svg className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
+                <ChevronRightIcon className="w-5 h-5 text-gray-400" />
               </div>
             </div>
           </div>

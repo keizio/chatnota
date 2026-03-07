@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { InstagramIcon, WhatsAppIcon, TwitterIcon } from '@/components/icons/SocialIcons';
+import { StripeIcon, QuickBooksIcon } from '@/components/icons/Icons';
 
 interface Platform {
   id: string;
@@ -35,17 +36,9 @@ const PlatformIcon = ({ platform }: { platform: Platform }) => {
       case 'twitter':
         return <TwitterIcon className="w-12 h-12" />;
       case 'stripe':
-        return (
-          <svg className="w-12 h-12" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13.476 6.636c0-.496.433-1.075.945-1.075 2.455 0 4.432 1.94 4.432 4.495 0 2.524-1.974 4.494-4.432 4.494-.512 0-.945-.58-.945-1.075v-6.84zM5.12 11.475h2.88v6.84c0 .496-.433 1.076-.945 1.076H4.175c-.512 0-.945-.58-.945-1.076v-6.84zm0-4.84h2.88V3.795c0-.496-.433-1.075-.945-1.075H4.175c-.512 0-.945.579-.945 1.075v2.84z" />
-          </svg>
-        );
+        return <StripeIcon className="w-12 h-12" />;
       case 'quickbooks':
-        return (
-          <svg className="w-12 h-12" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 2h12a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm1 8h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zM7 5h2v2H7V5zm4 0h2v2h-2V5zm4 0h2v2h-2V5z" />
-          </svg>
-        );
+        return <QuickBooksIcon className="w-12 h-12" />;
       default:
         return <div className="text-sm font-bold">{platform.name.charAt(0)}</div>;
     }

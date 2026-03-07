@@ -15,6 +15,7 @@ import {
 import Logo from '@/components/icons/Logo'
 import { useAuth } from '@/hooks/useAuth';
 import { api, ApiError } from '@/lib/api';
+import { CheckIcon } from '@/components/icons/Icons';
 
 function RegisterForm() {
   const router = useRouter();
@@ -98,43 +99,19 @@ function RegisterForm() {
 				<div className="space-y-4">
 					<div className="flex items-center gap-3 text-gray-400">
 						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<svg
-								className="w-4 h-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 13l4 4L19 7" />
-							</svg>
+							<CheckIcon className="w-4 h-4" />
 						</div>
 						<span>Deteksi lead cerdas</span>
 					</div>
 					<div className="flex items-center gap-3 text-gray-400">
 						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<svg
-								className="w-4 h-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 13l4 4L19 7" />
-							</svg>
+							<CheckIcon className="w-4 h-4" />
 						</div>
 						<span>Generasi invoice otomatis</span>
 					</div>
 					<div className="flex items-center gap-3 text-gray-400">
 						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<svg
-								className="w-4 h-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 13l4 4L19 7" />
-							</svg>
+							<CheckIcon className="w-4 h-4" />
 						</div>
 						<span>Analytics real-time</span>
 					</div>
