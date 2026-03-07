@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
-  Search, 
   MoreVertical, 
   Download, 
   Send, 
@@ -14,6 +13,24 @@ import {
   Eye
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { 
+  Table, 
+  TableBody, 
+  TableCell, 
+  TableHead, 
+  TableHeader, 
+  TableRow 
+} from '@/components/ui/table';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
 
 interface Invoice {
   id: string;
@@ -148,130 +165,124 @@ export default function InvoiceList() {
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           {/* Search */}
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <input
+            <Input
               type="text"
               placeholder="Cari invoice..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00E6B8] focus:border-transparent text-sm"
+              className="w-full pl-10 bg-gray-50 border-gray-100"
             />
           </div>
 
           {/* Filters */}
           <div className="flex items-center gap-3">
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2.5 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#00E6B8]"
-            >
-              <option value="all">Semua Status</option>
-              <option value="paid">Lunas</option>
-              <option value="pending">Tertunda</option>
-              <option value="draft">Draft</option>
-              <option value="overdue">Jatuh Tempo</option>
-            </select>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-[180px] bg-gray-50 border-gray-100">
+                <SelectValue placeholder="Semua Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Semua Status</SelectItem>
+                <SelectItem value="paid">Lunas</SelectItem>
+                <SelectItem value="pending">Tertunda</SelectItem>
+                <SelectItem value="draft">Draft</SelectItem>
+                <SelectItem value="overdue">Jatuh Tempo</SelectItem>
+              </SelectContent>
+            </Select>
 
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-[#00E6B8] text-[#0f0f0f] font-semibold rounded-lg hover:bg-[#00e6b8] transition-colors">
+            <Button className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]">
               <FileText className="w-4 h-4" />
               Invoice Baru
-            </button>
+            </Button>
           </div>
         </div>
       </div>
 
       {/* Invoice Table */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-100">
-                <th className="text-left p-4">
-                  <input
-                    type="checkbox"
-                    checked={selectedInvoices.length === filteredInvoices.length && filteredInvoices.length > 0}
-                    onChange={toggleSelectAll}
-                    className="w-4 h-4 rounded border-gray-300"
-                  />
-                </th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Invoice</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Klien</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Jumlah</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Status</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Tanggal</th>
-                <th className="text-left p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Jatuh Tempo</th>
-                <th className="text-right p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredInvoices.map((invoice) => {
+        <Table>
+          <TableHeader>
+            <TableRow className="border-b border-gray-100 hover:bg-transparent">
+              <TableHead className="p-4">
+                <Checkbox
+                  checked={selectedInvoices.length === filteredInvoices.length && filteredInvoices.length > 0}
+                  onCheckedChange={toggleSelectAll}
+                />
+              </TableHead>
+              <TableHead className="p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Invoice</TableHead>
+              <TableHead className="p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Klien</TableHead>
+              <TableHead className="p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Jumlah</TableHead>
+              <TableHead className="p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Status</TableHead>
+              <TableHead className="p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Tanggal</TableHead>
+              <TableHead className="p-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Jatuh Tempo</TableHead>
+              <TableHead className="p-4 text-right text-xs font-semibold uppercase tracking-wider text-gray-400">Aksi</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {filteredInvoices.map((invoice) => {
                 const StatusIcon = statusConfig[invoice.status].icon;
                 return (
-                  <tr 
+                  <TableRow 
                     key={invoice.id} 
-                    className="border-b border-gray-50 hover:bg-gray-50 transition-colors"
+                    className="border-b border-gray-50 hover:bg-gray-50"
                   >
-                    <td className="p-4">
-                      <input
-                        type="checkbox"
+                    <TableCell className="p-4">
+                      <Checkbox
                         checked={selectedInvoices.includes(invoice.id)}
-                        onChange={() => toggleSelect(invoice.id)}
-                        className="w-4 h-4 rounded border-gray-300"
+                        onCheckedChange={() => toggleSelect(invoice.id)}
                       />
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <span className="font-semibold text-sm text-[#0f0f0f]">{invoice.invoiceNumber}</span>
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <div>
                         <p className="font-medium text-sm text-[#0f0f0f]">{invoice.clientName}</p>
                         <p className="text-xs text-gray-400">{invoice.clientEmail}</p>
                       </div>
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <span className="font-semibold text-sm text-[#0f0f0f]">{formatCurrency(invoice.total)}</span>
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold ${statusConfig[invoice.status].color}`}>
                         <StatusIcon className="w-3.5 h-3.5" />
                         {statusConfig[invoice.status].label}
                       </span>
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <span className="text-sm text-gray-500">{new Date(invoice.createdAt).toLocaleDateString('id-ID')}</span>
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <span className="text-sm text-gray-500">{invoice.dueDate}</span>
-                    </td>
-                    <td className="p-4">
+                    </TableCell>
+                    <TableCell className="p-4">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="p-2 text-gray-400 hover:text-[#0f0f0f] hover:bg-gray-100 rounded-lg transition-colors" title="View">
+                        <Button variant="ghost" size="icon-sm" title="View">
                           <Eye className="w-4 h-4" />
-                        </button>
-                        <button className="p-2 text-gray-400 hover:text-[#0f0f0f] hover:bg-gray-100 rounded-lg transition-colors" title="Download">
+                        </Button>
+                        <Button variant="ghost" size="icon-sm" title="Download">
                           <Download className="w-4 h-4" />
-                        </button>
-                        <button className="p-2 text-gray-400 hover:text-[#0f0f0f] hover:bg-gray-100 rounded-lg transition-colors" title="Send">
+                        </Button>
+                        <Button variant="ghost" size="icon-sm" title="Send">
                           <Send className="w-4 h-4" />
-                        </button>
-                        <button className="p-2 text-gray-400 hover:text-[#0f0f0f] hover:bg-gray-100 rounded-lg transition-colors" title="More">
+                        </Button>
+                        <Button variant="ghost" size="icon-sm" title="More">
                           <MoreVertical className="w-4 h-4" />
-                        </button>
+                        </Button>
                       </div>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 );
               })}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
 
-        {filteredInvoices.length === 0 && (
-          <div className="p-12 text-center">
-            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500">Tidak ada invoice ditemukan</p>
-          </div>
-        )}
+          {filteredInvoices.length === 0 && (
+            <div className="p-12 text-center">
+              <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-500">Tidak ada invoice ditemukan</p>
+            </div>
+          )}
 
         {/* Pagination */}
         <div className="p-4 border-t border-gray-100 flex items-center justify-between">
@@ -279,15 +290,15 @@ export default function InvoiceList() {
             Menampilkan {filteredInvoices.length} dari {invoices.length} invoice
           </p>
           <div className="flex items-center gap-2">
-            <button className="px-3 py-1.5 text-sm text-gray-500 hover:text-[#0f0f0f] disabled:opacity-50" disabled>
+            <Button variant="ghost" size="sm" disabled>
               Sebelumnya
-            </button>
-            <button className="px-3 py-1.5 text-sm bg-[#00E6B8] text-[#0f0f0f] font-medium rounded-lg">
+            </Button>
+            <Button variant="default" size="sm" className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]">
               1
-            </button>
-            <button className="px-3 py-1.5 text-sm text-gray-500 hover:text-[#0f0f0f]">
+            </Button>
+            <Button variant="ghost" size="sm">
               Berikutnya
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { InstagramIcon, WhatsAppIcon, TwitterIcon } from '@/components/icons/SocialIcons';
 import { StripeIcon, QuickBooksIcon } from '@/components/icons/Icons';
+import { Button } from '@/components/ui/button';
 
 interface Platform {
   id: string;
@@ -45,12 +46,13 @@ const PlatformIcon = ({ platform }: { platform: Platform }) => {
   };
 
   return (
-    <button
-      className={`${baseClasses} ${iconClasses} hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E6B8]`}
+    <Button
+      variant="ghost"
+      className={`${baseClasses} ${iconClasses} hover:scale-105 active:scale-95`}
       title={`${platform.name} - ${platform.connected ? 'Terhubung' : 'Terputus'}`}
     >
       {getIcon()}
-    </button>
+    </Button>
   );
 };
 

@@ -24,9 +24,11 @@ import {
 	Activity,
 	ArrowUpRight,
 	ArrowDownRight,
+	Plus
 } from 'lucide-react'
 import { SocialIcon, getPlatformColor, getPlatformLabel } from '@/components/icons/SocialIcons';
 import { api } from '@/lib/api';
+import { Button } from '@/components/ui/button';
 
 interface SocialLead {
   id: string;
@@ -562,9 +564,9 @@ export default function Dashboard() {
 								</div>
 
 								{/* Action Button */}
-								<button className="flex-shrink-0 ml-4 whitespace-nowrap px-6 py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors">
+								<Button className="flex-shrink-0 ml-4 bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold">
 									Buat Invoice
-								</button>
+								</Button>
 							</div>
 						))}
 					</div>
@@ -572,12 +574,12 @@ export default function Dashboard() {
 			</main>
 
 			{/* Floating Action Button */}
-			<button
-				className="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-[#00E6B8] text-[#0f0f0f] font-bold text-3xl flex items-center justify-center hover:bg-[#00e6b8] transition-all duration-200 active:scale-95 shadow-xl z-50"
+			<Button
+				className="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold text-3xl shadow-xl z-50"
 				aria-label="Create new invoice"
 			>
-				+
-			</button>
+				<Plus className="w-6 h-6" />
+			</Button>
 		</div>
 	)
 }
