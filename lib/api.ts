@@ -62,6 +62,12 @@ export const api = {
     updateProfile: (data: { firstName?: string; lastName?: string; avatar?: string; preferredPaymentProvider?: 'stripe' | 'xendit' | 'midtrans'; preferences?: object }) => request('/users/profile', { method: 'PATCH', body: JSON.stringify(data) }),
     changePassword: (currentPassword: string, newPassword: string) => request('/users/password', { method: 'PATCH', body: JSON.stringify({ currentPassword, newPassword }) }),
     deleteAccount: () => request('/users/account', { method: 'DELETE' }),
+    getTwoFactorStatus: () => request<{ enabled: boolean; secret?: string; otpauthUrl?: string }>('/users/2fa'),
+    setupTwoFactor: (code: string) => request('/users/2fa/setup', { method: 'POST', body: JSON.stringify({ code }) }),
+    enableTwoFactor: (code: string) => request('/users/2fa/enable', { method: 'POST', body: JSON.stringify({ code }) }),
+    disableTwoFactor: (code: string) => request('/users/2fa/disable', { method: 'POST', body: JSON.stringify({ code }) }),
+    getSessions: () => request<Array<{ id: string; device: string; location: string; lastActive: string; current: boolean }>>('/users/sessions'),
+    revokeSession: (id: string) => request(`/users/sessions/${id}`, { method: 'DELETE' }),
     uploadAvatar: async (file: File) => {
       const formData = new FormData();
       formData.append('file', file);
@@ -215,6 +221,16 @@ export const api = {
     updateAiSettings: (data: { confidenceThreshold?: number; autoReply?: boolean; autoCreateLead?: boolean; sentimentAnalysis?: boolean }) => request('/settings/ai', { method: 'PATCH', body: JSON.stringify(data) }),
     updateNotifications: (data: { newLead?: boolean; invoicePaid?: boolean; invoiceOverdue?: boolean; weeklyReport?: boolean }) => request('/settings/notifications', { method: 'PATCH', body: JSON.stringify(data) }),
     updateBanking: (data: { bankName?: string; accountNumber?: string; accountName?: string; swiftCode?: string }) => request('/settings/banking', { method: 'PATCH', body: JSON.stringify(data) }),
+    getTaxZones: () => request<Array<{ id: string; name: string; country: string; state?: string; postalCode?: string; rate: number; isActive: boolean }>>('/settings/tax-zones'),
+    addTaxZone: (data: { name: string; country: string; state?: string; postalCode?: string; rate: number; isActive?: boolean }) => request('/settings/tax-zones', { method: 'POST', body: JSON.stringify(data) }),
+    updateTaxZone: (id: string, data: { name?: string; country?: string; state?: string; postalCode?: string; rate?: number; isActive?: boolean }) => request(`/settings/tax-zones/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    deleteTaxZone: (id: string) => request(`/settings/tax-zones/${id}`, { method: 'DELETE' }),
+    getShippingRules: () => request<Array<{ id: string; name: string; country: string; state?: string; postalCode?: string; method: string; rate: number; freeShippingThreshold?: number; estimatedDays: string; isActive: boolean }>>('/settings/shipping-rules'),
+    addShippingRule: (data: { name: string; country: string; state?: string; postalCode?: string; method: string; rate: number; freeShippingThreshold?: number; estimatedDays: string; isActive?: boolean }) => request('/settings/shipping-rules', { method: 'POST', body: JSON.stringify(data) }),
+    updateShippingRule: (id: string, data: { name?: string; country?: string; state?: string; postalCode?: string; method?: string; rate?: number; freeShippingThreshold?: number; estimatedDays?: string; isActive?: boolean }) => request(`/settings/shipping-rules/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    deleteShippingRule: (id: string) => request(`/settings/shipping-rules/${id}`, { method: 'DELETE' }),
+    getTaxProvider: () => request<{ provider: string; apiKey?: string; enabled: boolean }>('/settings/tax-provider'),
+    setTaxProvider: (data: { provider: string; apiKey?: string; enabled: boolean }) => request('/settings/tax-provider', { method: 'POST', body: JSON.stringify(data) }),
   },
 
   analytics: {

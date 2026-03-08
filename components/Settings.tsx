@@ -3,8 +3,62 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldIcon, ZapIcon, FileTextIcon, CreditCardIcon, ChevronRightIcon } from '@/components/icons/Icons';
+import { api } from '@/lib/api';
+
+interface SettingsData {
+  business: { name: string; logo?: string; address?: string; phone?: string; email?: string; website?: string; taxId?: string };
+  invoice: { prefix: string; nextNumber: number; defaultDueDays: number; defaultTaxRate: number; defaultPaymentTerms?: string; notes?: string; footerText?: string };
+  ai: { confidenceThreshold: number; autoReply: boolean; autoCreateLead: boolean; sentimentAnalysis: boolean };
+  notifications: { newLead: boolean; invoicePaid: boolean; invoiceOverdue: boolean; weeklyReport: boolean };
+  banking: { bankName?: string; accountNumber?: string; accountName?: string; swiftCode?: string };
+}
 
 export default function Settings() {
+  const [settings, setSettings] = React.useState<SettingsData | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    async function fetchSettings() {
+      try {
+        const data = await api.settings.get();
+        setSettings(data);
+      } catch (err) {
+        console.error('Failed to fetch settings:', err);
+        setError('Failed to load settings');
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchSettings();
+  }, []);
+
+  if (loading) {
+    return (
+      <main className="p-8 relative z-10">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-[#0f0f0f] mb-2">Account Settings</h1>
+          <p className="text-sm text-gray-500">Manage your account preferences and configurations</p>
+        </div>
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0f0f0f]"></div>
+        </div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="p-8 relative z-10">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-[#0f0f0f] mb-2">Account Settings</h1>
+          <p className="text-sm text-gray-500">Manage your account preferences and configurations</p>
+        </div>
+        <div className="text-red-500 text-sm">{error}</div>
+      </main>
+    );
+  }
+
   return (
 		<main className="p-8 relative z-10">
 			<div className="mb-8">
@@ -45,7 +99,7 @@ export default function Settings() {
 									AI Confidence Threshold
 								</p>
 								<p className="text-xs text-gray-400">
-									Adjust lead detection sensitivity
+									Adjust lead detection sensitivity ({settings?.ai?.confidenceThreshold ?? 70}%)
 								</p>
 							</div>
 							<ChevronRightIcon className="w-5 h-5 text-gray-400" />
@@ -84,12 +138,12 @@ export default function Settings() {
 							<div className="flex-1">
 								<p className="font-bold text-[#0f0f0f]">Connected Banking</p>
 								<p className="text-xs text-gray-400">
-									Payment gateways and bank accounts
+									{settings?.banking?.bankName || 'Payment gateways and bank accounts'}
 								</p>
 							</div>
 							<div className="flex items-center gap-2">
 								<span className="text-xs font-semibold text-[#00CC99]">
-									● 2 Active
+									● {settings?.banking?.bankName ? 'Configured' : 'Not Set'}
 								</span>
 								<ChevronRightIcon className="w-5 h-5 text-gray-400" />
 							</div>

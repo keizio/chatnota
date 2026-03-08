@@ -190,6 +190,146 @@
 				"tags": ["Users"]
 			}
 		},
+		"/users/2fa": {
+			"get": {
+				"operationId": "UsersController_getTwoFactorStatus",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "2FA status retrieved",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/TwoFactorStatusDto" }
+							}
+						}
+					}
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get 2FA status",
+				"tags": ["Users"]
+			}
+		},
+		"/users/2fa/setup": {
+			"post": {
+				"operationId": "UsersController_setupTwoFactor",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/Setup2FaDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "2FA setup completed",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/TwoFactorStatusDto" }
+							}
+						}
+					}
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Setup authenticator",
+				"tags": ["Users"]
+			}
+		},
+		"/users/2fa/enable": {
+			"post": {
+				"operationId": "UsersController_enableTwoFactor",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/Enable2FaDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "2FA enabled successfully",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/TwoFactorStatusDto" }
+							}
+						}
+					}
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Enable 2FA",
+				"tags": ["Users"]
+			}
+		},
+		"/users/2fa/disable": {
+			"post": {
+				"operationId": "UsersController_disableTwoFactor",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/Disable2FaDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "2FA disabled successfully",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/TwoFactorStatusDto" }
+							}
+						}
+					}
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Disable 2FA",
+				"tags": ["Users"]
+			}
+		},
+		"/users/sessions": {
+			"get": {
+				"operationId": "UsersController_getSessions",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Sessions retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": { "$ref": "#/components/schemas/SessionResponseDto" }
+								}
+							}
+						}
+					}
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get active sessions",
+				"tags": ["Users"]
+			}
+		},
+		"/users/sessions/{id}": {
+			"delete": {
+				"operationId": "UsersController_revokeSession",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Session ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "204": { "description": "Session revoked" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Revoke session",
+				"tags": ["Users"]
+			}
+		},
 		"/invoices": {
 			"get": {
 				"operationId": "InvoicesController_findAll",
@@ -639,6 +779,152 @@
 				"responses": { "200": { "description": "Banking info updated" } },
 				"security": [{ "JWT-auth": [] }],
 				"summary": "Update banking information",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/tax-zones": {
+			"get": {
+				"operationId": "SettingsController_getTaxZones",
+				"parameters": [],
+				"responses": { "200": { "description": "Tax zones retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get tax zones",
+				"tags": ["Settings"]
+			},
+			"post": {
+				"operationId": "SettingsController_addTaxZone",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/TaxZoneDto" }
+						}
+					}
+				},
+				"responses": { "201": { "description": "Tax zone added" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Add tax zone",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/tax-zones/{id}": {
+			"patch": {
+				"operationId": "SettingsController_updateTaxZone",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Tax zone ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Tax zone updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update tax zone",
+				"tags": ["Settings"]
+			},
+			"delete": {
+				"operationId": "SettingsController_deleteTaxZone",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Tax zone ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Tax zone deleted" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Delete tax zone",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/shipping-rules": {
+			"get": {
+				"operationId": "SettingsController_getShippingRules",
+				"parameters": [],
+				"responses": { "200": { "description": "Shipping rules retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get shipping rules",
+				"tags": ["Settings"]
+			},
+			"post": {
+				"operationId": "SettingsController_addShippingRule",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/ShippingRuleDto" }
+						}
+					}
+				},
+				"responses": { "201": { "description": "Shipping rule added" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Add shipping rule",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/shipping-rules/{id}": {
+			"patch": {
+				"operationId": "SettingsController_updateShippingRule",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Shipping rule ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Shipping rule updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update shipping rule",
+				"tags": ["Settings"]
+			},
+			"delete": {
+				"operationId": "SettingsController_deleteShippingRule",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Shipping rule ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Shipping rule deleted" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Delete shipping rule",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/tax-provider": {
+			"get": {
+				"operationId": "SettingsController_getTaxProvider",
+				"parameters": [],
+				"responses": { "200": { "description": "Tax provider retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get tax provider",
+				"tags": ["Settings"]
+			},
+			"post": {
+				"operationId": "SettingsController_setTaxProvider",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/TaxProviderDto" }
+						}
+					}
+				},
+				"responses": { "201": { "description": "Tax provider set" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Set tax provider",
 				"tags": ["Settings"]
 			}
 		},
@@ -1185,6 +1471,31 @@
 				},
 				"required": ["currentPassword", "newPassword"]
 			},
+			"TwoFactorStatusDto": {
+				"type": "object",
+				"properties": {
+					"enabled": { "type": "boolean", "example": true },
+					"secret": { "type": "string", "example": "base32secretkey" },
+					"otpauthUrl": { "type": "string", "example": "otpauth://totp/..." }
+				},
+				"required": ["enabled", "secret", "otpauthUrl"]
+			},
+			"Setup2FaDto": {
+				"type": "object",
+				"properties": { "code": { "type": "string", "example": "123456" } },
+				"required": ["code"]
+			},
+			"Enable2FaDto": {
+				"type": "object",
+				"properties": { "code": { "type": "string", "example": "123456" } },
+				"required": ["code"]
+			},
+			"Disable2FaDto": {
+				"type": "object",
+				"properties": { "code": { "type": "string", "example": "123456" } },
+				"required": ["code"]
+			},
+			"SessionResponseDto": { "type": "object", "properties": {} },
 			"CreateInvoiceItemDto": {
 				"type": "object",
 				"properties": {
@@ -1327,6 +1638,62 @@
 					"dueDate": { "type": "string", "example": "2024-12-31" }
 				}
 			},
+			"TaxZoneDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "550e8400-e29b-41d4-a716-446655440000"
+					},
+					"name": { "type": "string", "example": "Indonesia" },
+					"country": { "type": "string", "example": "ID" },
+					"state": { "type": "string", "example": "DKI Jakarta" },
+					"postalCode": { "type": "string", "example": "10001" },
+					"rate": { "type": "number", "example": 10 },
+					"isActive": { "type": "boolean", "example": true }
+				},
+				"required": ["id", "name", "country", "rate", "isActive"]
+			},
+			"ShippingRuleDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "550e8400-e29b-41d4-a716-446655440000"
+					},
+					"name": { "type": "string", "example": "Jabodetabek Regular" },
+					"country": { "type": "string", "example": "ID" },
+					"state": { "type": "string", "example": "DKI Jakarta" },
+					"postalCode": { "type": "string", "example": "10001" },
+					"method": { "type": "string", "example": "regular" },
+					"rate": { "type": "number", "example": 10000 },
+					"freeShippingThreshold": { "type": "number", "example": 100000 },
+					"estimatedDays": { "type": "string", "example": "2-3 days" },
+					"isActive": { "type": "boolean", "example": true }
+				},
+				"required": [
+					"id",
+					"name",
+					"country",
+					"method",
+					"rate",
+					"estimatedDays",
+					"isActive"
+				]
+			},
+			"TaxProviderDto": {
+				"type": "object",
+				"properties": {
+					"provider": {
+						"type": "string",
+						"example": "stripe",
+						"enum": ["stripe", "taxjar", "avalara", "manual"]
+					},
+					"apiKey": { "type": "string" },
+					"enabled": { "type": "boolean", "example": true }
+				},
+				"required": ["provider", "enabled"]
+			},
 			"UpdateSettingsDto": {
 				"type": "object",
 				"properties": {
@@ -1334,7 +1701,16 @@
 					"invoice": { "type": "object" },
 					"ai": { "type": "object" },
 					"notifications": { "type": "object" },
-					"banking": { "type": "object" }
+					"banking": { "type": "object" },
+					"taxZones": {
+						"type": "array",
+						"items": { "$ref": "#/components/schemas/TaxZoneDto" }
+					},
+					"shippingRules": {
+						"type": "array",
+						"items": { "$ref": "#/components/schemas/ShippingRuleDto" }
+					},
+					"taxProvider": { "$ref": "#/components/schemas/TaxProviderDto" }
 				}
 			},
 			"UpdateBusinessDto": {

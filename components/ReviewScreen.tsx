@@ -2,6 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card } from '@/components/ui/card';
 
 interface CustomerData {
   username: string;
@@ -56,7 +60,7 @@ export default function ReviewScreen() {
     };
     
     localStorage.setItem('invoiceData', JSON.stringify(invoiceData));
-    router.push('/user/invoice')
+    router.push('/user/invoice');
     
     setIsApproving(false);
   };
@@ -66,9 +70,9 @@ export default function ReviewScreen() {
   if (!customerData) {
     return (
       <main className="max-w-7xl mx-auto px-6 py-8 relative z-10">
-        <div className="card-sharp text-center py-12">
+        <Card className="text-center py-12">
           <p className="text-text-secondary">No customer data found. Please select a conversation from Social Inbox.</p>
-        </div>
+        </Card>
       </main>
     );
   }
@@ -83,7 +87,7 @@ export default function ReviewScreen() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="card-sharp">
+        <Card className="p-6">
           <div className="mb-4">
             <h2 className="text-xl font-bold text-text mb-2">Original Message</h2>
             <div className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-4">
@@ -114,9 +118,9 @@ export default function ReviewScreen() {
               <span className="text-text font-medium">{customerData.aiTag}</span>
             </div>
           </div>
-        </div>
+        </Card>
 
-        <div className="card-sharp">
+        <Card className="p-6">
           <div className="mb-6">
             <h2 className="text-xl font-bold text-text mb-2">AI Interpretation</h2>
             <div className="text-xs font-bold uppercase tracking-wider text-success mb-4">
@@ -126,39 +130,41 @@ export default function ReviewScreen() {
 
           <div className="space-y-6">
             <div>
-              <label className="label-text mb-2 block">Product</label>
-              <input
+              <Label htmlFor="product">Product</Label>
+              <Input
+                id="product"
                 type="text"
                 name="product"
                 value={formData.product}
                 onChange={handleInputChange}
-                className="input-field"
                 placeholder="Product name"
+                className="mt-2"
               />
             </div>
 
             <div>
-              <label className="label-text mb-2 block">Quantity</label>
-              <input
+              <Label htmlFor="quantity">Quantity</Label>
+              <Input
+                id="quantity"
                 type="number"
                 name="quantity"
                 value={formData.quantity}
                 onChange={handleInputChange}
-                className="input-field"
                 placeholder="0"
+                className="mt-2"
               />
             </div>
 
             <div>
-              <label className="label-text mb-2 block">Unit Price</label>
-              <div className="flex items-center gap-2">
+              <Label htmlFor="unitPrice">Unit Price</Label>
+              <div className="flex items-center gap-2 mt-2">
                 <span className="text-sm font-bold text-text-secondary">$</span>
-                <input
+                <Input
+                  id="unitPrice"
                   type="number"
                   name="unitPrice"
                   value={formData.unitPrice}
                   onChange={handleInputChange}
-                  className="input-field"
                   placeholder="0.00"
                   step="0.01"
                 />
@@ -176,15 +182,15 @@ export default function ReviewScreen() {
               </div>
             </div>
 
-            <button
+            <Button
               onClick={handleApprove}
               disabled={isApproving}
-              className="btn-primary w-full mt-8"
+              className="w-full mt-8"
             >
               {isApproving ? 'Generating Invoice...' : 'Approve & Generate Invoice'}
-            </button>
+            </Button>
           </div>
-        </div>
+        </Card>
       </div>
 
       <footer className="border-t border-border pt-6 mt-12">

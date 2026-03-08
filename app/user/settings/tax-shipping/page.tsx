@@ -2,36 +2,159 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
+import { api, ApiError } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
+
+interface TaxZone {
+  id: string;
+  name: string;
+  country: string;
+  state?: string;
+  postalCode?: string;
+  rate: number;
+  isActive: boolean;
+}
+
+interface ShippingRule {
+  id: string;
+  name: string;
+  country: string;
+  state?: string;
+  postalCode?: string;
+  method: string;
+  rate: number;
+  freeShippingThreshold?: number;
+  estimatedDays: string;
+  isActive: boolean;
+}
+
+const PROVIDERS = [
+  { id: 'avalara', name: 'Avalara' },
+  { id: 'stripe', name: 'Stripe Tax' },
+  { id: 'taxjar', name: 'TaxJar' },
+  { id: 'manual', name: 'Manual Entry' },
+];
 
 export default function TaxShippingSettings() {
   const router = useRouter();
-  const [taxProvider, setTaxProvider] = React.useState('avalara');
+  const [taxProvider, setTaxProvider] = React.useState<string>('manual');
+  const [taxZones, setTaxZones] = React.useState<TaxZone[]>([]);
+  const [shippingRules, setShippingRules] = React.useState<ShippingRule[]>([]);
   const [autoCalculate, setAutoCalculate] = React.useState(true);
+  const [loading, setLoading] = React.useState(true);
+  const [saving, setSaving] = React.useState(false);
+  const [message, setMessage] = React.useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  const providers = [
-    { id: 'avalara', name: 'Avalara', status: 'connected', lastSync: '2 min ago' },
-    { id: 'stripe', name: 'Stripe Tax', status: 'available', lastSync: null },
-    { id: 'manual', name: 'Manual Entry', status: 'available', lastSync: null },
-  ];
+  React.useEffect(() => {
+    async function fetchData() {
+      try {
+        const [taxZonesData, shippingRulesData, taxProviderData] = await Promise.all([
+          api.settings.getTaxZones(),
+          api.settings.getShippingRules(),
+          api.settings.getTaxProvider().catch(() => ({ provider: 'manual', enabled: false })),
+        ]);
+        setTaxZones(taxZonesData);
+        setShippingRules(shippingRulesData);
+        setTaxProvider(taxProviderData.provider);
+        setAutoCalculate(taxProviderData.enabled);
+      } catch (err) {
+        console.error('Failed to fetch tax/shipping data:', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
 
-  const taxZones = [
-    { zone: 'US Domestic', rate: '8.5%', status: 'Active' },
-    { zone: 'EU VAT', rate: '20%', status: 'Active' },
-    { zone: 'UK VAT', rate: '20%', status: 'Active' },
-    { zone: 'Canada GST', rate: '5%', status: 'Active' },
-  ];
+  const handleProviderChange = async (providerId: string) => {
+    setSaving(true);
+    try {
+      await api.settings.setTaxProvider({ provider: providerId, enabled: true });
+      setTaxProvider(providerId);
+      setMessage({ type: 'success', text: 'Tax provider updated' });
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to update tax provider' });
+    } finally {
+      setSaving(false);
+    }
+  };
 
-  const shippingRules = [
-    { name: 'Free Shipping', threshold: '$100+', rate: '$0', active: true },
-    { name: 'Standard Shipping', threshold: 'Any', rate: '$12.50', active: true },
-    { name: 'Express Shipping', threshold: 'Any', rate: '$25.00', active: false },
-  ];
+  const handleToggleTaxZone = async (zoneId: string, currentStatus: boolean) => {
+    try {
+      await api.settings.updateTaxZone(zoneId, { isActive: !currentStatus });
+      setTaxZones(taxZones.map(z => 
+        z.id === zoneId ? { ...z, isActive: !currentStatus } : z
+      ));
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to update tax zone' });
+    }
+  };
+
+  const handleToggleShippingRule = async (ruleId: string, currentStatus: boolean) => {
+    try {
+      await api.settings.updateShippingRule(ruleId, { isActive: !currentStatus });
+      setShippingRules(shippingRules.map(r => 
+        r.id === ruleId ? { ...r, isActive: !currentStatus } : r
+      ));
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to update shipping rule' });
+    }
+  };
+
+  const handleDeleteTaxZone = async (zoneId: string) => {
+    try {
+      await api.settings.deleteTaxZone(zoneId);
+      setTaxZones(taxZones.filter(z => z.id !== zoneId));
+      setMessage({ type: 'success', text: 'Tax zone deleted' });
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to delete tax zone' });
+    }
+  };
+
+  const handleDeleteShippingRule = async (ruleId: string) => {
+    try {
+      await api.settings.deleteShippingRule(ruleId);
+      setShippingRules(shippingRules.filter(r => r.id !== ruleId));
+      setMessage({ type: 'success', text: 'Shipping rule deleted' });
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to delete shipping rule' });
+    }
+  };
+
+  const handleAutoCalculateToggle = async () => {
+    setSaving(true);
+    try {
+      await api.settings.setTaxProvider({ provider: taxProvider, enabled: !autoCalculate });
+      setAutoCalculate(!autoCalculate);
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to update auto-calculate' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <main className="max-w-2xl mx-auto px-6 py-8 relative z-10">
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0f0f0f]"></div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="max-w-2xl mx-auto px-6 py-8 relative z-10">
-      <button onClick={() => router.back()} className="text-sm font-bold text-text-secondary hover:text-text mb-4 flex items-center gap-2">
+      <Button variant="ghost" onClick={() => router.back()} className="mb-4">
         ← Back to Settings
-      </button>
+      </Button>
 
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-text mb-2">Tax & Shipping Rules</h1>
@@ -40,6 +163,12 @@ export default function TaxShippingSettings() {
         </p>
       </div>
 
+      {message && (
+        <div className={`mb-6 p-4 rounded-[4px] ${message.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+          {message.text}
+        </div>
+      )}
+
       <div className="space-y-8">
         <div className="border border-border p-6">
           <div className="flex items-center justify-between mb-6">
@@ -47,14 +176,17 @@ export default function TaxShippingSettings() {
               <h2 className="font-bold text-lg text-text">Tax Provider</h2>
               <p className="text-xs text-text-secondary mt-1">Select your tax calculation service</p>
             </div>
-            <span className="text-xs font-bold text-success">● Connected</span>
+            {taxProvider !== 'manual' && (
+              <span className="text-xs font-bold text-success">● Connected</span>
+            )}
           </div>
 
           <div className="space-y-3">
-            {providers.map((provider) => (
+            {PROVIDERS.map((provider) => (
               <button
                 key={provider.id}
-                onClick={() => setTaxProvider(provider.id)}
+                onClick={() => handleProviderChange(provider.id)}
+                disabled={saving}
                 className={`w-full p-4 border rounded-[4px] text-left transition-colors ${
                   taxProvider === provider.id 
                     ? 'border-black bg-black' 
@@ -74,12 +206,9 @@ export default function TaxShippingSettings() {
                       <p className={`font-bold ${taxProvider === provider.id ? 'text-white' : 'text-text'}`}>
                         {provider.name}
                       </p>
-                      {provider.status === 'connected' && (
-                        <p className="text-xs text-success">Last sync: {provider.lastSync}</p>
-                      )}
                     </div>
                   </div>
-                  {provider.status === 'connected' && (
+                  {taxProvider === provider.id && taxProvider !== 'manual' && (
                     <span className="text-xs font-bold text-success">Connected</span>
                   )}
                 </div>
@@ -96,19 +225,35 @@ export default function TaxShippingSettings() {
             </div>
           </div>
 
-          <div className="space-y-2">
-            {taxZones.map((zone, index) => (
-              <div key={index} className="flex items-center justify-between p-4 bg-surface">
-                <div>
-                  <p className="font-bold text-text">{zone.zone}</p>
-                  <p className="text-xs text-text-secondary">{zone.rate}</p>
+          {taxZones.length === 0 ? (
+            <div className="text-center py-8 text-text-secondary">
+              <p>No tax zones configured</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {taxZones.map((zone) => (
+                <div key={zone.id} className="flex items-center justify-between p-4 bg-surface">
+                  <div>
+                    <p className="font-bold text-text">{zone.name}</p>
+                    <p className="text-xs text-text-secondary">{zone.rate}% {zone.country}</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Switch
+                      checked={zone.isActive}
+                      onCheckedChange={() => handleToggleTaxZone(zone.id, zone.isActive)}
+                    />
+                    <Button 
+                      variant="ghost" 
+                      onClick={() => handleDeleteTaxZone(zone.id)}
+                      className="text-error h-auto p-0"
+                    >
+                      Delete
+                    </Button>
+                  </div>
                 </div>
-                <span className="text-xs font-bold text-success px-3 py-1 bg-success/10 rounded">{zone.status}</span>
-              </div>
-            ))}
-          </div>
-
-          <button className="mt-4 text-sm font-bold text-primary hover:underline">+ Add Tax Zone</button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="border border-border p-6">
@@ -119,33 +264,40 @@ export default function TaxShippingSettings() {
             </div>
           </div>
 
-          <div className="space-y-3">
-            {shippingRules.map((rule, index) => (
-              <div key={index} className="flex items-center justify-between p-4 bg-surface">
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => rule.active = !rule.active}
-                    className={`relative w-10 h-6 rounded-full transition-colors ${
-                      rule.active ? 'bg-black' : 'bg-gray-300'
-                    }`}
-                  >
-                    <span
-                      className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform ${
-                        rule.active ? 'translate-x-5' : 'translate-x-1'
-                      }`}
+          {shippingRules.length === 0 ? (
+            <div className="text-center py-8 text-text-secondary">
+              <p>No shipping rules configured</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {shippingRules.map((rule) => (
+                <div key={rule.id} className="flex items-center justify-between p-4 bg-surface">
+                  <div className="flex items-center gap-3">
+                    <Switch
+                      checked={rule.isActive}
+                      onCheckedChange={() => handleToggleShippingRule(rule.id, rule.isActive)}
                     />
-                  </button>
-                  <div>
-                    <p className="font-bold text-text">{rule.name}</p>
-                    <p className="text-xs text-text-secondary">Min order: {rule.threshold}</p>
+                    <div>
+                      <p className="font-bold text-text">{rule.name}</p>
+                      <p className="text-xs text-text-secondary">
+                        Min order: {rule.freeShippingThreshold ? `$${rule.freeShippingThreshold}+` : 'Any'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="font-bold text-text">${rule.rate.toFixed(2)}</span>
+                    <Button 
+                      variant="ghost" 
+                      onClick={() => handleDeleteShippingRule(rule.id)}
+                      className="text-error h-auto p-0"
+                    >
+                      Delete
+                    </Button>
                   </div>
                 </div>
-                <span className="font-bold text-text">{rule.rate}</span>
-              </div>
-            ))}
-          </div>
-
-          <button className="mt-4 text-sm font-bold text-primary hover:underline">+ Add Shipping Rule</button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="border border-border p-6">
@@ -154,24 +306,12 @@ export default function TaxShippingSettings() {
               <h2 className="font-bold text-lg text-text">Auto-Calculate Taxes</h2>
               <p className="text-xs text-text-secondary mt-1">Automatically calculate taxes at checkout</p>
             </div>
-            <button
-              onClick={() => setAutoCalculate(!autoCalculate)}
-              className={`relative w-14 h-8 rounded-full transition-colors ${
-                autoCalculate ? 'bg-black' : 'bg-gray-300'
-              }`}
-            >
-              <span
-                className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-transform ${
-                  autoCalculate ? 'translate-x-7' : 'translate-x-1'
-                }`}
-              />
-            </button>
+            <Switch
+              checked={autoCalculate}
+              onCheckedChange={handleAutoCalculateToggle}
+              disabled={saving}
+            />
           </div>
-        </div>
-
-        <div className="flex gap-4">
-          <button className="btn-outline flex-1">Sync Now</button>
-          <button className="btn-primary flex-1">Save Changes</button>
         </div>
       </div>
     </main>

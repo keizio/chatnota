@@ -586,6 +586,32 @@ export class Settings {
 | PATCH | `/api/settings/notifications` | Update notifications | JWT |
 | PATCH | `/api/settings/banking` | Update banking info | JWT |
 
+### 3.8 Tax & Shipping Endpoints
+
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| GET | `/api/settings/tax-zones` | Get tax zones | JWT |
+| POST | `/api/settings/tax-zones` | Add tax zone | JWT |
+| PATCH | `/api/settings/tax-zones/:id` | Update tax zone | JWT |
+| DELETE | `/api/settings/tax-zones/:id` | Delete tax zone | JWT |
+| GET | `/api/settings/shipping-rules` | Get shipping rules | JWT |
+| POST | `/api/settings/shipping-rules` | Add shipping rule | JWT |
+| PATCH | `/api/settings/shipping-rules/:id` | Update shipping rule | JWT |
+| DELETE | `/api/settings/shipping-rules/:id` | Delete shipping rule | JWT |
+| GET | `/api/settings/tax-provider` | Get tax provider | JWT |
+| POST | `/api/settings/tax-provider` | Set tax provider | JWT |
+
+### 3.9 User Security Endpoints
+
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| GET | `/api/users/2fa` | Get 2FA status | JWT |
+| POST | `/api/users/2fa/enable` | Enable 2FA | JWT |
+| POST | `/api/users/2fa/disable` | Disable 2FA | JWT |
+| POST | `/api/users/2fa/setup` | Setup authenticator | JWT |
+| GET | `/api/users/sessions` | Get active sessions | JWT |
+| DELETE | `/api/users/sessions/:id` | Revoke session | JWT |
+
 ---
 
 ## 4. Authentication & Authorization

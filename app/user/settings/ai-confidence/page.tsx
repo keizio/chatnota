@@ -2,11 +2,46 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
+import { api, ApiError } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
+
+interface AISettings {
+  confidenceThreshold: number;
+  autoReply: boolean;
+  autoCreateLead: boolean;
+  sentimentAnalysis: boolean;
+}
+
+const THRESHOLDS = [
+  { value: 20, label: 'Conservative', desc: 'Minimum false positives', color: '#1A1A1A' },
+  { value: 50, label: 'Moderate', desc: 'Balanced approach', color: '#666666' },
+  { value: 80, label: 'Aggressive', desc: 'Maximum lead capture', color: '#00E6B8' },
+];
 
 export default function AIConfidenceSettings() {
   const router = useRouter();
   const [confidenceLevel, setConfidenceLevel] = React.useState(70);
-  const [autoApprove, setAutoApprove] = React.useState(false);
+  const [autoCreateLead, setAutoCreateLead] = React.useState(false);
+  const [loading, setLoading] = React.useState(true);
+  const [saving, setSaving] = React.useState(false);
+  const [message, setMessage] = React.useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  React.useEffect(() => {
+    async function fetchSettings() {
+      try {
+        const settings = await api.settings.get();
+        setConfidenceLevel(Math.round((settings.ai?.confidenceThreshold ?? 0.7) * 100));
+        setAutoCreateLead(settings.ai?.autoCreateLead ?? false);
+      } catch (err) {
+        console.error('Failed to fetch AI settings:', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchSettings();
+  }, []);
 
   const getConfidenceLabel = (value: number) => {
     if (value < 33) return { label: 'Conservative', desc: 'Only high-confidence leads' };
@@ -16,17 +51,52 @@ export default function AIConfidenceSettings() {
 
   const confidence = getConfidenceLabel(confidenceLevel);
 
-  const thresholds = [
-    { value: 20, label: 'Conservative', desc: 'Minimum false positives', color: '#1A1A1A' },
-    { value: 50, label: 'Moderate', desc: 'Balanced approach', color: '#666666' },
-    { value: 80, label: 'Aggressive', desc: 'Maximum lead capture', color: '#00E6B8' },
-  ];
+  const handleSave = async () => {
+    setSaving(true);
+    setMessage(null);
+    try {
+      await api.settings.updateAiSettings({
+        confidenceThreshold: confidenceLevel / 100,
+        autoCreateLead,
+      });
+      setMessage({ type: 'success', text: 'AI settings saved successfully' });
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to save AI settings' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAutoCreateLeadToggle = async () => {
+    const newValue = !autoCreateLead;
+    setSaving(true);
+    try {
+      await api.settings.updateAiSettings({ autoCreateLead: newValue });
+      setAutoCreateLead(newValue);
+    } catch (err) {
+      const error = err as ApiError;
+      setMessage({ type: 'error', text: error.message || 'Failed to update setting' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <main className="max-w-2xl mx-auto px-6 py-8 relative z-10">
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0f0f0f]"></div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="max-w-2xl mx-auto px-6 py-8 relative z-10">
-      <button onClick={() => router.back()} className="text-sm font-bold text-text-secondary hover:text-text mb-4 flex items-center gap-2">
+      <Button variant="ghost" onClick={() => router.back()} className="mb-4">
         ← Back to Settings
-      </button>
+      </Button>
 
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-text mb-2">AI Confidence Threshold</h1>
@@ -34,6 +104,12 @@ export default function AIConfidenceSettings() {
           Adjust how aggressively the AI detects and categorizes leads
         </p>
       </div>
+
+      {message && (
+        <div className={`mb-6 p-4 rounded-[4px] ${message.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+          {message.text}
+        </div>
+      )}
 
       <div className="space-y-8">
         <div className="border border-border p-6">
@@ -48,16 +124,11 @@ export default function AIConfidenceSettings() {
           </div>
 
           <div className="space-y-6">
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={confidenceLevel}
-              onChange={(e) => setConfidenceLevel(parseInt(e.target.value))}
-              className="w-full h-3 bg-border appearance-none cursor-pointer rounded-full"
-              style={{
-                background: `linear-gradient(to right, #1A1A1A 0%, #1A1A1A ${confidenceLevel}%, #E0E0E0 ${confidenceLevel}%, #E0E0E0 100%)`,
-              }}
+            <Slider
+              value={[confidenceLevel]}
+              onValueChange={(values) => setConfidenceLevel(values[0])}
+              max={100}
+              step={1}
             />
             
             <div className="flex justify-between text-xs font-bold text-text-secondary">
@@ -79,7 +150,7 @@ export default function AIConfidenceSettings() {
         <div className="border border-border p-6">
           <h2 className="font-bold text-lg text-text mb-4">Threshold Presets</h2>
           <div className="space-y-3">
-            {thresholds.map((threshold) => (
+            {THRESHOLDS.map((threshold) => (
               <button
                 key={threshold.value}
                 onClick={() => setConfidenceLevel(threshold.value)}
@@ -110,21 +181,14 @@ export default function AIConfidenceSettings() {
         <div className="border border-border p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-bold text-lg text-text">Auto-Approve High Confidence</h2>
-              <p className="text-xs text-text-secondary mt-1">Automatically approve invoices for leads above threshold</p>
+              <h2 className="font-bold text-lg text-text">Auto-Create Leads</h2>
+              <p className="text-xs text-text-secondary mt-1">Automatically create leads from incoming messages</p>
             </div>
-            <button
-              onClick={() => setAutoApprove(!autoApprove)}
-              className={`relative w-14 h-8 rounded-full transition-colors ${
-                autoApprove ? 'bg-black' : 'bg-gray-300'
-              }`}
-            >
-              <span
-                className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-transform ${
-                  autoApprove ? 'translate-x-7' : 'translate-x-1'
-                }`}
-              />
-            </button>
+            <Switch
+              checked={autoCreateLead}
+              onCheckedChange={handleAutoCreateLeadToggle}
+              disabled={saving}
+            />
           </div>
         </div>
 
@@ -146,7 +210,13 @@ export default function AIConfidenceSettings() {
           </div>
         </div>
 
-        <button className="btn-primary w-full">Save Changes</button>
+        <Button 
+          onClick={handleSave} 
+          disabled={saving}
+          className="w-full"
+        >
+          {saving ? 'Saving...' : 'Save Changes'}
+        </Button>
       </div>
     </main>
   );
