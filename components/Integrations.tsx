@@ -39,12 +39,14 @@ const getStatusColor = (status: string) => {
 const PlatformIcon = ({ 
   platform, 
   integration, 
-  onClick, 
+  onConnect, 
+  onDisconnect,
   loading 
 }: { 
   platform: Platform; 
   integration?: Integration;
-  onClick?: () => void; 
+  onConnect?: () => void; 
+  onDisconnect?: () => void;
   loading?: boolean 
 }) => {
   const isConnected = integration?.status === 'connected';
@@ -75,13 +77,21 @@ const PlatformIcon = ({
     }
   };
 
+  const handleClick = () => {
+    if (isConnected) {
+      onDisconnect?.();
+    } else {
+      onConnect?.();
+    }
+  };
+
   return (
     <Button
       variant="ghost"
       className={cn(baseClasses, iconClasses, !isConnected && 'hover:scale-105 active:scale-95')}
       title={`${platform.name} - ${integration?.status || 'disconnected'}`}
-      onClick={onClick}
-      disabled={loading || isConnected}
+      onClick={handleClick}
+      disabled={loading}
     >
       {loading ? (
         <Loader2 className="w-12 h-12 animate-spin" />
@@ -132,6 +142,21 @@ export default function Integrations() {
       }
     } catch (error) {
       console.error('Failed to get auth URL:', error);
+    } finally {
+      setLoading(prev => ({ ...prev, [platformId]: false }));
+    }
+  };
+
+  const handleDisconnect = async (platformId: string) => {
+    const confirmed = window.confirm(`Apakah Anda yakin ingin memutuskan koneksi dengan ${defaultPlatforms.find(p => p.id === platformId)?.name}?`);
+    if (!confirmed) return;
+
+    setLoading(prev => ({ ...prev, [platformId]: true }));
+    try {
+      await api.integrations.disconnect(platformId);
+      setIntegrations(integrations.filter(i => i.provider !== platformId));
+    } catch (error) {
+      console.error('Failed to disconnect:', error);
     } finally {
       setLoading(prev => ({ ...prev, [platformId]: false }));
     }
@@ -190,7 +215,8 @@ export default function Integrations() {
                     <PlatformIcon 
                       platform={platform} 
                       integration={integration}
-                      onClick={() => !integration?.status && handleConnect(platform.id)}
+                      onConnect={() => handleConnect(platform.id)}
+                      onDisconnect={() => handleDisconnect(platform.id)}
                       loading={loading[platform.id]}
                     />
                     <div className="text-center">
@@ -223,7 +249,8 @@ export default function Integrations() {
                     <PlatformIcon 
                       platform={platform} 
                       integration={integration}
-                      onClick={() => !integration?.status && handleConnect(platform.id)}
+                      onConnect={() => handleConnect(platform.id)}
+                      onDisconnect={() => handleDisconnect(platform.id)}
                       loading={loading[platform.id]}
                     />
                     <div className="text-center">
@@ -256,8 +283,9 @@ export default function Integrations() {
                     <PlatformIcon 
                       platform={platform} 
                       integration={integration}
-                      onClick={() => !integration?.status && handleConnect(platform.id)}
-                      loading={loading[loading[platform.id]]}
+                      onConnect={() => handleConnect(platform.id)}
+                      onDisconnect={() => handleDisconnect(platform.id)}
+                      loading={loading[platform.id]}
                     />
                     <div className="text-center">
                       <p className="text-sm font-medium">{platform.name}</p>
