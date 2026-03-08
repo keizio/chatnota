@@ -297,13 +297,11 @@ export const api = {
       id: string;
       userId: string;
       planId: string;
-      status: 'active' | 'trialing' | 'cancelled' | 'expired' | 'past_due';
+      status: 'active' | 'trialing' | 'cancelled' | 'expired' | 'past_due' | 'canceled';
       startDate: string;
       endDate?: string;
       nextBillingDate?: string;
       amount: number;
-      stripeSubscriptionId?: string;
-      stripeCustomerId?: string;
       canceledAt?: string;
       cancelAtPeriodEnd: boolean;
       plan: {
@@ -317,13 +315,8 @@ export const api = {
     createSubscription: (data: {
       planId: string;
       provider: 'XENDIT' | 'MIDTRANS';
-      xenditPaymentMethod?: string;
-      midtransPaymentMethod?: string;
-      midtransBankCode?: string;
       customerEmail?: string;
       customerPhone?: string;
-      successUrl?: string;
-      cancelUrl?: string;
     }) => request<{
       subscription: {
         id: string;
@@ -333,7 +326,6 @@ export const api = {
         startDate: string;
         nextBillingDate: string;
         amount: number;
-        stripeSubscriptionId: string;
       };
       checkoutUrl: string;
     }>('/billing/subscription', { method: 'POST', body: JSON.stringify(data) }),
@@ -362,7 +354,6 @@ export const api = {
       status: string;
       startDate: string;
       amount: number;
-      stripeSubscriptionId: string;
       eventType: string;
     }>>('/billing/history'),
 
@@ -401,6 +392,77 @@ export const api = {
       isDefault: boolean;
     }>(`/billing/payment-methods/${id}/default`, { method: 'PATCH' }),
 
+    createPaymentLink: (data: {
+      planId: string;
+      provider: 'XENDIT' | 'MIDTRANS';
+      customerEmail?: string;
+      customerName?: string;
+      description?: string;
+      successRedirectUrl?: string;
+      failureRedirectUrl?: string;
+      xenditOptions?: {
+        invoiceDuration?: number;
+      };
+      midtransOptions?: {
+        enabledPayments?: string[];
+        finishUrl?: string;
+        unfinishUrl?: string;
+        errorUrl?: string;
+        expiry?: {
+          duration?: number;
+          unit?: 'minutes' | 'hours' | 'days';
+          startTime?: string;
+        };
+      };
+    }) => request<{
+      subscription: {
+        id: string;
+        userId: string;
+        planId: string;
+        status: string;
+        startDate: string;
+        endDate?: string;
+        nextBillingDate?: string;
+        amount: number;
+      };
+      checkoutUrl: string;
+    }>('/billing/subscription/payment-link', { method: 'POST', body: JSON.stringify(data) }),
+
+    savePaymentMethod: (data: {
+      provider: 'XENDIT' | 'MIDTRANS';
+      xenditChannelCode?: string;
+      xenditChannelProperties?: {
+        cardDetails?: {
+          cardNumber: string;
+          expiryMonth: string;
+          expiryYear: string;
+          cvn: string;
+          cardholderFirstName: string;
+          cardholderLastName: string;
+          cardholderEmail: string;
+        };
+      };
+      customer?: {
+        referenceId?: string;
+        type?: 'INDIVIDUAL' | 'BUSINESS';
+        givenNames?: string;
+        surname?: string;
+        email?: string;
+        mobileNumber?: string;
+      };
+      country?: string;
+      currency?: string;
+      cardNumber?: string;
+      cardExpMonth?: string;
+      cardExpYear?: string;
+      setAsDefault?: boolean;
+    }) => request<{
+      paymentTokenId?: string;
+      savedTokenId?: string;
+      status: string;
+      message: string;
+    }>('/billing/payment-methods/save', { method: 'POST', body: JSON.stringify(data) }),
+
     createPaymentSubscription: (data: {
       planId: string;
       provider: 'XENDIT' | 'MIDTRANS';
@@ -416,7 +478,6 @@ export const api = {
         id: string;
         status: string;
         amount: number;
-        stripeSubscriptionId: string;
       };
       checkoutUrl: string;
     }>('/billing/subscription/payment', { method: 'POST', body: JSON.stringify(data) }),

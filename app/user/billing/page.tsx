@@ -27,13 +27,11 @@ interface Subscription {
   id: string;
   userId: string;
   planId: string;
-  status: 'active' | 'trialing' | 'cancelled' | 'expired' | 'past_due';
+  status: 'active' | 'trialing' | 'cancelled' | 'expired' | 'past_due' | 'canceled';
   startDate: string;
   endDate?: string;
   nextBillingDate?: string;
   amount: number;
-  stripeSubscriptionId?: string;
-  stripeCustomerId?: string;
   canceledAt?: string;
   cancelAtPeriodEnd: boolean;
   plan: {
@@ -51,7 +49,6 @@ interface SubscriptionHistory {
   status: string;
   startDate: string;
   amount: number;
-  stripeSubscriptionId?: string;
   eventType?: string;
   createdAt?: string;
 }
@@ -69,6 +66,36 @@ interface PaymentMethod {
   isActive: boolean;
 }
 
+interface AddPaymentMethodData {
+  provider: 'XENDIT' | 'MIDTRANS';
+  xenditChannelCode?: string;
+  xenditChannelProperties?: {
+    cardDetails?: {
+      cardNumber: string;
+      expiryMonth: string;
+      expiryYear: string;
+      cvn: string;
+      cardholderFirstName: string;
+      cardholderLastName: string;
+      cardholderEmail: string;
+    };
+  };
+  customer?: {
+    referenceId?: string;
+    type?: 'INDIVIDUAL' | 'BUSINESS';
+    givenNames?: string;
+    surname?: string;
+    email?: string;
+    mobileNumber?: string;
+  };
+  country?: string;
+  currency?: string;
+  cardNumber?: string;
+  cardExpMonth?: string;
+  cardExpYear?: string;
+  setAsDefault?: boolean;
+}
+
 export default function BillingPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
@@ -84,6 +111,14 @@ export default function BillingPage() {
   const [selectedProvider, setSelectedProvider] = useState<PaymentProvider>('XENDIT');
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>('');
   const [selectedBankCode, setSelectedBankCode] = useState<string>('');
+  const [showAddPaymentMethod, setShowAddPaymentMethod] = useState(false);
+  const [newCardNumber, setNewCardNumber] = useState('');
+  const [newCardExpMonth, setNewCardExpMonth] = useState('');
+  const [newCardExpYear, setNewCardExpYear] = useState('');
+  const [newCardCvv, setNewCardCvv] = useState('');
+  const [newCardName, setNewCardName] = useState('');
+  const [setAsDefault, setSetAsDefault] = useState(false);
+  const [removingMethodId, setRemovingMethodId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchData();
@@ -133,6 +168,58 @@ export default function BillingPage() {
     } catch (err) {
       console.error('Failed to reactivate subscription:', err);
       setError('Failed to reactivate subscription');
+    } finally {
+      setIsLoadingAction(false);
+    }
+  };
+
+  const handleAddPaymentMethod = async () => {
+    setIsLoadingAction(true);
+    try {
+      await api.billing.savePaymentMethod({
+        provider: selectedProvider,
+        cardNumber: newCardNumber.replace(/\s/g, ''),
+        cardExpMonth: newCardExpMonth,
+        cardExpYear: newCardExpYear,
+        setAsDefault,
+      });
+      setShowAddPaymentMethod(false);
+      setNewCardNumber('');
+      setNewCardExpMonth('');
+      setNewCardExpYear('');
+      setNewCardCvv('');
+      setNewCardName('');
+      setSetAsDefault(false);
+      await fetchData();
+    } catch (err) {
+      console.error('Failed to add payment method:', err);
+      setError('Failed to add payment method');
+    } finally {
+      setIsLoadingAction(false);
+    }
+  };
+
+  const handleRemovePaymentMethod = async (id: string) => {
+    setRemovingMethodId(id);
+    try {
+      await api.billing.removePaymentMethod(id);
+      await fetchData();
+    } catch (err) {
+      console.error('Failed to remove payment method:', err);
+      setError('Failed to remove payment method');
+    } finally {
+      setRemovingMethodId(null);
+    }
+  };
+
+  const handleSetDefaultPaymentMethod = async (id: string) => {
+    setIsLoadingAction(true);
+    try {
+      await api.billing.setDefaultPaymentMethod(id);
+      await fetchData();
+    } catch (err) {
+      console.error('Failed to set default payment method:', err);
+      setError('Failed to set default payment method');
     } finally {
       setIsLoadingAction(false);
     }
@@ -485,6 +572,77 @@ export default function BillingPage() {
         </div>
       </section>
 
+      {/* Payment Methods */}
+      <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+          <h2 className="text-lg font-semibold">Metode Pembayaran</h2>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => setShowAddPaymentMethod(true)}
+          >
+            Tambah Kartu
+          </Button>
+        </div>
+        <div className="divide-y divide-gray-50">
+          {paymentMethods.length > 0 ? (
+            paymentMethods.map((method) => (
+              <div key={method.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                    <CreditCard className="w-5 h-5 text-gray-600" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="font-medium text-sm">
+                        {method.brand || method.provider} •••• {method.last4}
+                      </p>
+                      {method.isDefault && (
+                        <span className="px-2 py-0.5 text-xs font-medium bg-[#00E6B8]/20 text-[#0f0f0f] rounded-full">
+                          Utama
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-gray-500">
+                      Kadaluarsa {method.expiryMonth.toString().padStart(2, '0')}/{method.expiryYear}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  {!method.isDefault && (
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => handleSetDefaultPaymentMethod(method.id)}
+                      disabled={isLoadingAction}
+                    >
+                      Jadikan Utama
+                    </Button>
+                  )}
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                    onClick={() => handleRemovePaymentMethod(method.id)}
+                    disabled={removingMethodId === method.id}
+                  >
+                    {removingMethodId === method.id ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      'Hapus'
+                    )}
+                  </Button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="p-8 text-center text-gray-500">
+              Belum ada metode pembayaran tersimpan
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Cancel Modal */}
       {showCancelModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
@@ -570,6 +728,137 @@ export default function BillingPage() {
           selectedPlanName={selectedPlan.name}
           selectedPlanPrice={selectedPlan.priceDisplay}
         />
+      )}
+
+      {/* Add Payment Method Modal */}
+      {showAddPaymentMethod && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+            <h3 className="text-lg font-semibold mb-4">Tambah Kartu Pembayaran</h3>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="text-sm font-medium text-gray-700 mb-2 block">Penyedia Pembayaran</label>
+                <div className="grid grid-cols-2 gap-3">
+                  {(['XENDIT', 'MIDTRANS'] as PaymentProvider[]).map((p) => (
+                    <button
+                      key={p}
+                      onClick={() => setSelectedProvider(p)}
+                      className={`flex items-center justify-center gap-2 p-3 rounded-lg border-2 transition-all ${
+                        selectedProvider === p
+                          ? "border-[#00E6B8] bg-[#00E6B8]/10 text-[#0f0f0f]"
+                          : "border-gray-200 hover:border-gray-300 text-gray-600"
+                      }`}
+                    >
+                      <span className="font-medium">{p}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-gray-700 mb-2 block">Nomor Kartu</label>
+                <input
+                  type="text"
+                  value={newCardNumber}
+                  onChange={(e) => setNewCardNumber(e.target.value.replace(/\D/g, '').replace(/(\d{4})/g, '$1 ').trim())}
+                  placeholder="1234 5678 9012 3456"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+                  maxLength={19}
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">Bulan</label>
+                  <input
+                    type="text"
+                    value={newCardExpMonth}
+                    onChange={(e) => setNewCardExpMonth(e.target.value.replace(/\D/g, '').slice(0, 2))}
+                    placeholder="MM"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+                    maxLength={2}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">Tahun</label>
+                  <input
+                    type="text"
+                    value={newCardExpYear}
+                    onChange={(e) => setNewCardExpYear(e.target.value.replace(/\D/g, '').slice(0, 2))}
+                    placeholder="YY"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+                    maxLength={2}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">CVV</label>
+                  <input
+                    type="text"
+                    value={newCardCvv}
+                    onChange={(e) => setNewCardCvv(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                    placeholder="123"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+                    maxLength={4}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-gray-700 mb-2 block">Nama Pemegang Kartu</label>
+                <input
+                  type="text"
+                  value={newCardName}
+                  onChange={(e) => setNewCardName(e.target.value)}
+                  placeholder="JOHN DOE"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none uppercase"
+                />
+              </div>
+
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={setAsDefault}
+                  onChange={(e) => setSetAsDefault(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]"
+                />
+                <span className="text-sm text-gray-600">Jadikan metode pembayaran utama</span>
+              </label>
+            </div>
+
+            <div className="flex gap-2 justify-end mt-6">
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  setShowAddPaymentMethod(false);
+                  setNewCardNumber('');
+                  setNewCardExpMonth('');
+                  setNewCardExpYear('');
+                  setNewCardCvv('');
+                  setNewCardName('');
+                  setSetAsDefault(false);
+                }}
+                disabled={isLoadingAction}
+              >
+                Batal
+              </Button>
+              <Button 
+                className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+                onClick={handleAddPaymentMethod}
+                disabled={isLoadingAction || !newCardNumber || !newCardExpMonth || !newCardExpYear || !newCardCvv || !newCardName}
+              >
+                {isLoadingAction ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Memproses...
+                  </>
+                ) : (
+                  'Simpan Kartu'
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );
