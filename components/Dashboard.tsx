@@ -29,6 +29,7 @@ import {
 import { SocialIcon, getPlatformColor, getPlatformLabel } from '@/components/icons/SocialIcons';
 import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
 
 interface SocialLead {
   id: string;
@@ -147,19 +148,10 @@ export default function Dashboard() {
     fetchData();
   }, []);
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
-
   const stats = [
 		{
 			title: 'Total Pendapatan',
-			value: dashboardData ? formatCurrency(dashboardData.revenue.total) : '$52,150',
+			value: dashboardData ? formatCurrency(dashboardData.revenue.total) : formatCurrency(521500),
 			change: dashboardData ? `${dashboardData.revenue.change > 0 ? '+' : ''}${dashboardData.revenue.change}%` : '+12.5%',
 			trend: dashboardData?.revenue.change ? (dashboardData.revenue.change >= 0 ? 'up' : 'down') : 'up',
 			icon: <DollarSign className="w-5 h-5" />,
@@ -483,7 +475,7 @@ export default function Dashboard() {
 									Menunggu Pembayaran
 								</p>
 								<p className="text-4xl font-bold text-[#0f0f0f]">
-									{dashboardData ? formatCurrency(dashboardData.invoices.pending * 100000) : '$12,450'}
+									{dashboardData ? formatCurrency(dashboardData.invoices.pending * 100000) : formatCurrency(124500)}
 								</p>
 							</div>
 							<div className="w-3 h-3 rounded-full bg-[#00E6B8]"></div>
@@ -507,7 +499,7 @@ export default function Dashboard() {
 							<div className="w-3 h-3 rounded-full bg-gray-200"></div>
 						</div>
 						<p className="text-xs text-gray-400">
-							Siap dikirim · Total nilai: {dashboardData ? formatCurrency(dashboardData.invoices.total * 50000) : '$18,200'}
+							Siap dikirim · Total nilai: {dashboardData ? formatCurrency(dashboardData.invoices.total * 50000) : formatCurrency(182000)}
 						</p>
 					</div>
 				</div>

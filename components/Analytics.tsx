@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/chart';
 import { InstagramIcon, WhatsAppIcon, TwitterIcon } from '@/components/icons/SocialIcons';
 import { TikTokIcon, FacebookIcon, TrendingUpIcon } from '@/components/icons/Icons';
+import { formatCurrency } from '@/lib/utils';
 
 const revenueData = [
   { platform: 'Instagram', revenue: 12450, fill: '#1A1A1A' },
@@ -90,7 +91,7 @@ export default function Analytics() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Social Revenue This Month</p>
-          <p className="text-4xl font-bold text-[#0f0f0f]">$30,500</p>
+          <p className="text-4xl font-bold text-[#0f0f0f]">{formatCurrency(305000000)}</p>
           <p className="text-xs text-[#00CC99] mt-2 font-semibold">+12.5% from last month</p>
         </div>
 
@@ -174,7 +175,7 @@ export default function Analytics() {
           </div>
           <div>
             <p className="font-semibold text-[#0f0f0f] mb-1">Avg. Invoice Value</p>
-            <p className="text-gray-400">$305.00</p>
+            <p className="text-gray-400">{formatCurrency(3050000)}</p>
           </div>
           <div>
             <p className="font-semibold text-[#0f0f0f] mb-1">Collection Rate</p>

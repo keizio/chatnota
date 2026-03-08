@@ -13,6 +13,7 @@ import {
   Eye
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { formatCurrency } from '@/lib/utils';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -72,14 +73,6 @@ export default function InvoiceList() {
 
     fetchInvoices();
   }, []);
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      minimumFractionDigits: 0,
-    }).format(amount);
-  };
 
   const filteredInvoices = invoices.filter((invoice) => {
     const matchesSearch = 

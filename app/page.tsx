@@ -66,6 +66,7 @@ const pricingPlans = [
   {
     name: 'Starter',
     price: '0',
+    priceDisplay: 'Gratis',
     description: 'Sempurna untuk freelancer dan bisnis kecil',
     features: [
       ' hingga 10 klien',
@@ -78,7 +79,8 @@ const pricingPlans = [
   },
   {
     name: 'Professional',
-    price: '29',
+    price: '290000',
+    priceDisplay: 'Rp 290.000',
     description: 'Terbaik untuk bisnis yang berkembang',
     features: [
       'Klien tak terbatas',
@@ -93,7 +95,8 @@ const pricingPlans = [
   },
   {
     name: 'Enterprise',
-    price: '99',
+    price: '990000',
+    priceDisplay: 'Rp 990.000',
     description: 'Untuk organisasi besar',
     features: [
       'Semua yang ada di Professional',
@@ -316,7 +319,7 @@ export default function LandingPage() {
 									<span
 										className={`text-4xl font-bold ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}
 									>
-										${plan.price}
+										{plan.priceDisplay}
 									</span>
 									<span
 										className={plan.popular ? 'text-gray-400' : 'text-gray-500'}

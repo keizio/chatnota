@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { api, ApiError, type Integration } from '@/lib/api';
+import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -197,7 +198,7 @@ export default function BankingSettings() {
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div className="bg-surface p-3">
                         <p className="text-xs text-text-secondary">Monthly Volume</p>
-                        <p className="font-bold text-text">{(gateway.settings as any)?.volume || '$0'}</p>
+                        <p className="font-bold text-text">{(gateway.settings as any)?.volume ? formatCurrency((gateway.settings as any)?.volume) : formatCurrency(0)}</p>
                       </div>
                       <div className="bg-surface p-3">
                         <p className="text-xs text-text-secondary">Processing Fees</p>
