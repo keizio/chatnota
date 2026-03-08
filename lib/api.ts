@@ -1,4 +1,5 @@
 import { getToken } from './cookies';
+import type { Lead, LeadInteraction, LeadStats, CreateLeadInteractionInput, ConvertLeadToInvoiceInput } from './types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://chatnota-api.solutip.com';
 
@@ -158,62 +159,14 @@ export const api = {
   },
 
   leads: {
-    getAll: () => request<Array<{
-      id: string;
-      clientName: string;
-      clientEmail?: string;
-      clientPhone?: string;
-      message: string;
-      messageTranslated?: string;
-      intent?: string;
-      confidenceScore?: number;
-      status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam';
-      extractedData?: object;
-      createdAt: string;
-    }>>('/leads'),
-    getStats: () => request<{
-      total: number;
-      new: number;
-      contacted: number;
-      qualified: number;
-      converted: number;
-      lost: number;
-    }>('/leads/stats'),
-    getById: (id: string) => request<{
-      id: string;
-      clientName: string;
-      clientEmail?: string;
-      clientPhone?: string;
-      message: string;
-      messageTranslated?: string;
-      intent?: string;
-      confidenceScore?: number;
-      status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam';
-      extractedData?: object;
-      createdAt: string;
-    }>(`/leads/${id}`),
-    update: (id: string, data: Partial<{
-      message: string;
-      messageTranslated: string;
-      intent: 'high_interest' | 'price_request' | 'problem_match' | 'enterprise_request' | 'support' | 'general';
-      confidenceScore: number;
-      status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam';
-      extractedData: object;
-    }>) => request(`/leads/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    getAll: () => request<Lead[]>('/leads'),
+    getStats: () => request<LeadStats>('/leads/stats'),
+    getById: (id: string) => request<Lead>(`/leads/${id}`),
+    update: (id: string, data: Partial<Lead>) => request<Lead>(`/leads/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
     delete: (id: string) => request(`/leads/${id}`, { method: 'DELETE' }),
-    updateStatus: (id: string, status: 'new' | 'contacted' | 'qualified' | 'converted' | 'lost' | 'spam') => request(`/leads/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
-    createInteraction: (id: string, data: {
-      type: 'reply' | 'create_invoice' | 'add_note' | 'status_change';
-      content?: string;
-      metadata?: object;
-    }) => request(`/leads/${id}/interaction`, { method: 'POST', body: JSON.stringify(data) }),
-    convertToInvoice: (id: string, data: {
-      clientName: string;
-      clientEmail: string;
-      clientPhone?: string;
-      clientAddress?: string;
-      dueDate?: string;
-    }) => request(`/leads/${id}/convert`, { method: 'POST', body: JSON.stringify(data) }),
+    updateStatus: (id: string, status: Lead['status']) => request<Lead>(`/leads/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+    createInteraction: (id: string, data: CreateLeadInteractionInput) => request<LeadInteraction>(`/leads/${id}/interaction`, { method: 'POST', body: JSON.stringify(data) }),
+    convertToInvoice: (id: string, data: ConvertLeadToInvoiceInput) => request(`/leads/${id}/convert`, { method: 'POST', body: JSON.stringify(data) }),
   },
 
   settings: {

@@ -10,7 +10,10 @@ import {
   Clock, 
   AlertCircle,
   FileText,
-  Eye
+  Eye,
+  ChevronDown,
+  ChevronUp,
+  Search
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { formatCurrency } from '@/lib/utils';
@@ -32,6 +35,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
 interface Invoice {
   id: string;
@@ -58,6 +62,7 @@ export default function InvoiceList() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedInvoices, setSelectedInvoices] = useState<string[]>([]);
+  const [expandedInvoice, setExpandedInvoice] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchInvoices = async () => {
@@ -214,8 +219,8 @@ export default function InvoiceList() {
 				</div>
 			</div>
 
-			{/* Invoice Table */}
-			<div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+			{/* Invoice Table - Desktop */}
+			<div className="hidden md:block bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
 				<Table>
 					<TableHeader>
 						<TableRow className="border-b border-gray-100 hover:bg-transparent">
@@ -353,6 +358,111 @@ export default function InvoiceList() {
 						</Button>
 					</div>
 				</div>
+			</div>
+
+			{/* Mobile Card View */}
+			<div className="md:hidden space-y-3">
+				{filteredInvoices.map((invoice) => {
+					const StatusIcon = statusConfig[invoice.status].icon;
+					const isExpanded = expandedInvoice === invoice.id;
+					return (
+						<div
+							key={invoice.id}
+							className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+						>
+							<div
+								className="p-4 flex items-center justify-between cursor-pointer"
+								onClick={() => setExpandedInvoice(isExpanded ? null : invoice.id)}
+							>
+								<div className="flex items-center gap-3 flex-1 min-w-0">
+									<Checkbox
+										checked={selectedInvoices.includes(invoice.id)}
+										onCheckedChange={() => toggleSelect(invoice.id)}
+										onClick={(e) => e.stopPropagation()}
+									/>
+									<div className="flex-1 min-w-0">
+										<p className="font-semibold text-sm text-[#0f0f0f] truncate">
+											{invoice.invoiceNumber}
+										</p>
+										<p className="text-xs text-gray-500 truncate">
+											{invoice.clientName}
+										</p>
+									</div>
+								</div>
+								<div className="flex items-center gap-2">
+									<span
+										className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold ${statusConfig[invoice.status].color}`}
+									>
+										<StatusIcon className="w-3 h-3" />
+									</span>
+									{isExpanded ? (
+										<ChevronUp className="w-4 h-4 text-gray-400" />
+									) : (
+										<ChevronDown className="w-4 h-4 text-gray-400" />
+									)}
+								</div>
+							</div>
+							
+							{isExpanded && (
+								<div className="px-4 pb-4 border-t border-gray-50 pt-4 space-y-3">
+									<div className="flex justify-between">
+										<span className="text-xs text-gray-400">Klien</span>
+										<div className="text-right">
+											<p className="text-sm font-medium text-[#0f0f0f]">{invoice.clientName}</p>
+											<p className="text-xs text-gray-500">{invoice.clientEmail}</p>
+										</div>
+									</div>
+									<div className="flex justify-between">
+										<span className="text-xs text-gray-400">Jumlah</span>
+										<span className="text-sm font-semibold text-[#0f0f0f]">
+											{formatCurrency(invoice.total)}
+										</span>
+									</div>
+									<div className="flex justify-between">
+										<span className="text-xs text-gray-400">Tanggal</span>
+										<span className="text-sm text-gray-500">
+											{new Date(invoice.createdAt).toLocaleDateString('id-ID')}
+										</span>
+									</div>
+									<div className="flex justify-between">
+										<span className="text-xs text-gray-400">Jatuh Tempo</span>
+										<span className="text-sm text-gray-500">{invoice.dueDate}</span>
+									</div>
+									<div className="flex justify-between">
+										<span className="text-xs text-gray-400">Status</span>
+										<span
+											className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold ${statusConfig[invoice.status].color}`}
+										>
+											<StatusIcon className="w-3 h-3" />
+											{statusConfig[invoice.status].label}
+										</span>
+									</div>
+									<div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+										<Link href={`/user/invoice-detail?id=${invoice.id}`}>
+											<Button variant="ghost" size="sm" title="View">
+												<Eye className="w-4 h-4 mr-1" />
+												Lihat
+											</Button>
+										</Link>
+										<Button variant="ghost" size="sm" title="Download">
+											<Download className="w-4 h-4" />
+										</Button>
+										<Button variant="ghost" size="sm" title="Send">
+											<Send className="w-4 h-4" />
+										</Button>
+									</div>
+								</div>
+							)}
+						</div>
+					);
+				})}
+
+				{filteredInvoices.length === 0 && (
+					<div className="p-12 text-center bg-white rounded-2xl border border-gray-100 shadow-sm">
+						<FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+						<p className="text-gray-500">Tidak ada invoice ditemukan</p>
+					</div>
+				)}
 			</div>
 		</main>
 	)

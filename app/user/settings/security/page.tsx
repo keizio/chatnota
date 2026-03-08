@@ -242,30 +242,32 @@ export default function SecuritySettings() {
           )}
         </div>
 
-        <div className="border border-border p-6">
-          <h2 className="font-bold text-lg text-text mb-6">Active Sessions</h2>
-          <div className="space-y-4">
+        <div className="border border-border p-6 rounded-2xl bg-white shadow-sm">
+          <h2 className="font-bold text-lg text-[#0f0f0f] mb-6">Active Sessions</h2>
+          <div className="space-y-3">
             {sessions.map((session) => (
-              <div key={session.id} className="flex items-center justify-between p-4 bg-surface">
+              <div key={session.id} className="flex items-center justify-between p-4 rounded-xl bg-gray-50/50 hover:bg-gray-50 transition-colors border border-gray-100">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-black flex items-center justify-center">
-                    <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00E6B8]/20 to-[#00E6B8]/5 flex items-center justify-center">
+                    <svg className="w-5 h-5 text-[#00E6B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <rect x="2" y="3" width="20" height="14" rx="2" />
                       <path d="M8 21h8m-4-4v4" />
                     </svg>
                   </div>
                   <div>
-                    <p className="font-bold text-text">{session.device}</p>
-                    <p className="text-xs text-text-secondary">{session.location} • {session.lastActive}</p>
+                    <p className="font-semibold text-[#0f0f0f]">{session.device}</p>
+                    {session.location && session.lastActive && (
+                      <p className="text-xs text-gray-500">{session.location} • {session.lastActive}</p>
+                    )}
                   </div>
                 </div>
                 {session.current ? (
-                  <span className="text-xs font-bold text-success">Current</span>
+                  <span className="px-3 py-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-full">Current</span>
                 ) : (
                   <Button 
-                    variant="link" 
+                    variant="ghost" 
                     onClick={() => handleRevokeSession(session.id)}
-                    className="text-error p-0 h-auto"
+                    className="text-rose-600 hover:text-rose-700 hover:bg-rose-50"
                   >
                     Revoke
                   </Button>

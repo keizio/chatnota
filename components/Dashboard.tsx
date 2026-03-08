@@ -28,6 +28,7 @@ import {
 } from 'lucide-react'
 import { SocialIcon, getPlatformColor, getPlatformLabel } from '@/components/icons/SocialIcons';
 import { api } from '@/lib/api';
+import type { Lead } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 
@@ -114,7 +115,7 @@ interface RevenueData {
 
 export default function Dashboard() {
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
-  const [leads, setLeads] = useState<any[]>([]);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [revenueData, setRevenueData] = useState<any[]>(defaultRevenueData);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -520,20 +521,20 @@ export default function Dashboard() {
 						{(leads.length > 0 ? leads : defaultSocialLeads).map((lead: any) => (
 							<div
 								key={lead.id}
-								className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex items-center justify-between group hover:border-[#00E6B8] hover:shadow-md transition-all duration-200"
+								className="bg-white rounded-xl p-4 md:p-5 border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:border-[#00E6B8] hover:shadow-md transition-all duration-200"
 							>
 								{/* Left Section - Platform & Lead Info */}
-								<div className="flex items-start gap-4 flex-1">
+								<div className="flex items-start gap-3 sm:gap-4 flex-1">
 									{/* Platform Icon */}
 									<div
-										className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${getPlatformColor(lead.platform || 'instagram')}`}
+										className={`flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center ${getPlatformColor(lead.platform || 'instagram')}`}
 									>
-										<SocialIcon platform={lead.platform || 'instagram'} className="w-5 h-5" />
+										<SocialIcon platform={lead.platform || 'instagram'} className="w-4 h-4 sm:w-5 sm:h-5" />
 									</div>
 
 									{/* Lead Details */}
 									<div className="flex-1 min-w-0">
-										<div className="flex items-center gap-2 mb-1">
+										<div className="flex items-center gap-2 mb-1 flex-wrap">
 											<p className="font-bold text-sm text-[#0f0f0f]">
 												{lead.clientName || lead.author || 'Unknown'}
 											</p>
@@ -544,7 +545,7 @@ export default function Dashboard() {
 										<p className="text-sm text-gray-500 mb-2 truncate">
 											{lead.message || 'No message'}
 										</p>
-										<div className="flex items-center gap-3">
+										<div className="flex items-center gap-2 sm:gap-3 flex-wrap">
 											<span className="text-xs font-semibold text-[#00E6B8] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
 												{lead.intent || lead.status || 'new'}
 											</span>
@@ -556,7 +557,7 @@ export default function Dashboard() {
 								</div>
 
 								{/* Action Button */}
-								<Button className="flex-shrink-0 ml-4 bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold">
+								<Button className="flex-shrink-0 sm:ml-4 w-full sm:w-auto bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold">
 									Buat Invoice
 								</Button>
 							</div>
