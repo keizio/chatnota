@@ -5,42 +5,54 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Logo from '@/components/icons/Logo'
 import { useAuth } from '@/hooks/useAuth';
-import { GridIcon, MessageSquareIcon, FileTextIcon, SettingsIcon, MenuIcon, XIcon, LogoutIcon } from '@/components/icons/Icons';
+import { GridIcon, MessageSquareIcon, FileTextIcon, SettingsIcon, MenuIcon, XIcon, LogoutIcon, CreditCardIcon } from '@/components/icons/Icons';
+import { NetworkIcon } from 'lucide-react'
 
-type ScreenType = 'dashboard' | 'inbox' | 'invoice-list' | 'integrations' | 'settings';
+type ScreenType = 'dashboard' | 'inbox' | 'invoice-list' | 'billing' | 'integrations' | 'settings';
 
-const navItems: { id: ScreenType; label: string; href: string; icon: React.ReactNode }[] = [
-  { 
-    id: 'dashboard', 
-    label: 'Dashboard', 
-    href: '/user',
-    icon: <GridIcon />
-  },
-  { 
-    id: 'inbox', 
-    label: 'Kotak Masuk Sosial', 
-    href: '/user/inbox',
-    icon: <MessageSquareIcon />
-  },
-  { 
-    id: 'invoice-list', 
-    label: 'Invoice', 
-    href: '/user/invoice-list',
-    icon: <FileTextIcon />
-  },
-  { 
-    id: 'integrations', 
-    label: 'Integrasi', 
-    href: '/user/integrations',
-    icon: <SettingsIcon />
-  },
-  { 
-    id: 'settings', 
-    label: 'Pengaturan', 
-    href: '/user/settings',
-    icon: <SettingsIcon />
-  },
-];
+const navItems: {
+	id: ScreenType
+	label: string
+	href: string
+	icon: React.ReactNode
+}[] = [
+	{
+		id: 'dashboard',
+		label: 'Dashboard',
+		href: '/user',
+		icon: <GridIcon />,
+	},
+	{
+		id: 'inbox',
+		label: 'Kotak Masuk Sosial',
+		href: '/user/inbox',
+		icon: <MessageSquareIcon />,
+	},
+	{
+		id: 'invoice-list',
+		label: 'Invoice',
+		href: '/user/invoice-list',
+		icon: <FileTextIcon />,
+	},
+	{
+		id: 'billing',
+		label: 'Billing',
+		href: '/user/billing',
+		icon: <CreditCardIcon />,
+	},
+	{
+		id: 'integrations',
+		label: 'Integrasi',
+		href: '/user/integrations',
+		icon: <NetworkIcon />,
+	},
+	{
+		id: 'settings',
+		label: 'Pengaturan',
+		href: '/user/settings',
+		icon: <SettingsIcon />,
+	},
+]
 
 export default function Sidebar() {
   const pathname = usePathname();

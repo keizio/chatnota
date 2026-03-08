@@ -240,9 +240,13 @@ export default function Integrations() {
                     <div className="text-center">
                       <p className="text-sm font-medium">{platform.name}</p>
                       <div className={cn('flex items-center justify-center gap-1 mt-1', statusColors.text)}>
-                        {integration?.status === 'connected' && <CheckCircleIcon className="w-3 h-3" />}
-                        {integration?.status === 'error' && <AlertCircleIcon className="w-3 h-3" />}
-                        {integration?.status === 'disconnected' && <XCircleIcon className="w-3 h-3" />}
+                        {integration?.status === 'connected' ? (
+                          <CheckCircleIcon className="w-3 h-3" />
+                        ) : integration?.status === 'error' ? (
+                          <AlertCircleIcon className="w-3 h-3" />
+                        ) : (
+                          <XCircleIcon className="w-3 h-3" />
+                        )}
                         <p className="text-xs font-semibold tracking-wider">
                           {getStatusLabel(integration?.status || 'disconnected')}
                         </p>
@@ -274,9 +278,13 @@ export default function Integrations() {
                     <div className="text-center">
                       <p className="text-sm font-medium">{platform.name}</p>
                       <div className={cn('flex items-center justify-center gap-1 mt-1', statusColors.text)}>
-                        {integration?.status === 'connected' && <CheckCircleIcon className="w-3 h-3" />}
-                        {integration?.status === 'error' && <AlertCircleIcon className="w-3 h-3" />}
-                        {integration?.status === 'disconnected' && <XCircleIcon className="w-3 h-3" />}
+                        {integration?.status === 'connected' ? (
+                          <CheckCircleIcon className="w-3 h-3" />
+                        ) : integration?.status === 'error' ? (
+                          <AlertCircleIcon className="w-3 h-3" />
+                        ) : (
+                          <XCircleIcon className="w-3 h-3" />
+                        )}
                         <p className="text-xs font-semibold tracking-wider">
                           {getStatusLabel(integration?.status || 'disconnected')}
                         </p>
@@ -308,9 +316,13 @@ export default function Integrations() {
                     <div className="text-center">
                       <p className="text-sm font-medium">{platform.name}</p>
                       <div className={cn('flex items-center justify-center gap-1 mt-1', statusColors.text)}>
-                        {integration?.status === 'connected' && <CheckCircleIcon className="w-3 h-3" />}
-                        {integration?.status === 'error' && <AlertCircleIcon className="w-3 h-3" />}
-                        {integration?.status === 'disconnected' && <XCircleIcon className="w-3 h-3" />}
+                        {integration?.status === 'connected' ? (
+                          <CheckCircleIcon className="w-3 h-3" />
+                        ) : integration?.status === 'error' ? (
+                          <AlertCircleIcon className="w-3 h-3" />
+                        ) : (
+                          <XCircleIcon className="w-3 h-3" />
+                        )}
                         <p className="text-xs font-semibold tracking-wider">
                           {getStatusLabel(integration?.status || 'disconnected')}
                         </p>

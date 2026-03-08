@@ -133,22 +133,22 @@ export default function InvoiceList() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Total Ditagihkan</p>
-          <p className="text-2xl font-bold text-[#0f0f0f]">${totalAmount.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-[#0f0f0f]">formatCurrency(totalAmount)</p>
           <p className="text-xs text-gray-400 mt-1">{invoices.length} invoice</p>
         </div>
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Lunas</p>
-          <p className="text-2xl font-bold text-emerald-600">${paidAmount.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-emerald-600">formatCurrency(paidAmount)</p>
           <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'paid').length} invoice</p>
         </div>
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Tertunda</p>
-          <p className="text-2xl font-bold text-amber-600">${pendingAmount.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-amber-600">formatCurrency(pendingAmount)</p>
           <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'pending').length} invoice</p>
         </div>
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Jatuh Tempo</p>
-          <p className="text-2xl font-bold text-rose-600">${overdueAmount.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-rose-600">formatCurrency(overdueAmount)</p>
           <p className="text-xs text-gray-400 mt-1">{invoices.filter(i => i.status === 'overdue').length} invoice</p>
         </div>
       </div>
