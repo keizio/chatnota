@@ -134,6 +134,12 @@ export default function BillingPage() {
     if (!selectedPlan) return;
     setIsLoadingAction(true);
     try {
+      if (selectedPlan.price === 0) {
+        setError(null);
+        await fetchData();
+        setShowUpgradeModal(false);
+        return;
+      }
       const result = await api.billing.createSubscription({
         planId: selectedPlan.id,
         provider: 'XENDIT',
@@ -307,13 +313,13 @@ export default function BillingPage() {
                     variant="outline" 
                     size="sm"
                     onClick={() => {
-                      const freePlan = plans.find(p => p.price === 0);
+                      const freePlan = plans.find(p => p.price === 0) || plans[0];
                       if (freePlan) {
                         setSelectedPlan(freePlan);
                         setShowUpgradeModal(true);
                       }
                     }}
-                    disabled={isLoadingAction}
+                    disabled={isLoadingAction || plans.length === 0}
                   >
                     Aktivasi Langganan
                   </Button>
@@ -327,12 +333,13 @@ export default function BillingPage() {
             <Button 
               className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
               onClick={() => {
-                const freePlan = plans.find(p => p.price === 0);
+                const freePlan = plans.find(p => p.price === 0) || plans[0];
                 if (freePlan) {
                   setSelectedPlan(freePlan);
                   setShowUpgradeModal(true);
                 }
               }}
+              disabled={plans.length === 0}
             >
               Mulai Sekarang
             </Button>
@@ -491,8 +498,8 @@ export default function BillingPage() {
             </h3>
             <p className="text-gray-500 text-sm mb-4">
               {selectedPlan.price === 0 
-                ? 'Anda akan downgrade ke paket gratis. Semua fitur premium akan dinonaktifkan.'
-                : `Anda akanupgrade ke paket ${selectedPlan.name} dengan harga ${selectedPlan.priceDisplay}`
+                ? 'Anda akan mengaktifkan paket gratis.'
+                : `Anda akan upgrade ke paket ${selectedPlan.name} dengan harga ${selectedPlan.priceDisplay}`
               }
             </p>
             <div className="bg-gray-50 rounded-lg p-4 mb-6">
