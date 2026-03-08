@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { Loader2 } from 'lucide-react';
 
-export default function FacebookCallbackPage() {
+function FacebookCallbackContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -53,5 +53,17 @@ export default function FacebookCallbackPage() {
         <p className="text-gray-600">Menghubungkan ke Facebook...</p>
       </div>
     </div>
+  );
+}
+
+export default function FacebookCallbackPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <Loader2 className="w-8 h-8 animate-spin text-[#00E6B8]" />
+      </div>
+    }>
+      <FacebookCallbackContent />
+    </Suspense>
   );
 }
