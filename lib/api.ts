@@ -278,6 +278,129 @@ export const api = {
     sendPush: (title: string, body: string) => request('/notifications/push', { method: 'POST', body: JSON.stringify({ title, body }) }),
     sendSms: (message: string) => request('/notifications/sms', { method: 'POST', body: JSON.stringify({ message }) }),
   },
+
+  billing: {
+    getPlans: () => request<Array<{
+      id: string;
+      name: string;
+      price: number;
+      priceDisplay: string;
+      description: string;
+      features: string[];
+      cta: string;
+      popular: boolean;
+      isActive: boolean;
+      billingPeriod: string;
+    }>>('/billing/plans'),
+
+    getSubscription: () => request<{
+      id: string;
+      userId: string;
+      planId: string;
+      status: 'active' | 'trialing' | 'cancelled' | 'expired' | 'past_due';
+      startDate: string;
+      endDate?: string;
+      nextBillingDate?: string;
+      amount: number;
+      stripeSubscriptionId?: string;
+      stripeCustomerId?: string;
+      canceledAt?: string;
+      cancelAtPeriodEnd: boolean;
+      plan: {
+        id: string;
+        name: string;
+        price: number;
+        priceDisplay: string;
+      };
+    }>('/billing/subscription'),
+
+    createSubscription: (data: {
+      planId: string;
+      provider: 'XENDIT' | 'MIDTRANS';
+      xenditPaymentMethod?: string;
+      midtransPaymentMethod?: string;
+      midtransBankCode?: string;
+      customerEmail?: string;
+      customerPhone?: string;
+      successUrl?: string;
+      cancelUrl?: string;
+    }) => request<{
+      subscription: {
+        id: string;
+        userId: string;
+        planId: string;
+        status: string;
+        startDate: string;
+        nextBillingDate: string;
+        amount: number;
+        stripeSubscriptionId: string;
+      };
+      checkoutUrl: string;
+    }>('/billing/subscription', { method: 'POST', body: JSON.stringify(data) }),
+
+    cancelSubscription: (cancelAtPeriodEnd?: boolean) => request<{
+      id: string;
+      userId: string;
+      planId: string;
+      status: string;
+      cancelAtPeriodEnd: boolean;
+      canceledAt: string;
+    }>('/billing/subscription/cancel', { method: 'POST', body: JSON.stringify({ cancelAtPeriodEnd: cancelAtPeriodEnd ?? true }) }),
+
+    reactivateSubscription: () => request<{
+      id: string;
+      userId: string;
+      planId: string;
+      status: string;
+      cancelAtPeriodEnd: boolean;
+    }>('/billing/subscription/reactivate', { method: 'POST' }),
+
+    getHistory: () => request<Array<{
+      id: string;
+      userId: string;
+      plan: string;
+      status: string;
+      startDate: string;
+      amount: number;
+      stripeSubscriptionId: string;
+      eventType: string;
+    }>>('/billing/history'),
+
+    getPaymentMethods: () => request<Array<{
+      id: string;
+      userId: string;
+      type: string;
+      provider: string;
+      last4: string;
+      brand: string;
+      expiryMonth: number;
+      expiryYear: number;
+      isDefault: boolean;
+      isActive: boolean;
+    }>>('/billing/payment-methods'),
+
+    addPaymentMethod: (data: {
+      stripePaymentMethodId: string;
+      setAsDefault?: boolean;
+    }) => request<{
+      id: string;
+      userId: string;
+      type: string;
+      provider: string;
+      last4: string;
+      brand: string;
+      isDefault: boolean;
+      isActive: boolean;
+    }>('/billing/payment-methods', { method: 'POST', body: JSON.stringify(data) }),
+
+    removePaymentMethod: (id: string) => request<{ message: string }>(`/billing/payment-methods/${id}`, { method: 'DELETE' }),
+
+    setDefaultPaymentMethod: (id: string) => request<{
+      id: string;
+      userId: string;
+      isDefault: boolean;
+    }>(`/billing/payment-methods/${id}/default`, { method: 'PATCH' }),
+  },
 };
 
 export { API_BASE_URL, ApiError };

@@ -1,130 +1,168 @@
 'use client';
 
-import React from 'react';
-import { CheckCircle, XCircle, CreditCard, Clock, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { CheckCircle, XCircle, CreditCard, Clock, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
+import { api } from '@/lib/api';
 
-interface SubscriptionPlan {
+interface Plan {
+  id: string;
   name: string;
-  price: string;
+  price: number;
   priceDisplay: string;
   description: string;
   features: string[];
   cta: string;
   popular: boolean;
+  isActive: boolean;
+  billingPeriod: string;
 }
 
-const pricingPlans: SubscriptionPlan[] = [
-  {
-    name: 'Starter',
-    price: '0',
-    priceDisplay: 'Gratis',
-    description: 'Sempurna untuk freelancer dan bisnis kecil',
-    features: [
-      ' hingga 10 klien',
-      '5 invoice per bulan',
-      'Analytics dasar',
-      'Dukungan email'
-    ],
-    cta: 'Mulai Sekarang',
-    popular: false
-  },
-  {
-    name: 'Professional',
-    price: '290000',
-    priceDisplay: 'Rp 290.000',
-    description: 'Terbaik untuk bisnis yang berkembang',
-    features: [
-      'Klien tak terbatas',
-      'Invoice tak terbatas',
-      'Analytics lanjutan',
-      'Dukungan prioritas',
-      'Branding kustom',
-      'Akses API'
-    ],
-    cta: 'Mulai Gratis 14 Hari',
-    popular: true
-  },
-  {
-    name: 'Enterprise',
-    price: '990000',
-    priceDisplay: 'Rp 990.000',
-    description: 'Untuk organisasi besar',
-    features: [
-      'Semua yang ada di Professional',
-      'Manajer akun khusus',
-      'Integrasi kustom',
-      'Jaminan SLA',
-      'Keamanan lanjutan',
-      'Opsi on-premise'
-    ],
-    cta: 'Hubungi Sales',
-    popular: false
-  }
-];
+interface Subscription {
+  id: string;
+  userId: string;
+  planId: string;
+  status: 'active' | 'trialing' | 'cancelled' | 'expired' | 'past_due';
+  startDate: string;
+  endDate?: string;
+  nextBillingDate?: string;
+  amount: number;
+  stripeSubscriptionId?: string;
+  stripeCustomerId?: string;
+  canceledAt?: string;
+  cancelAtPeriodEnd: boolean;
+  plan: {
+    id: string;
+    name: string;
+    price: number;
+    priceDisplay: string;
+  };
+}
 
 interface SubscriptionHistory {
   id: string;
+  userId: string;
   plan: string;
-  status: 'active' | 'cancelled' | 'expired';
+  status: string;
   startDate: string;
-  endDate: string | null;
   amount: number;
+  stripeSubscriptionId?: string;
+  eventType?: string;
+  createdAt?: string;
 }
 
-const subscriptionHistory: SubscriptionHistory[] = [
-  {
-    id: '1',
-    plan: 'Professional',
-    status: 'active',
-    startDate: '2026-02-01',
-    endDate: null,
-    amount: 290000
-  },
-  {
-    id: '2',
-    plan: 'Starter',
-    status: 'cancelled',
-    startDate: '2026-01-01',
-    endDate: '2026-01-31',
-    amount: 0
-  },
-  {
-    id: '3',
-    plan: 'Professional',
-    status: 'expired',
-    startDate: '2025-11-01',
-    endDate: '2025-12-31',
-    amount: 290000
-  },
-  {
-    id: '4',
-    plan: 'Starter',
-    status: 'expired',
-    startDate: '2025-10-01',
-    endDate: '2025-10-31',
-    amount: 0
-  }
-];
-
-const currentSubscription = {
-  plan: 'Professional',
-  status: 'active',
-  startDate: '2026-02-01',
-  nextBillingDate: '2026-03-01',
-  amount: 290000,
-  paymentMethod: 'Visa ending in 4242'
-};
+interface PaymentMethod {
+  id: string;
+  userId: string;
+  type: string;
+  provider: string;
+  last4: string;
+  brand: string;
+  expiryMonth: number;
+  expiryYear: number;
+  isDefault: boolean;
+  isActive: boolean;
+}
 
 export default function BillingPage() {
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [subscription, setSubscription] = useState<Subscription | null>(null);
+  const [history, setHistory] = useState<SubscriptionHistory[]>([]);
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLoadingAction, setIsLoadingAction] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showCancelModal, setShowCancelModal] = useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+        const [plansData, subscriptionData, historyData, paymentMethodsData] = await Promise.all([
+        api.billing.getPlans().catch(() => []),
+        api.billing.getSubscription().catch(() => null),
+        api.billing.getHistory().catch(() => []),
+        api.billing.getPaymentMethods().catch(() => []),
+      ]);
+      setPlans(plansData);
+      setSubscription(subscriptionData);
+      setHistory(historyData);
+      setPaymentMethods(paymentMethodsData);
+    } catch (err) {
+      console.error('Failed to fetch billing data:', err);
+      setError('Failed to load billing data');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCancelSubscription = async () => {
+    setIsLoadingAction(true);
+    try {
+      const updated = await api.billing.cancelSubscription(true);
+      setSubscription(prev => prev ? { ...prev, status: updated.status as Subscription['status'], cancelAtPeriodEnd: updated.cancelAtPeriodEnd, canceledAt: updated.canceledAt } : null);
+      setShowCancelModal(false);
+    } catch (err) {
+      console.error('Failed to cancel subscription:', err);
+      setError('Failed to cancel subscription');
+    } finally {
+      setIsLoadingAction(false);
+    }
+  };
+
+  const handleReactivateSubscription = async () => {
+    setIsLoadingAction(true);
+    try {
+      const updated = await api.billing.reactivateSubscription();
+      setSubscription(prev => prev ? { ...prev, status: updated.status as Subscription['status'], cancelAtPeriodEnd: updated.cancelAtPeriodEnd } : null);
+    } catch (err) {
+      console.error('Failed to reactivate subscription:', err);
+      setError('Failed to reactivate subscription');
+    } finally {
+      setIsLoadingAction(false);
+    }
+  };
+
+  const handleUpgradePlan = async () => {
+    if (!selectedPlan) return;
+    setIsLoadingAction(true);
+    try {
+      const result = await api.billing.createSubscription({
+        planId: selectedPlan.id,
+        provider: 'XENDIT',
+        xenditPaymentMethod: 'BCA',
+      });
+      if (result.checkoutUrl) {
+        window.location.href = result.checkoutUrl;
+      } else {
+        await fetchData();
+      }
+    } catch (err) {
+      console.error('Failed to upgrade plan:', err);
+      setError('Failed to upgrade plan');
+    } finally {
+      setIsLoadingAction(false);
+      setShowUpgradeModal(false);
+    }
+  };
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
+      case 'trialing':
         return { bg: 'bg-emerald-50', text: 'text-emerald-700', icon: CheckCircle };
       case 'cancelled':
+      case 'canceled':
         return { bg: 'bg-amber-50', text: 'text-amber-700', icon: AlertCircle };
       case 'expired':
+      case 'past_due':
         return { bg: 'bg-gray-50', text: 'text-gray-600', icon: XCircle };
       default:
         return { bg: 'bg-gray-50', text: 'text-gray-600', icon: Clock };
@@ -135,17 +173,44 @@ export default function BillingPage() {
     switch (status) {
       case 'active':
         return 'Aktif';
+      case 'trialing':
+        return 'Trial';
       case 'cancelled':
+      case 'canceled':
         return 'Dibatalkan';
       case 'expired':
         return 'Kedaluwarsa';
+      case 'past_due':
+        return 'Terlambat Bayar';
       default:
         return status;
     }
   };
 
+  const getDefaultPaymentMethod = () => {
+    const defaultMethod = paymentMethods.find(pm => pm.isDefault);
+    if (!defaultMethod) return 'Belum ada metode pembayaran';
+    return `${defaultMethod.brand || defaultMethod.provider} ending in ${defaultMethod.last4}`;
+  };
+
+  if (isLoading) {
+    return (
+      <main className="p-6 lg:p-8">
+        <div className="flex items-center justify-center h-64">
+          <Loader2 className="w-8 h-8 animate-spin text-[#00E6B8]" />
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="p-6 lg:p-8 space-y-6">
+      {error && (
+        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+          {error}
+        </div>
+      )}
+
       <div>
         <h1 className="text-2xl font-bold">Billing & Langganan</h1>
         <p className="text-sm text-muted-foreground mt-0.5">
@@ -156,56 +221,134 @@ export default function BillingPage() {
       {/* Current Subscription */}
       <section className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
         <h2 className="text-lg font-semibold mb-4">Paket Saat Ini</h2>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-              <CreditCard className="w-7 h-7 text-[#00E6B8]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-xl font-bold">{currentSubscription.plan}</h3>
-                <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">
-                  {getStatusLabel(currentSubscription.status)}
-                </span>
+        {subscription ? (
+          <>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
+                  <CreditCard className="w-7 h-7 text-[#00E6B8]" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-xl font-bold">{subscription.plan?.name || 'Free'}</h3>
+                    <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${
+                      subscription.status === 'active' || subscription.status === 'trialing'
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : subscription.cancelAtPeriodEnd
+                        ? 'bg-amber-50 text-amber-700'
+                        : 'bg-gray-50 text-gray-600'
+                    }`}>
+                      {subscription.cancelAtPeriodEnd ? 'Akan Dibatalkan' : getStatusLabel(subscription.status)}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    Berlangsung sejak {new Date(subscription.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  </p>
+                </div>
               </div>
-              <p className="text-sm text-gray-500">
-                Berlangsung sejak {new Date(currentSubscription.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
+              <div className="text-right">
+                <p className="text-2xl font-bold">{formatCurrency(subscription.amount)}</p>
+                <p className="text-sm text-gray-500">per bulan</p>
+              </div>
             </div>
-          </div>
-          <div className="text-right">
-            <p className="text-2xl font-bold">{formatCurrency(currentSubscription.amount)}</p>
-            <p className="text-sm text-gray-500">per bulan</p>
-          </div>
-        </div>
-        
-        <div className="mt-6 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <CreditCard className="w-4 h-4" />
-            <span>{currentSubscription.paymentMethod}</span>
-            <span className="text-gray-300">•</span>
-            <span>Tagihan berikutnya: {new Date(currentSubscription.nextBillingDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm">
-              Ubah Paket
+            
+            <div className="mt-6 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <CreditCard className="w-4 h-4" />
+                <span>{getDefaultPaymentMethod()}</span>
+                {subscription.nextBillingDate && (
+                  <>
+                    <span className="text-gray-300">•</span>
+                    <span>Tagihan berikutnya: {new Date(subscription.nextBillingDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                  </>
+                )}
+              </div>
+              <div className="flex gap-2">
+                {subscription.status === 'active' || subscription.status === 'trialing' ? (
+                  <>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => {
+                        const currentPlan = plans.find(p => p.id === subscription.planId);
+                        if (currentPlan) {
+                          setSelectedPlan(currentPlan);
+                          setShowUpgradeModal(true);
+                        }
+                      }}
+                      disabled={isLoadingAction}
+                    >
+                      Ubah Paket
+                    </Button>
+                    {subscription.cancelAtPeriodEnd ? (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-green-600 hover:text-green-700 hover:bg-green-50"
+                        onClick={handleReactivateSubscription}
+                        disabled={isLoadingAction}
+                      >
+                        {isLoadingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Aktifkan Kembali'}
+                      </Button>
+                    ) : (
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        onClick={() => setShowCancelModal(true)}
+                        disabled={isLoadingAction}
+                      >
+                        Batalkan Langganan
+                      </Button>
+                    )}
+                  </>
+                ) : (
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => {
+                      const freePlan = plans.find(p => p.price === 0);
+                      if (freePlan) {
+                        setSelectedPlan(freePlan);
+                        setShowUpgradeModal(true);
+                      }
+                    }}
+                    disabled={isLoadingAction}
+                  >
+                    Aktivasi Langganan
+                  </Button>
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="text-center py-8">
+            <p className="text-gray-500 mb-4">Anda belum memiliki langganan aktif</p>
+            <Button 
+              className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+              onClick={() => {
+                const freePlan = plans.find(p => p.price === 0);
+                if (freePlan) {
+                  setSelectedPlan(freePlan);
+                  setShowUpgradeModal(true);
+                }
+              }}
+            >
+              Mulai Sekarang
             </Button>
-            <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50">
-              Batalkan Langganan
-            </Button>
           </div>
-        </div>
+        )}
       </section>
 
       {/* Available Packages */}
       <section>
         <h2 className="text-lg font-semibold mb-4">Paket Tersedia</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          {pricingPlans.map((plan, index) => {
-            const isCurrentPlan = plan.name === currentSubscription.plan;
+          {plans.map((plan) => {
+            const isCurrentPlan = subscription?.planId === plan.id;
             return (
               <div
-                key={index}
+                key={plan.id}
                 className={`relative p-6 rounded-2xl border ${
                   plan.popular
                     ? 'border-[#00E6B8] bg-[#0f0f0f]'
@@ -222,11 +365,13 @@ export default function BillingPage() {
                 </h3>
                 <div className="flex items-baseline gap-1 mb-2">
                   <span className={`text-3xl font-bold ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}>
-                    {plan.priceDisplay}
+                    {plan.price === 0 ? 'Gratis' : plan.priceDisplay.replace('/month', '')}
                   </span>
-                  <span className={plan.popular ? 'text-gray-400' : 'text-gray-500'}>
-                    /bulan
-                  </span>
+                  {plan.price > 0 && (
+                    <span className={plan.popular ? 'text-gray-400' : 'text-gray-500'}>
+                      /bulan
+                    </span>
+                  )}
                 </div>
                 <p className={`text-sm mb-4 ${plan.popular ? 'text-gray-400' : 'text-gray-500'}`}>
                   {plan.description}
@@ -235,7 +380,7 @@ export default function BillingPage() {
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <svg
-                        className={`w-4 h-4 flex-shrink-0 ${plan.popular ? 'text-[#00E6B8]' : 'text-[#00E6B8]'}`}
+                        className={`w-4 h-4 flex-shrink-0 text-[#00E6B8]`}
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -255,7 +400,11 @@ export default function BillingPage() {
                       ? 'bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]'
                       : 'bg-[#0f0f0f] text-white hover:bg-[#1a1a1a]'
                   }`}
-                  disabled={isCurrentPlan}
+                  disabled={isCurrentPlan || isLoadingAction}
+                  onClick={() => {
+                    setSelectedPlan(plan);
+                    setShowUpgradeModal(true);
+                  }}
                 >
                   {isCurrentPlan ? 'Paket Saat Ini' : plan.cta}
                 </Button>
@@ -271,34 +420,114 @@ export default function BillingPage() {
           <h2 className="text-lg font-semibold">Riwayat Langganan</h2>
         </div>
         <div className="divide-y divide-gray-50">
-          {subscriptionHistory.map((history) => {
-            const statusConfig = getStatusColor(history.status);
-            const StatusIcon = statusConfig.icon;
-            return (
-              <div key={history.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
-                <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${statusConfig.bg}`}>
-                    <StatusIcon className={`w-5 h-5 ${statusConfig.text}`} />
+          {history.length > 0 ? (
+            history.map((item) => {
+              const statusConfig = getStatusColor(item.status);
+              const StatusIcon = statusConfig.icon;
+              return (
+                <div key={item.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
+                  <div className="flex items-center gap-4">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${statusConfig.bg}`}>
+                      <StatusIcon className={`w-5 h-5 ${statusConfig.text}`} />
+                    </div>
+                    <div>
+                      <p className="font-medium text-sm">{item.plan}</p>
+                      <p className="text-xs text-gray-500">
+                        {new Date(item.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-medium text-sm">{history.plan}</p>
-                    <p className="text-xs text-gray-500">
-                      {new Date(history.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      {history.endDate && ` - ${new Date(history.endDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`}
-                    </p>
+                  <div className="text-right">
+                    <p className="font-semibold text-sm">{formatCurrency(item.amount)}</p>
+                    <span className={`text-xs font-medium ${statusConfig.text}`}>
+                      {getStatusLabel(item.status)}
+                    </span>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="font-semibold text-sm">{formatCurrency(history.amount)}</p>
-                  <span className={`text-xs font-medium ${statusConfig.text}`}>
-                    {getStatusLabel(history.status)}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })
+          ) : (
+            <div className="p-8 text-center text-gray-500">
+              Belum ada riwayat langganan
+            </div>
+          )}
         </div>
       </section>
+
+      {/* Cancel Modal */}
+      {showCancelModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+            <h3 className="text-lg font-semibold mb-2">Batalkan Langganan?</h3>
+            <p className="text-gray-500 text-sm mb-6">
+              Langganan Anda akan tetap aktif hingga akhir periode billing saat ini. Setelah itu, Anda akan downgraded ke paket gratis.
+            </p>
+            <div className="flex gap-2 justify-end">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowCancelModal(false)}
+                disabled={isLoadingAction}
+              >
+                Tidak, Pertahankan
+              </Button>
+              <Button 
+                className="bg-red-600 text-white hover:bg-red-700"
+                onClick={handleCancelSubscription}
+                disabled={isLoadingAction}
+              >
+                {isLoadingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Ya, Batalkan'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Upgrade Modal */}
+      {showUpgradeModal && selectedPlan && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+            <h3 className="text-lg font-semibold mb-2">
+              {subscription ? 'Ubah ke' : 'Pilih'} {selectedPlan.name}
+            </h3>
+            <p className="text-gray-500 text-sm mb-4">
+              {selectedPlan.price === 0 
+                ? 'Anda akan downgrade ke paket gratis. Semua fitur premium akan dinonaktifkan.'
+                : `Anda akanupgrade ke paket ${selectedPlan.name} dengan harga ${selectedPlan.priceDisplay}`
+              }
+            </p>
+            <div className="bg-gray-50 rounded-lg p-4 mb-6">
+              <p className="text-sm font-medium mb-2">Fitur paket:</p>
+              <ul className="text-sm text-gray-600 space-y-1">
+                {selectedPlan.features.slice(0, 4).map((feature, i) => (
+                  <li key={i} className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-[#00E6B8]" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  setShowUpgradeModal(false);
+                  setSelectedPlan(null);
+                }}
+                disabled={isLoadingAction}
+              >
+                Batal
+              </Button>
+              <Button 
+                className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+                onClick={handleUpgradePlan}
+                disabled={isLoadingAction}
+              >
+                {isLoadingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Konfirmasi'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
