@@ -77,47 +77,8 @@ const features = [
   }
 ];
 
-const defaultPlans: Plan[] = [
-  {
-    id: 'starter',
-    name: 'Starter',
-    price: 0,
-    priceDisplay: 'Gratis',
-    description: 'Sempurna untuk freelancer dan bisnis kecil',
-    features: [' hingga 10 klien', '5 invoice per bulan', 'Analytics dasar', 'Dukungan email'],
-    cta: 'Mulai Sekarang',
-    popular: false,
-    isActive: true,
-    billingPeriod: 'monthly'
-  },
-  {
-    id: 'professional',
-    name: 'Professional',
-    price: 290000,
-    priceDisplay: 'Rp 290.000',
-    description: 'Terbaik untuk bisnis yang berkembang',
-    features: ['Klien tak terbatas', 'Invoice tak terbatas', 'Analytics lanjutan', 'Dukungan prioritas', 'Branding kustom', 'Akses API'],
-    cta: 'Mulai Gratis 14 Hari',
-    popular: true,
-    isActive: true,
-    billingPeriod: 'monthly'
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    price: 990000,
-    priceDisplay: 'Rp 990.000',
-    description: 'Untuk organisasi besar',
-    features: ['Semua yang ada di Professional', 'Manajer akun khusus', 'Integrasi kustom', 'Jaminan SLA', 'Keamanan lanjutan', 'Opsi on-premise'],
-    cta: 'Hubungi Sales',
-    popular: false,
-    isActive: true,
-    billingPeriod: 'monthly'
-  }
-];
-
 export default function LandingPage() {
-  const [plans, setPlans] = useState<Plan[]>(defaultPlans);
+  const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
