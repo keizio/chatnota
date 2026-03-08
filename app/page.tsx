@@ -319,16 +319,16 @@ export default function LandingPage() {
 						</p>
 					</div>
 
-					<div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+					<div className="flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 lg:mx-0 lg:px-0">
 						{loading ? (
-							<div className="col-span-3 text-center py-12">
+							<div className="flex-none w-full lg:col-span-4 text-center py-12">
 								<div className="animate-spin w-8 h-8 border-4 border-[#00E6B8] border-t-transparent rounded-full mx-auto"></div>
 							</div>
 						) : (
 							plans.map((plan: Plan, index: number) => (
 							<div
 								key={index}
-								className={`relative p-8 rounded-2xl border ${
+								className={`flex-none w-[280px] lg:w-auto snap-center p-8 rounded-2xl border ${
 									plan.popular
 										? 'border-[#00E6B8] bg-[#0f0f0f]'
 										: 'border-gray-200 bg-white'
