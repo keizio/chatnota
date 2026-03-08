@@ -5,6 +5,10 @@ import { CheckCircle, XCircle, CreditCard, Clock, AlertCircle, Loader2 } from 'l
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 import { api } from '@/lib/api';
+import {
+  PaymentMethodPicker,
+  PaymentProvider,
+} from '@/components/payment-method-picker';
 
 interface Plan {
   id: string;
@@ -75,7 +79,11 @@ export default function BillingPage() {
   const [error, setError] = useState<string | null>(null);
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [showPaymentPicker, setShowPaymentPicker] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+  const [selectedProvider, setSelectedProvider] = useState<PaymentProvider>('XENDIT');
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>('');
+  const [selectedBankCode, setSelectedBankCode] = useState<string>('');
 
   useEffect(() => {
     fetchData();
@@ -132,19 +140,34 @@ export default function BillingPage() {
 
   const handleUpgradePlan = async () => {
     if (!selectedPlan) return;
+    if (selectedPlan.price === 0) {
+      setError(null);
+      await fetchData();
+      setShowUpgradeModal(false);
+      return;
+    }
+    setShowPaymentPicker(true);
+  };
+
+  const handlePaymentConfirm = async (provider: PaymentProvider, method: string, bankCode?: string) => {
+    if (!selectedPlan) return;
     setIsLoadingAction(true);
     try {
-      if (selectedPlan.price === 0) {
-        setError(null);
-        await fetchData();
-        setShowUpgradeModal(false);
-        return;
+      let result;
+      if (provider === 'XENDIT') {
+        result = await api.billing.createPaymentSubscription({
+          planId: selectedPlan.id,
+          provider: 'XENDIT',
+          xenditPaymentMethod: method,
+        });
+      } else {
+        result = await api.billing.createPaymentSubscription({
+          planId: selectedPlan.id,
+          provider: 'MIDTRANS',
+          midtransPaymentMethod: method,
+          midtransBankCode: bankCode,
+        });
       }
-      const result = await api.billing.createSubscription({
-        planId: selectedPlan.id,
-        provider: 'XENDIT',
-        xenditPaymentMethod: 'BCA',
-      });
       if (result.checkoutUrl) {
         window.location.href = result.checkoutUrl;
       } else {
@@ -155,6 +178,7 @@ export default function BillingPage() {
       setError('Failed to upgrade plan');
     } finally {
       setIsLoadingAction(false);
+      setShowPaymentPicker(false);
       setShowUpgradeModal(false);
     }
   };
@@ -529,11 +553,23 @@ export default function BillingPage() {
                 onClick={handleUpgradePlan}
                 disabled={isLoadingAction}
               >
-                {isLoadingAction ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Konfirmasi'}
+                {selectedPlan && selectedPlan.price > 0 ? 'Pilih Pembayaran' : 'Konfirmasi'}
               </Button>
             </div>
           </div>
         </div>
+      )}
+
+      {/* Payment Method Picker */}
+      {showPaymentPicker && selectedPlan && (
+        <PaymentMethodPicker
+          open={showPaymentPicker}
+          onOpenChange={setShowPaymentPicker}
+          onConfirm={handlePaymentConfirm}
+          isLoading={isLoadingAction}
+          selectedPlanName={selectedPlan.name}
+          selectedPlanPrice={selectedPlan.priceDisplay}
+        />
       )}
     </main>
   );

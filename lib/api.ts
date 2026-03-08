@@ -400,6 +400,42 @@ export const api = {
       userId: string;
       isDefault: boolean;
     }>(`/billing/payment-methods/${id}/default`, { method: 'PATCH' }),
+
+    createPaymentSubscription: (data: {
+      planId: string;
+      provider: 'XENDIT' | 'MIDTRANS';
+      xenditPaymentMethod?: string;
+      midtransPaymentMethod?: string;
+      midtransBankCode?: string;
+      customerEmail?: string;
+      customerPhone?: string;
+      successUrl?: string;
+      cancelUrl?: string;
+    }) => request<{
+      subscription: {
+        id: string;
+        status: string;
+        amount: number;
+        stripeSubscriptionId: string;
+      };
+      checkoutUrl: string;
+    }>('/billing/subscription/payment', { method: 'POST', body: JSON.stringify(data) }),
+
+    cancelPaymentSubscription: () => request<{
+      id: string;
+      status: string;
+      canceledAt: string;
+    }>('/billing/subscription/payment/cancel', { method: 'POST' }),
+
+    pausePaymentSubscription: () => request<{
+      id: string;
+      status: string;
+    }>('/billing/subscription/payment/pause', { method: 'POST' }),
+
+    resumePaymentSubscription: () => request<{
+      id: string;
+      status: string;
+    }>('/billing/subscription/payment/resume', { method: 'POST' }),
   },
 };
 
