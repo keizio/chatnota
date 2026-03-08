@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
+import Image from 'next/image'
 
 interface Plan {
   id: string;
@@ -143,19 +144,15 @@ export default function LandingPage() {
 									<div className="w-3 h-3 rounded-full bg-yellow-400"></div>
 									<div className="w-3 h-3 rounded-full bg-green-400"></div>
 								</div>
-								<div className="p-8">
-									<div className="grid grid-cols-3 gap-6">
-										<div className="col-span-2 space-y-4">
-											<div className="h-4 bg-gray-100 rounded w-3/4"></div>
-											<div className="h-4 bg-gray-100 rounded w-1/2"></div>
-											<div className="h-32 bg-gradient-to-r from-[#00E6B8]/10 to-[#00E6B8]/5 rounded-lg border border-[#00E6B8]/20"></div>
-										</div>
-										<div className="space-y-4">
-											<div className="h-20 bg-gray-100 rounded-lg"></div>
-											<div className="h-20 bg-gray-100 rounded-lg"></div>
-											<div className="h-20 bg-gray-100 rounded-lg"></div>
-										</div>
-									</div>
+								<div className="p-2">
+									<Image
+										src="/screen.jpg"
+										alt="Chat Nota Dashboard Preview"
+										width={1200}
+										height={600}
+										className="rounded-lg w-full h-auto"
+										priority
+									/>
 								</div>
 							</div>
 						</div>
@@ -287,80 +284,83 @@ export default function LandingPage() {
 							</div>
 						) : (
 							plans.map((plan: Plan, index: number) => (
-							<div
-								key={index}
-								className={`flex-none w-[280px] lg:w-auto snap-center p-8 rounded-2xl border ${
-									plan.popular
-										? 'border-[#00E6B8] bg-[#0f0f0f]'
-										: 'border-gray-200 bg-white'
-								}`}
-							>
-								{plan.popular && (
-									<div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#00E6B8] text-[#0f0f0f] text-sm font-bold rounded-full">
-										Paling Populer
+								<div
+									key={index}
+									className={`flex-none w-[280px] lg:w-auto snap-center p-8 rounded-2xl border ${
+										plan.popular
+											? 'border-[#00E6B8] bg-[#0f0f0f]'
+											: 'border-gray-200 bg-white'
+									}`}
+								>
+									{plan.popular && (
+										<div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#00E6B8] text-[#0f0f0f] text-sm font-bold rounded-full">
+											Paling Populer
+										</div>
+									)}
+									<h3
+										className={`text-xl font-bold mb-2 ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}
+									>
+										{plan.name}
+									</h3>
+									<div className="flex items-baseline gap-1 mb-2">
+										<span
+											className={`text-4xl font-bold ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}
+										>
+											{plan.priceDisplay}
+										</span>
+										<span
+											className={
+												plan.popular ? 'text-gray-400' : 'text-gray-500'
+											}
+										>
+											/bulan
+										</span>
 									</div>
-								)}
-								<h3
-									className={`text-xl font-bold mb-2 ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}
-								>
-									{plan.name}
-								</h3>
-								<div className="flex items-baseline gap-1 mb-2">
-									<span
-										className={`text-4xl font-bold ${plan.popular ? 'text-white' : 'text-[#0f0f0f]'}`}
+									<p
+										className={`mb-6 ${plan.popular ? 'text-gray-400' : 'text-gray-500'}`}
 									>
-										{plan.priceDisplay}
-									</span>
-									<span
-										className={plan.popular ? 'text-gray-400' : 'text-gray-500'}
-									>
-										/bulan
-									</span>
+										{plan.description}
+									</p>
+									<ul className="space-y-3 mb-8">
+										{plan.features.map((feature, i) => (
+											<li key={i} className="flex items-center gap-3">
+												<svg
+													className={`w-5 h-5 ${plan.popular ? 'text-[#00E6B8]' : 'text-[#00E6B8]'}`}
+													fill="none"
+													viewBox="0 0 24 24"
+													stroke="currentColor"
+													strokeWidth={2}
+												>
+													<path
+														strokeLinecap="round"
+														strokeLinejoin="round"
+														d="M5 13l4 4L19 7"
+													/>
+												</svg>
+												<span
+													className={
+														plan.popular ? 'text-gray-300' : 'text-gray-600'
+													}
+												>
+													{feature}
+												</span>
+											</li>
+										))}
+									</ul>
+									<Link href="/register">
+										<Button
+											className={`w-full py-3 font-bold rounded-xl ${
+												plan.popular
+													? 'bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]'
+													: 'bg-[#0f0f0f] text-white hover:bg-gray-800'
+											}`}
+										>
+											{plan.cta}
+										</Button>
+									</Link>
 								</div>
-								<p
-									className={`mb-6 ${plan.popular ? 'text-gray-400' : 'text-gray-500'}`}
-								>
-									{plan.description}
-								</p>
-								<ul className="space-y-3 mb-8">
-									{plan.features.map((feature, i) => (
-										<li key={i} className="flex items-center gap-3">
-											<svg
-												className={`w-5 h-5 ${plan.popular ? 'text-[#00E6B8]' : 'text-[#00E6B8]'}`}
-												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												strokeWidth={2}
-											>
-												<path
-													strokeLinecap="round"
-													strokeLinejoin="round"
-													d="M5 13l4 4L19 7"
-												/>
-											</svg>
-											<span
-												className={
-													plan.popular ? 'text-gray-300' : 'text-gray-600'
-												}
-											>
-												{feature}
-											</span>
-										</li>
-									))}
-								</ul>
-								<Link href="/register">
-									<Button
-										className={`w-full py-3 font-bold rounded-xl ${
-											plan.popular
-												? 'bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]'
-												: 'bg-[#0f0f0f] text-white hover:bg-gray-800'
-										}`}
-									>
-										{plan.cta}
-									</Button>
-								</Link>
-							</div>
-						)))}
+							))
+						)}
 					</div>
 				</div>
 			</section>
