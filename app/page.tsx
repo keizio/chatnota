@@ -355,7 +355,7 @@ export default function LandingPage() {
 													: 'bg-[#0f0f0f] text-white hover:bg-gray-800'
 											}`}
 										>
-											{plan.cta}
+											{plan.price === 0 ? 'Daftar Gratis' : plan.cta}
 										</Button>
 									</Link>
 								</div>

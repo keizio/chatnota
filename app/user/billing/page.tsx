@@ -335,6 +335,82 @@ export default function BillingPage() {
 				</p>
 			</div>
 
+			{/* Payment Methods */}
+			<section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+				<div className="p-6 border-b border-gray-100 flex items-center justify-between">
+					<h2 className="text-lg font-semibold">Metode Pembayaran</h2>
+					<Button
+						variant="outline"
+						size="sm"
+						onClick={() => setShowAddPaymentMethod(true)}
+					>
+						Tambah Kartu
+					</Button>
+				</div>
+				<div className="divide-y divide-gray-50">
+					{paymentMethods.length > 0 ? (
+						paymentMethods.map((method) => (
+							<div
+								key={method.id}
+								className="p-4 flex items-center justify-between hover:bg-gray-50"
+							>
+								<div className="flex items-center gap-4">
+									<div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+										<CreditCard className="w-5 h-5 text-gray-600" />
+									</div>
+									<div>
+										<div className="flex items-center gap-2">
+											<p className="font-medium text-sm">
+												{method.brand || method.provider} •••• {method.last4}
+											</p>
+											{method.isDefault && (
+												<span className="px-2 py-0.5 text-xs font-medium bg-[#00E6B8]/20 text-[#0f0f0f] rounded-full">
+													Utama
+												</span>
+											)}
+										</div>
+										<p className="text-xs text-gray-500">
+											Kadaluarsa{' '}
+											{method.expiryMonth.toString().padStart(2, '0')}/
+											{method.expiryYear}
+										</p>
+									</div>
+								</div>
+								<div className="flex gap-2">
+									{!method.isDefault && (
+										<Button
+											variant="ghost"
+											size="sm"
+											onClick={() => handleSetDefaultPaymentMethod(method.id)}
+											disabled={isLoadingAction}
+										>
+											Jadikan Utama
+										</Button>
+									)}
+									<Button
+										variant="ghost"
+										size="sm"
+										className="text-red-600 hover:text-red-700 hover:bg-red-50"
+										onClick={() => handleRemovePaymentMethod(method.id)}
+										disabled={removingMethodId === method.id}
+									>
+										{removingMethodId === method.id ? (
+											<Loader2 className="w-4 h-4 animate-spin" />
+										) : (
+											'Hapus'
+										)}
+									</Button>
+								</div>
+							</div>
+						))
+					) : (
+						<div className="p-8 text-center text-gray-500">
+							Belum ada metode pembayaran tersimpan
+						</div>
+					)}
+				</div>
+			</section>
+
 			{/* Current Subscription */}
 			<section className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
 				<h2 className="text-lg font-semibold mb-4">Paket Saat Ini</h2>
@@ -574,7 +650,11 @@ export default function BillingPage() {
 										setShowUpgradeModal(true)
 									}}
 								>
-									{isCurrentPlan ? 'Paket Saat Ini' : plan.cta}
+									{isCurrentPlan
+										? 'Paket Saat Ini'
+										: plan.price === 0
+											? 'Daftar Gratis'
+											: plan.cta}
 								</Button>
 							</div>
 						)
@@ -630,82 +710,6 @@ export default function BillingPage() {
 					) : (
 						<div className="p-8 text-center text-gray-500">
 							Belum ada riwayat langganan
-						</div>
-					)}
-				</div>
-			</section>
-
-			{/* Payment Methods */}
-			<section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-				<div className="p-6 border-b border-gray-100 flex items-center justify-between">
-					<h2 className="text-lg font-semibold">Metode Pembayaran</h2>
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setShowAddPaymentMethod(true)}
-					>
-						Tambah Kartu
-					</Button>
-				</div>
-				<div className="divide-y divide-gray-50">
-					{paymentMethods.length > 0 ? (
-						paymentMethods.map((method) => (
-							<div
-								key={method.id}
-								className="p-4 flex items-center justify-between hover:bg-gray-50"
-							>
-								<div className="flex items-center gap-4">
-									<div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-										<CreditCard className="w-5 h-5 text-gray-600" />
-									</div>
-									<div>
-										<div className="flex items-center gap-2">
-											<p className="font-medium text-sm">
-												{method.brand || method.provider} •••• {method.last4}
-											</p>
-											{method.isDefault && (
-												<span className="px-2 py-0.5 text-xs font-medium bg-[#00E6B8]/20 text-[#0f0f0f] rounded-full">
-													Utama
-												</span>
-											)}
-										</div>
-										<p className="text-xs text-gray-500">
-											Kadaluarsa{' '}
-											{method.expiryMonth.toString().padStart(2, '0')}/
-											{method.expiryYear}
-										</p>
-									</div>
-								</div>
-								<div className="flex gap-2">
-									{!method.isDefault && (
-										<Button
-											variant="ghost"
-											size="sm"
-											onClick={() => handleSetDefaultPaymentMethod(method.id)}
-											disabled={isLoadingAction}
-										>
-											Jadikan Utama
-										</Button>
-									)}
-									<Button
-										variant="ghost"
-										size="sm"
-										className="text-red-600 hover:text-red-700 hover:bg-red-50"
-										onClick={() => handleRemovePaymentMethod(method.id)}
-										disabled={removingMethodId === method.id}
-									>
-										{removingMethodId === method.id ? (
-											<Loader2 className="w-4 h-4 animate-spin" />
-										) : (
-											'Hapus'
-										)}
-									</Button>
-								</div>
-							</div>
-						))
-					) : (
-						<div className="p-8 text-center text-gray-500">
-							Belum ada metode pembayaran tersimpan
 						</div>
 					)}
 				</div>
