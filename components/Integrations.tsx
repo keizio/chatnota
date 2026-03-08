@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { InstagramIcon, WhatsAppIcon, TwitterIcon } from '@/components/icons/SocialIcons';
 import { StripeIcon, QuickBooksIcon } from '@/components/icons/Icons';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { api, type Integration } from '@/lib/api';
 import { Loader2, CheckCircleIcon, XCircleIcon, AlertCircleIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -52,26 +53,32 @@ const PlatformIcon = ({
   const isConnected = integration?.status === 'connected';
   const hasError = integration?.status === 'error';
   
-  const baseClasses = `w-24 h-24 flex items-center justify-center rounded-2xl transition-all duration-200 shadow-sm`;
+  const baseClasses = `w-28 h-28 flex items-center justify-center rounded-2xl transition-all duration-200 shadow-sm`;
   const connectedClasses = 'bg-primary text-primary-foreground';
+  const connectedDisabledClasses = 'bg-muted text-muted-foreground cursor-not-allowed';
   const disconnectedClasses = 'bg-muted text-muted-foreground';
   
-  const iconClasses = isConnected ? connectedClasses : disconnectedClasses;
+  const iconSize = platform.category === 'social' ? 'w-16 h-16' : 'w-12 h-12';
+  const loadingSize = platform.category === 'social' ? 'w-16 h-16' : 'w-12 h-12';
+  
+  const iconClasses = isConnected 
+    ? (loading ? connectedDisabledClasses : connectedClasses)
+    : disconnectedClasses;
 
   const getIcon = () => {
     switch (platform.id) {
       case 'instagram':
-        return <InstagramIcon className="w-12 h-12" />;
+        return <InstagramIcon className={iconSize} />;
       case 'whatsapp':
-        return <WhatsAppIcon className="w-12 h-12" />;
+        return <WhatsAppIcon className={iconSize} />;
       case 'twitter':
-        return <TwitterIcon className="w-12 h-12" />;
+        return <TwitterIcon className={iconSize} />;
       case 'facebook':
-        return <svg className="w-12 h-12" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>;
+        return <svg className={iconSize} viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>;
       case 'stripe':
-        return <StripeIcon className="w-12 h-12" />;
+        return <StripeIcon className={iconSize} />;
       case 'quickbooks':
-        return <QuickBooksIcon className="w-12 h-12" />;
+        return <QuickBooksIcon className={iconSize} />;
       default:
         return <div className="text-sm font-bold">{platform.name.charAt(0)}</div>;
     }
@@ -94,7 +101,7 @@ const PlatformIcon = ({
       disabled={loading}
     >
       {loading ? (
-        <Loader2 className="w-12 h-12 animate-spin" />
+        <Loader2 className={cn(loadingSize, 'animate-spin')} />
       ) : (
         getIcon()
       )}
@@ -107,6 +114,11 @@ export default function Integrations() {
   const [integrations, setIntegrations] = useState<Integration[]>([]);
   const [loading, setLoading] = useState<Record<string, boolean>>({});
   const [connectedCount, setConnectedCount] = useState(0);
+  const [disconnectDialog, setDisconnectDialog] = useState<{ open: boolean; platformId: string | null; platformName: string }>({
+    open: false,
+    platformId: null,
+    platformName: '',
+  });
 
   useEffect(() => {
     loadIntegrations();
@@ -148,9 +160,15 @@ export default function Integrations() {
   };
 
   const handleDisconnect = async (platformId: string) => {
-    const confirmed = window.confirm(`Apakah Anda yakin ingin memutuskan koneksi dengan ${defaultPlatforms.find(p => p.id === platformId)?.name}?`);
-    if (!confirmed) return;
+    const platform = defaultPlatforms.find(p => p.id === platformId);
+    setDisconnectDialog({ open: true, platformId, platformName: platform?.name || '' });
+  };
 
+  const confirmDisconnect = async () => {
+    const platformId = disconnectDialog.platformId;
+    if (!platformId) return;
+
+    setDisconnectDialog({ open: false, platformId: null, platformName: '' });
     setLoading(prev => ({ ...prev, [platformId]: true }));
     try {
       await api.integrations.disconnect(platformId);
@@ -321,6 +339,26 @@ export default function Integrations() {
           </div>
         </div>
       </footer>
+
+      <Dialog open={disconnectDialog.open} onOpenChange={(open) => setDisconnectDialog({ open, platformId: null, platformName: '' })}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Putus Koneksi</DialogTitle>
+            <DialogDescription>
+              Apakah Anda yakin ingin memutuskan koneksi dengan {disconnectDialog.platformName}? 
+              Anda perlu menghubungkan kembali untuk menggunakan fitur ini.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDisconnectDialog({ open: false, platformId: null, platformName: '' })}>
+              Batal
+            </Button>
+            <Button variant="destructive" onClick={confirmDisconnect}>
+              Putus Koneksi
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
