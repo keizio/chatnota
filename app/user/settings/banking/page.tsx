@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { api, ApiError } from '@/lib/api';
+import { api, ApiError, type Integration } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,17 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-
-interface Integration {
-  provider: string;
-  connected: boolean;
-  lastSync?: string;
-  config?: {
-    accountId?: string;
-    volume?: string;
-    fees?: string;
-  };
-}
 
 interface BankingSettings {
   bankName?: string;
@@ -94,7 +83,7 @@ export default function BankingSettings() {
     try {
       await api.integrations.disconnect(provider);
       setIntegrations(integrations.map(i => 
-        i.provider === provider ? { ...i, connected: false } : i
+        i.provider === provider ? { ...i, status: 'disconnected' as const } : i
       ));
       setMessage({ type: 'success', text: `${provider} disconnected` });
     } catch (err) {
@@ -108,7 +97,7 @@ export default function BankingSettings() {
       await api.integrations.connect(provider);
       const updated = await api.integrations.getByProvider(provider);
       setIntegrations(integrations.map(i => 
-        i.provider === provider ? { ...i, connected: true, ...updated } : i
+        i.provider === provider ? { ...i, status: 'connected' as const, ...updated } : i
       ));
       setMessage({ type: 'success', text: `${provider} connected` });
     } catch (err) {
@@ -178,11 +167,11 @@ export default function BankingSettings() {
                       </div>
                       <div>
                         <p className="font-bold text-text">{gateway.provider.charAt(0).toUpperCase() + gateway.provider.slice(1)}</p>
-                        <p className="text-xs text-text-secondary">{gateway.config?.accountId || 'Not connected'}</p>
+                        <p className="text-xs text-text-secondary">{(gateway.settings as any)?.accountId || 'Not connected'}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      {gateway.connected ? (
+                      {gateway.status === 'connected' ? (
                         <>
                           <span className="text-xs font-bold text-success px-3 py-1 bg-success/10 rounded">Connected</span>
                           <Button 
@@ -204,15 +193,15 @@ export default function BankingSettings() {
                       )}
                     </div>
                   </div>
-                  {gateway.connected && gateway.config && (
+                  {gateway.status === 'connected' && gateway.settings && (
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div className="bg-surface p-3">
                         <p className="text-xs text-text-secondary">Monthly Volume</p>
-                        <p className="font-bold text-text">{gateway.config.volume || '$0'}</p>
+                        <p className="font-bold text-text">{(gateway.settings as any)?.volume || '$0'}</p>
                       </div>
                       <div className="bg-surface p-3">
                         <p className="text-xs text-text-secondary">Processing Fees</p>
-                        <p className="font-bold text-text">{gateway.config.fees || '0%'}</p>
+                        <p className="font-bold text-text">{(gateway.settings as any)?.fees || '0%'}</p>
                       </div>
                     </div>
                   )}

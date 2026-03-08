@@ -4,12 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { SocialIcon } from '@/components/icons/SocialIcons';
 import { api } from '@/lib/api';
-import { ArrowLeftIcon, SendIcon } from '@/components/icons/Icons';
+import { ArrowLeftIcon, SendIcon, SearchIcon, SparklesIcon } from '@/components/icons/Icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Avatar } from '@/components/ui/avatar';
-import { Card } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 
@@ -32,17 +32,20 @@ interface Conversation {
   status: string;
 }
 
-const getAiTagColor = (tag: string): { bg: string; text: string } => {
+const getAiTagColor = (tag: string): { bg: string; text: string; dot: string } => {
   if (tag === 'high_interest' || tag === 'Lead Bernilai Tinggi') {
-    return { bg: 'bg-[#98FF98]', text: 'text-[#1A5A1A]' };
+    return { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500' };
   }
   if (tag === 'price_request' || tag === 'Minat Pembelian Ditemukan') {
-    return { bg: 'bg-[#FFD700]', text: 'text-[#4A4000]' };
+    return { bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500' };
   }
   if (tag === 'enterprise_request' || tag === 'Tanya Bulk') {
-    return { bg: 'bg-[#E6E6FA]', text: 'text-[#4A3A8A]' };
+    return { bg: 'bg-violet-50', text: 'text-violet-700', dot: 'bg-violet-500' };
   }
-  return { bg: 'bg-[#E0E0E0]', text: 'text-[#1A1A1A]' };
+  if (tag === 'converted' || tag === 'Dikonversi') {
+    return { bg: 'bg-green-50', text: 'text-green-700', dot: 'bg-green-500' };
+  }
+  return { bg: 'bg-gray-50', text: 'text-gray-600', dot: 'bg-gray-400' };
 };
 
 const getAiTagLabel = (tag: string): string => {
@@ -63,6 +66,12 @@ const getAiTagLabel = (tag: string): string => {
   return tagMap[tag] || tag;
 };
 
+const platformLabels: Record<string, string> = {
+  instagram: 'Instagram',
+  whatsapp: 'WhatsApp',
+  twitter: 'Twitter',
+};
+
 function ConversationItem({
   conversation,
   isSelected,
@@ -78,27 +87,31 @@ function ConversationItem({
     <div
       onClick={onClick}
       className={cn(
-        'p-4 border-b border-gray-100 cursor-pointer transition-all duration-200 hover:bg-gray-50',
-        isSelected && 'bg-gray-50',
-        conversation.isPurchaseIntent && 'border-l-4 border-l-[#00FFCC]'
+        'p-4 cursor-pointer transition-colors hover:bg-muted/50 border-b border-border',
+        isSelected && 'bg-muted'
       )}
     >
       <div className="flex items-start gap-3">
-        <Avatar className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400">
-          <SocialIcon platform={conversation.platform} className="w-5 h-5 text-white" />
-        </Avatar>
+        <div className="relative">
+          <Avatar className="w-11 h-11">
+            <AvatarFallback className="bg-gradient-to-br from-primary to-primary/60 text-primary-foreground font-medium">
+              {conversation.username.charAt(0).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <span className={cn('absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-background', getAiTagColor(conversation.aiTag).dot)} />
+        </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <p className="font-semibold text-sm text-[#0f0f0f] truncate">{conversation.username}</p>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <p className="font-medium text-sm truncate">{conversation.username}</p>
+            <span className="text-xs text-muted-foreground shrink-0">{conversation.timestamp}</span>
           </div>
-          <p className="text-xs text-gray-500 truncate mb-1">
+          <p className="text-xs text-muted-foreground line-clamp-1 mb-2">
             {conversation.message}
           </p>
           <div className="flex items-center gap-2">
-            <Badge className={cn(tagColors.bg, tagColors.text, 'border-0')}>
+            <Badge variant="secondary" className={cn(tagColors.bg, tagColors.text, 'border-0 text-[11px] px-2 py-0')}>
               {getAiTagLabel(conversation.aiTag)}
             </Badge>
-            <span className="text-[10px] text-gray-400">{conversation.timestamp}</span>
           </div>
         </div>
       </div>
@@ -111,17 +124,31 @@ function ChatBubble({ message }: { message: Message }) {
     <div className={cn('flex', message.sender === 'user' ? 'justify-end' : 'justify-start')}>
       <div
         className={cn(
-          'max-w-[70%] p-4 rounded-2xl',
+          'max-w-[75%] px-4 py-3 rounded-2xl text-sm',
           message.sender === 'user'
-            ? 'bg-[#0f0f0f] text-white'
-            : 'bg-gray-100 text-[#0f0f0f]'
+            ? 'bg-primary text-primary-foreground rounded-br-md'
+            : 'bg-muted text-foreground rounded-bl-md'
         )}
       >
-        <p className="text-sm">{message.content}</p>
-        <p className={cn('text-[10px] mt-2', message.sender === 'user' ? 'text-gray-400' : 'text-gray-500')}>
+        <p className="whitespace-pre-wrap">{message.content}</p>
+        <p className={cn('text-[11px] mt-1.5 opacity-70', message.sender === 'user' ? 'text-primary-foreground/70' : 'text-muted-foreground')}>
           {message.timestamp}
         </p>
       </div>
+    </div>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
+      <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
+        <SparklesIcon className="w-8 h-8 text-muted-foreground" />
+      </div>
+      <h3 className="font-semibold text-lg mb-2">Belum Ada Percakapan</h3>
+      <p className="text-sm text-muted-foreground max-w-xs">
+        Percakapan dari media sosial akan muncul di sini saat customers menghubungi Anda.
+      </p>
     </div>
   );
 }
@@ -219,7 +246,7 @@ export default function SocialInbox() {
     const invoiceMessage: Message = {
       id: `m${Date.now()}`,
       sender: 'user',
-      content: '🎉 Invoice sent! Please find your payment link below.',
+      content: 'Invoice sent! Please find your payment link below.',
       timestamp: 'Baru saja',
     };
     setMessages([...messages, invoiceMessage]);
@@ -230,50 +257,59 @@ export default function SocialInbox() {
     conv.message.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const tagColors = selectedConversation ? getAiTagColor(selectedConversation.aiTag) : getAiTagColor('new');
+  const selectedTagColors = selectedConversation ? getAiTagColor(selectedConversation.aiTag) : getAiTagColor('new');
 
   if (isLoading) {
     return (
-      <main className="p-8 relative z-10">
-        <div className="flex items-center justify-center h-[calc(100vh-150px)]">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
+      <main className="p-6 lg:p-8">
+        <div className="flex items-center justify-center h-[calc(100vh-180px)]">
+          <div className="animate-spin rounded-full h-10 w-10 border-2 border-primary border-t-transparent"></div>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="p-8 relative z-10">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-[#0f0f0f] mb-1">Kotak Masuk Sosial</h1>
-        <p className="text-sm text-gray-500">
+    <main className="p-4 lg:p-6 h-[calc(100vh-64px)]">
+      <div className="mb-4 lg:mb-6">
+        <h1 className="text-2xl font-bold">Kotak Masuk Sosial</h1>
+        <p className="text-sm text-muted-foreground mt-0.5">
           Manajemen percakapan berbasis AI
         </p>
       </div>
 
-      <div className="flex gap-6 h-[calc(100vh-150px)]">
+      <div className="flex gap-4 lg:gap-6 h-[calc(100vh-180px)]">
         <Card className={cn(
           'w-full md:w-80 flex-shrink-0 flex flex-col overflow-hidden',
           showChatOnMobile ? 'hidden lg:flex' : 'flex'
         )}>
-          <div className="p-4 border-b">
-            <Input
-              type="text"
-              placeholder="Cari percakapan..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-gray-50"
-            />
+          <div className="p-3 border-b">
+            <div className="relative">
+              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                type="text"
+                placeholder="Cari percakapan..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 bg-muted/50"
+              />
+            </div>
           </div>
           <ScrollArea className="flex-1">
-            {filteredConversations.map((conversation) => (
-              <ConversationItem
-                key={conversation.id}
-                conversation={conversation}
-                isSelected={selectedConversation?.id === conversation.id}
-                onClick={() => handleSelectConversation(conversation)}
-              />
-            ))}
+            {filteredConversations.length === 0 ? (
+              <div className="p-4 text-center text-sm text-muted-foreground">
+                Tidak ada percakapan
+              </div>
+            ) : (
+              filteredConversations.map((conversation) => (
+                <ConversationItem
+                  key={conversation.id}
+                  conversation={conversation}
+                  isSelected={selectedConversation?.id === conversation.id}
+                  onClick={() => handleSelectConversation(conversation)}
+                />
+              ))
+            )}
           </ScrollArea>
         </Card>
 
@@ -281,76 +317,87 @@ export default function SocialInbox() {
           'flex-1 flex flex-col overflow-hidden',
           showChatOnMobile ? 'flex' : 'hidden lg:flex'
         )}>
-          <div className="p-4 border-b bg-gray-50">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleBackToList}
-                  className="lg:hidden"
-                >
-                  <ArrowLeftIcon className="w-5 h-5" />
-                </Button>
-                <Avatar className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400">
-                  <SocialIcon platform={selectedConversation?.platform || 'instagram'} className="w-5 h-5 text-white" />
-                </Avatar>
-                <div>
-                  <p className="font-semibold text-[#0f0f0f]">{selectedConversation?.username || 'Unknown'}</p>
-                  <p className="text-xs text-gray-500">Instagram</p>
+          {!selectedConversation ? (
+            <EmptyState />
+          ) : (
+            <>
+              <CardHeader className="p-4 border-b bg-muted/30">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={handleBackToList}
+                      className="lg:hidden"
+                    >
+                      <ArrowLeftIcon className="w-4 h-4" />
+                    </Button>
+                    <Avatar className="w-10 h-10">
+                      <AvatarFallback className="bg-gradient-to-br from-primary to-primary/60 text-primary-foreground font-medium">
+                        {selectedConversation.username.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-medium text-sm">{selectedConversation.username}</p>
+                      <p className="text-xs text-muted-foreground">{platformLabels[selectedConversation.platform]}</p>
+                    </div>
+                  </div>
+                  <Badge variant="secondary" className={cn(selectedTagColors.bg, selectedTagColors.text, 'border-0 text-xs')}>
+                    {getAiTagLabel(selectedConversation.aiTag)}
+                  </Badge>
+                </div>
+              </CardHeader>
+
+              <ScrollArea className="flex-1 p-4">
+                <div className="space-y-3">
+                  {messages.length === 0 ? (
+                    <div className="text-center py-8">
+                      <p className="text-sm text-muted-foreground">Mulai percakapan dengan customer</p>
+                    </div>
+                  ) : (
+                    messages.map((message) => (
+                      <ChatBubble key={message.id} message={message} />
+                    ))
+                  )}
+                </div>
+              </ScrollArea>
+
+              {selectedConversation.isPurchaseIntent && !invoiceSent && (
+                <div className="px-4 py-3 border-t bg-amber-50 dark:bg-amber-950/20 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <SparklesIcon className="w-4 h-4 text-amber-600" />
+                    <span className="text-sm font-medium text-amber-900 dark:text-amber-400">Minat Pembelian Terdeteksi</span>
+                  </div>
+                  <Button size="sm" onClick={handleApproveInvoice}>
+                    Tinjau Invoice
+                  </Button>
+                </div>
+              )}
+
+              {invoiceSent && (
+                <div className="px-4 py-3 border-t bg-emerald-50 dark:bg-emerald-950/20 flex items-center gap-2">
+                  <span className="text-sm font-medium text-emerald-700">Invoice Terkirim</span>
+                  <span className="text-xs text-muted-foreground">Menunggu pembayaran</span>
+                </div>
+              )}
+
+              <div className="p-4 border-t">
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="text"
+                    value={messageInput}
+                    onChange={(e) => setMessageInput(e.target.value)}
+                    onKeyDown={handleKeyPress}
+                    placeholder="Ketik pesan..."
+                    className="flex-1"
+                  />
+                  <Button onClick={handleSendMessage} size="icon" className="shrink-0">
+                    <SendIcon className="w-4 h-4" />
+                  </Button>
                 </div>
               </div>
-              <Badge className={cn(tagColors.bg, tagColors.text, 'border-0')}>
-                {getAiTagLabel(selectedConversation?.aiTag || 'new')}
-              </Badge>
-            </div>
-          </div>
-
-          <ScrollArea className="flex-1 p-6">
-            <div className="space-y-4">
-              {messages.map((message) => (
-                <ChatBubble key={message.id} message={message} />
-              ))}
-            </div>
-          </ScrollArea>
-
-          {selectedConversation?.isPurchaseIntent && !invoiceSent && (
-            <div className="px-6 py-4 border-t bg-green-50 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#0f0f0f]">Minat Pembelian Terdeteksi</span>
-                <span className="text-xs text-[#00CC99]">AI merekomendasikan aksi</span>
-              </div>
-              <Button onClick={handleApproveInvoice}>
-                Tinjau Invoice
-              </Button>
-            </div>
+            </>
           )}
-
-          {invoiceSent && (
-            <div className="px-6 py-4 border-t bg-green-50 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#00CC99]">✓ Invoice Terkirim</span>
-                <span className="text-xs text-gray-500">Menunggu pembayaran</span>
-              </div>
-            </div>
-          )}
-
-          <div className="p-4 border-t">
-            <div className="flex items-center gap-3">
-              <Input
-                type="text"
-                value={messageInput}
-                onChange={(e) => setMessageInput(e.target.value)}
-                onKeyDown={handleKeyPress}
-                placeholder="Ketik pesan..."
-                className="flex-1 bg-gray-50"
-              />
-              <Button onClick={handleSendMessage} className="gap-2">
-                <SendIcon />
-                Kirim
-              </Button>
-            </div>
-          </div>
         </Card>
       </div>
     </main>

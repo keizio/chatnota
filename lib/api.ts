@@ -2,6 +2,21 @@ import { getToken } from './cookies';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://chatnota-api.solutip.com';
 
+export interface Integration {
+  id: string;
+  userId: string;
+  provider: 'instagram' | 'facebook' | 'whatsapp' | 'twitter' | 'tiktok' | 'stripe' | 'xendit' | 'midtrans' | 'mekari' | 'jurnal' | 'kledo' | 'quickbooks' | 'xero';
+  status: 'connected' | 'disconnected' | 'error';
+  accessToken: string;
+  refreshToken?: string;
+  expiresAt?: Date;
+  credentials?: Record<string, unknown>;
+  settings?: Record<string, unknown>;
+  lastSyncAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 interface RequestOptions extends RequestInit {
   token?: string;
 }
@@ -250,8 +265,8 @@ export const api = {
     facebookCallback: (code: string, state?: string) => request(`/integrations/facebook/callback?code=${code}${state ? `&state=${state}` : ''}`),
     getInstagramAuthUrl: () => request<{ url: string }>('/integrations/instagram'),
     instagramCallback: (code: string, state?: string) => request(`/integrations/instagram/callback?code=${code}${state ? `&state=${state}` : ''}`),
-    getAll: () => request<Array<{ provider: string; connected: boolean; lastSync?: string }>>('/integrations'),
-    getByProvider: (provider: string) => request<{ provider: string; connected: boolean; lastSync?: string; config?: object }>(`/integrations/${provider}`),
+    getAll: () => request<Array<Integration>>('/integrations'),
+    getByProvider: (provider: string) => request<Integration>(`/integrations/${provider}`),
     connect: (provider: string, data?: object) => request(`/integrations/${provider}/connect`, { method: 'POST', body: JSON.stringify(data || {}) }),
     disconnect: (provider: string) => request(`/integrations/${provider}/disconnect`, { method: 'POST' }),
     sync: (provider: string) => request(`/integrations/${provider}/sync`, { method: 'POST' }),
