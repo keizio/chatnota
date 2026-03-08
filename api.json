@@ -1,1 +1,1402 @@
-{"openapi":"3.0.0","paths":{"/auth/google":{"get":{"operationId":"AuthController_getGoogleAuthUrl","parameters":[],"responses":{"200":{"description":"Google OAuth URL"}},"summary":"Get Google OAuth URL","tags":["Auth"]}},"/auth/google/callback":{"get":{"operationId":"AuthController_googleCallback","parameters":[{"name":"code","required":true,"in":"query","schema":{"type":"string"}}],"responses":{"200":{"description":"Login successful"}},"summary":"Google OAuth callback","tags":["Auth"]}},"/auth/google/token":{"post":{"operationId":"AuthController_googleTokenExchange","parameters":[],"responses":{"200":{"description":"Login successful"}},"summary":"Exchange Google ID token for app tokens","tags":["Auth"]}},"/auth/webhook/google":{"post":{"operationId":"AuthController_googleWebhook","parameters":[],"responses":{"200":{"description":"Webhook processed"}},"summary":"Google webhook callback for OAuth","tags":["Auth"]}},"/auth/register":{"post":{"operationId":"AuthController_register","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/RegisterDto"}}}},"responses":{"201":{"description":"User registered successfully"},"400":{"description":"Bad request"}},"summary":"Register a new user","tags":["Auth"]}},"/auth/login":{"post":{"operationId":"AuthController_login","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/LoginDto"}}}},"responses":{"200":{"description":"Login successful"},"401":{"description":"Unauthorized"}},"summary":"Login with email and password","tags":["Auth"]}},"/auth/logout":{"post":{"operationId":"AuthController_logout","parameters":[],"responses":{"200":{"description":"Logout successful"}},"security":[{"JWT-auth":[]}],"summary":"Logout current user","tags":["Auth"]}},"/auth/refresh":{"post":{"operationId":"AuthController_refresh","parameters":[],"responses":{"200":{"description":"Token refreshed successfully"},"401":{"description":"Unauthorized"}},"summary":"Refresh access token","tags":["Auth"]}},"/auth/me":{"get":{"operationId":"AuthController_getProfile","parameters":[],"responses":{"200":{"description":"User profile retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get current user profile","tags":["Auth"]}},"/auth/forgot-password":{"post":{"operationId":"AuthController_forgotPassword","parameters":[],"responses":{"200":{"description":"Password reset email sent"}},"summary":"Request password reset","tags":["Auth"]}},"/auth/reset-password":{"post":{"operationId":"AuthController_resetPassword","parameters":[],"responses":{"200":{"description":"Password reset successfully"},"400":{"description":"Invalid or expired token"}},"summary":"Reset password with token","tags":["Auth"]}},"/users/profile":{"get":{"operationId":"UsersController_getProfile","parameters":[],"responses":{"200":{"description":"User profile retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get user profile","tags":["Users"]},"patch":{"operationId":"UsersController_updateProfile","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateUserDto"}}}},"responses":{"200":{"description":"User profile updated"}},"security":[{"JWT-auth":[]}],"summary":"Update user profile","tags":["Users"]}},"/users/password":{"patch":{"operationId":"UsersController_changePassword","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChangePasswordDto"}}}},"responses":{"200":{"description":"Password changed successfully"},"400":{"description":"Invalid current password"}},"security":[{"JWT-auth":[]}],"summary":"Change user password","tags":["Users"]}},"/users/account":{"delete":{"operationId":"UsersController_deleteAccount","parameters":[],"responses":{"204":{"description":"Account deleted successfully"}},"security":[{"JWT-auth":[]}],"summary":"Delete user account","tags":["Users"]}},"/users/avatar":{"post":{"operationId":"UsersController_uploadAvatar","parameters":[],"responses":{"201":{"description":"Avatar uploaded successfully"}},"security":[{"JWT-auth":[]}],"summary":"Upload user avatar","tags":["Users"]}},"/invoices":{"get":{"operationId":"InvoicesController_findAll","parameters":[],"responses":{"200":{"description":"Invoices retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get all invoices","tags":["Invoices"]},"post":{"operationId":"InvoicesController_create","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateInvoiceDto"}}}},"responses":{"201":{"description":"Invoice created"}},"security":[{"JWT-auth":[]}],"summary":"Create a new invoice","tags":["Invoices"]}},"/invoices/{id}":{"get":{"operationId":"InvoicesController_findOne","parameters":[{"name":"id","required":true,"in":"path","description":"Invoice ID","schema":{"type":"string"}}],"responses":{"200":{"description":"Invoice retrieved"},"404":{"description":"Invoice not found"}},"security":[{"JWT-auth":[]}],"summary":"Get invoice by ID","tags":["Invoices"]},"patch":{"operationId":"InvoicesController_update","parameters":[{"name":"id","required":true,"in":"path","description":"Invoice ID","schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateInvoiceDto"}}}},"responses":{"200":{"description":"Invoice updated"},"404":{"description":"Invoice not found"}},"security":[{"JWT-auth":[]}],"summary":"Update an invoice","tags":["Invoices"]},"delete":{"operationId":"InvoicesController_remove","parameters":[{"name":"id","required":true,"in":"path","description":"Invoice ID","schema":{"type":"string"}}],"responses":{"204":{"description":"Invoice deleted"},"404":{"description":"Invoice not found"}},"security":[{"JWT-auth":[]}],"summary":"Delete an invoice","tags":["Invoices"]}},"/invoices/{id}/send":{"post":{"operationId":"InvoicesController_send","parameters":[{"name":"id","required":true,"in":"path","description":"Invoice ID","schema":{"type":"string"}}],"responses":{"200":{"description":"Invoice sent"},"404":{"description":"Invoice not found"}},"security":[{"JWT-auth":[]}],"summary":"Send invoice to client","tags":["Invoices"]}},"/invoices/{id}/mark-paid":{"post":{"operationId":"InvoicesController_markPaid","parameters":[{"name":"id","required":true,"in":"path","description":"Invoice ID","schema":{"type":"string"}}],"responses":{"200":{"description":"Invoice marked as paid"},"404":{"description":"Invoice not found"}},"security":[{"JWT-auth":[]}],"summary":"Mark invoice as paid","tags":["Invoices"]}},"/invoices/{id}/pdf":{"get":{"operationId":"InvoicesController_getPdf","parameters":[{"name":"id","required":true,"in":"path","description":"Invoice ID","schema":{"type":"string"}}],"responses":{"200":{"description":"PDF generated"},"404":{"description":"Invoice not found"}},"security":[{"JWT-auth":[]}],"summary":"Generate PDF for invoice","tags":["Invoices"]}},"/leads":{"get":{"operationId":"LeadsController_findAll","parameters":[],"responses":{"200":{"description":"Leads retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get all leads","tags":["Leads"]}},"/leads/stats":{"get":{"operationId":"LeadsController_getStats","parameters":[],"responses":{"200":{"description":"Lead statistics retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get lead statistics","tags":["Leads"]}},"/leads/{id}":{"get":{"operationId":"LeadsController_findOne","parameters":[{"name":"id","required":true,"in":"path","description":"Lead ID","schema":{"type":"string"}}],"responses":{"200":{"description":"Lead retrieved"},"404":{"description":"Lead not found"}},"security":[{"JWT-auth":[]}],"summary":"Get lead by ID","tags":["Leads"]},"patch":{"operationId":"LeadsController_update","parameters":[{"name":"id","required":true,"in":"path","description":"Lead ID","schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateLeadDto"}}}},"responses":{"200":{"description":"Lead updated"},"404":{"description":"Lead not found"}},"security":[{"JWT-auth":[]}],"summary":"Update a lead","tags":["Leads"]},"delete":{"operationId":"LeadsController_remove","parameters":[{"name":"id","required":true,"in":"path","description":"Lead ID","schema":{"type":"string"}}],"responses":{"204":{"description":"Lead deleted"},"404":{"description":"Lead not found"}},"security":[{"JWT-auth":[]}],"summary":"Delete a lead","tags":["Leads"]}},"/leads/{id}/status":{"patch":{"operationId":"LeadsController_updateStatus","parameters":[{"name":"id","required":true,"in":"path","description":"Lead ID","schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateLeadStatusDto"}}}},"responses":{"200":{"description":"Lead status updated"},"404":{"description":"Lead not found"}},"security":[{"JWT-auth":[]}],"summary":"Update lead status","tags":["Leads"]}},"/leads/{id}/interaction":{"post":{"operationId":"LeadsController_createInteraction","parameters":[{"name":"id","required":true,"in":"path","description":"Lead ID","schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateInteractionDto"}}}},"responses":{"201":{"description":"Interaction created"},"404":{"description":"Lead not found"}},"security":[{"JWT-auth":[]}],"summary":"Create a lead interaction","tags":["Leads"]}},"/leads/{id}/convert":{"post":{"operationId":"LeadsController_convertToInvoice","parameters":[{"name":"id","required":true,"in":"path","description":"Lead ID","schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ConvertToInvoiceDto"}}}},"responses":{"201":{"description":"Invoice created from lead"},"404":{"description":"Lead not found"}},"security":[{"JWT-auth":[]}],"summary":"Convert lead to invoice","tags":["Leads"]}},"/settings":{"get":{"operationId":"SettingsController_getSettings","parameters":[],"responses":{"200":{"description":"Settings retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get user settings","tags":["Settings"]},"patch":{"operationId":"SettingsController_updateSettings","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateSettingsDto"}}}},"responses":{"200":{"description":"Settings updated"}},"security":[{"JWT-auth":[]}],"summary":"Update all settings","tags":["Settings"]}},"/settings/business":{"patch":{"operationId":"SettingsController_updateBusiness","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateBusinessDto"}}}},"responses":{"200":{"description":"Business info updated"}},"security":[{"JWT-auth":[]}],"summary":"Update business information","tags":["Settings"]}},"/settings/invoice":{"patch":{"operationId":"SettingsController_updateInvoiceSettings","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateInvoiceSettingsDto"}}}},"responses":{"200":{"description":"Invoice settings updated"}},"security":[{"JWT-auth":[]}],"summary":"Update invoice settings","tags":["Settings"]}},"/settings/ai":{"patch":{"operationId":"SettingsController_updateAiSettings","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateAiSettingsDto"}}}},"responses":{"200":{"description":"AI settings updated"}},"security":[{"JWT-auth":[]}],"summary":"Update AI settings","tags":["Settings"]}},"/settings/notifications":{"patch":{"operationId":"SettingsController_updateNotifications","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateNotificationsDto"}}}},"responses":{"200":{"description":"Notification settings updated"}},"security":[{"JWT-auth":[]}],"summary":"Update notification settings","tags":["Settings"]}},"/settings/banking":{"patch":{"operationId":"SettingsController_updateBanking","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UpdateBankingDto"}}}},"responses":{"200":{"description":"Banking info updated"}},"security":[{"JWT-auth":[]}],"summary":"Update banking information","tags":["Settings"]}},"/analytics/dashboard":{"get":{"operationId":"AnalyticsController_getDashboard","parameters":[],"responses":{"200":{"description":"Dashboard data retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get dashboard analytics","tags":["Analytics"]}},"/analytics/revenue":{"get":{"operationId":"AnalyticsController_getRevenue","parameters":[{"name":"period","required":false,"in":"query","description":"Time period (e.g., 7d, 30d, 90d, 1y)","schema":{"type":"string"}}],"responses":{"200":{"description":"Revenue data retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get revenue analytics","tags":["Analytics"]}},"/analytics/leads":{"get":{"operationId":"AnalyticsController_getLeadAnalytics","parameters":[],"responses":{"200":{"description":"Lead analytics retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get lead analytics","tags":["Analytics"]}},"/analytics/invoices":{"get":{"operationId":"AnalyticsController_getInvoiceAnalytics","parameters":[],"responses":{"200":{"description":"Invoice analytics retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get invoice analytics","tags":["Analytics"]}},"/analytics/ai-insights":{"get":{"operationId":"AnalyticsController_getAiInsights","parameters":[],"responses":{"200":{"description":"AI insights retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get AI insights","tags":["Analytics"]}},"/integrations":{"get":{"operationId":"IntegrationsController_findAll","parameters":[],"responses":{"200":{"description":"Integrations retrieved"}},"security":[{"JWT-auth":[]}],"summary":"Get all integrations","tags":["Integrations"]}},"/integrations/{provider}":{"get":{"operationId":"IntegrationsController_findOne","parameters":[{"name":"provider","required":true,"in":"path","description":"Provider name (stripe, xendit, midtrans, instagram, whatsapp, twitter)","schema":{"type":"string"}}],"responses":{"200":{"description":"Integration retrieved"},"404":{"description":"Integration not found"}},"security":[{"JWT-auth":[]}],"summary":"Get integration by provider","tags":["Integrations"]}},"/integrations/{provider}/connect":{"post":{"operationId":"IntegrationsController_connect","parameters":[{"name":"provider","required":true,"in":"path","description":"Provider name","schema":{"type":"string"}}],"responses":{"201":{"description":"Integration connected"},"400":{"description":"Invalid provider or credentials"}},"security":[{"JWT-auth":[]}],"summary":"Connect an integration","tags":["Integrations"]}},"/integrations/{provider}/disconnect":{"post":{"operationId":"IntegrationsController_disconnect","parameters":[{"name":"provider","required":true,"in":"path","description":"Provider name","schema":{"type":"string"}}],"responses":{"200":{"description":"Integration disconnected"}},"security":[{"JWT-auth":[]}],"summary":"Disconnect an integration","tags":["Integrations"]}},"/integrations/{provider}/sync":{"post":{"operationId":"IntegrationsController_sync","parameters":[{"name":"provider","required":true,"in":"path","description":"Provider name","schema":{"type":"string"}}],"responses":{"200":{"description":"Integration synced"}},"security":[{"JWT-auth":[]}],"summary":"Sync integration data","tags":["Integrations"]}},"/webhooks/stripe":{"post":{"operationId":"WebhooksController_handleStripeWebhook","parameters":[{"name":"stripe-signature","required":true,"in":"header","description":"Stripe signature","schema":{"type":"string"}}],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle Stripe webhook events","tags":["Webhooks"]}},"/webhooks/xendit":{"post":{"operationId":"WebhooksController_handleXenditWebhook","parameters":[{"name":"x-callback-token","required":true,"in":"header","schema":{"type":"string"}}],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle Xendit webhook events","tags":["Webhooks"]}},"/webhooks/midtrans":{"post":{"operationId":"WebhooksController_handleMidtransWebhook","parameters":[{"name":"x-midtrans-signature","required":true,"in":"header","schema":{"type":"string"}}],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle Midtrans webhook events","tags":["Webhooks"]}},"/webhooks/social/instagram":{"post":{"operationId":"WebhooksController_handleInstagramWebhook","parameters":[],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle Instagram webhook events","tags":["Webhooks"]}},"/webhooks/social/whatsapp":{"post":{"operationId":"WebhooksController_handleWhatsAppWebhook","parameters":[],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle WhatsApp webhook events","tags":["Webhooks"]}},"/webhooks/social/twitter":{"post":{"operationId":"WebhooksController_handleTwitterWebhook","parameters":[],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle Twitter webhook events","tags":["Webhooks"]}},"/webhooks/social/facebook":{"post":{"operationId":"WebhooksController_handleFacebookWebhook","parameters":[],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle Facebook webhook events","tags":["Webhooks"]}},"/webhooks/social/tiktok":{"post":{"operationId":"WebhooksController_handleTikTokWebhook","parameters":[],"responses":{"200":{"description":"Webhook processed"}},"summary":"Handle TikTok webhook events","tags":["Webhooks"]}},"/notifications/send":{"post":{"operationId":"NotificationsController_send","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"type":{"type":"string","example":"invoice_created"},"data":{"type":"object","example":{}}}}}}},"responses":{"201":{"description":"Notification sent"}},"security":[{"JWT-auth":[]}],"summary":"Send a notification","tags":["Notifications"]}},"/notifications/email":{"post":{"operationId":"NotificationsController_sendEmail","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"subject":{"type":"string","example":"Invoice Created"},"body":{"type":"string","example":"Your invoice has been created"}}}}}},"responses":{"201":{"description":"Email sent"}},"security":[{"JWT-auth":[]}],"summary":"Send an email notification","tags":["Notifications"]}},"/notifications/push":{"post":{"operationId":"NotificationsController_sendPush","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"title":{"type":"string","example":"New Lead"},"body":{"type":"string","example":"You have a new lead!"}}}}}},"responses":{"201":{"description":"Push notification sent"}},"security":[{"JWT-auth":[]}],"summary":"Send a push notification","tags":["Notifications"]}},"/notifications/sms":{"post":{"operationId":"NotificationsController_sendSms","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string","example":"Your invoice is due soon"}}}}}},"responses":{"201":{"description":"SMS sent"}},"security":[{"JWT-auth":[]}],"summary":"Send an SMS notification","tags":["Notifications"]}}},"info":{"title":"Chat Nota API","description":"AI-powered Social Commerce Platform API","version":"1.0","contact":{}},"tags":[{"name":"Auth","description":"Authentication endpoints"},{"name":"Users","description":"User management"},{"name":"Invoices","description":"Invoice operations"},{"name":"Leads","description":"Lead management"},{"name":"Integrations","description":"Third-party integrations"},{"name":"Analytics","description":"Analytics and insights"},{"name":"Settings","description":"User settings"},{"name":"Notifications","description":"Notification system"},{"name":"Webhooks","description":"Webhook handlers"}],"servers":[],"components":{"securitySchemes":{"JWT-auth":{"scheme":"bearer","bearerFormat":"JWT","type":"http","name":"JWT","description":"Enter JWT token","in":"header"}},"schemas":{"RegisterDto":{"type":"object","properties":{"email":{"type":"string","example":"user@example.com"},"password":{"type":"string","example":"password123"},"firstName":{"type":"string","example":"John"},"lastName":{"type":"string","example":"Doe"}},"required":["email","password","firstName"]},"LoginDto":{"type":"object","properties":{"email":{"type":"string","example":"user@example.com"},"password":{"type":"string","example":"password123"}},"required":["email","password"]},"UpdateUserDto":{"type":"object","properties":{"firstName":{"type":"string","example":"John"},"lastName":{"type":"string","example":"Doe"},"avatar":{"type":"string","example":"https://example.com/avatar.jpg"},"preferredPaymentProvider":{"type":"string","enum":["stripe","xendit","midtrans"]},"preferences":{"type":"object"}}},"ChangePasswordDto":{"type":"object","properties":{"currentPassword":{"type":"string","example":"oldPassword123"},"newPassword":{"type":"string","example":"newPassword123"}},"required":["currentPassword","newPassword"]},"CreateInvoiceItemDto":{"type":"object","properties":{"description":{"type":"string","example":"Web Development Service"},"quantity":{"type":"number","example":1},"unitPrice":{"type":"number","example":100000}},"required":["description","quantity","unitPrice"]},"CreateInvoiceDto":{"type":"object","properties":{"clientEmail":{"type":"string","example":"client@example.com"},"clientName":{"type":"string","example":"PT Maju Jaya"},"clientPhone":{"type":"string","example":"+62812345678"},"clientAddress":{"type":"string","example":"Jakarta, Indonesia"},"items":{"type":"array","items":{"$ref":"#/components/schemas/CreateInvoiceItemDto"}},"taxRate":{"type":"number","example":10},"discountAmount":{"type":"number","example":0},"dueDate":{"type":"string","example":"2024-12-31"},"notes":{"type":"string","example":"Thank you for your business"},"leadId":{"type":"string","example":"lead-123"}},"required":["clientEmail","clientName","items"]},"UpdateInvoiceDto":{"type":"object","properties":{"clientEmail":{"type":"string","example":"client@example.com"},"clientName":{"type":"string","example":"PT Maju Jaya"},"clientPhone":{"type":"string","example":"+62812345678"},"clientAddress":{"type":"string","example":"Jakarta, Indonesia"},"taxRate":{"type":"number","example":10},"discountAmount":{"type":"number","example":0},"status":{"type":"string","enum":["draft","pending","paid","overdue","cancelled"]},"dueDate":{"type":"string","example":"2024-12-31"},"notes":{"type":"string","example":"Thank you for your business"}}},"UpdateLeadDto":{"type":"object","properties":{"message":{"type":"string","example":"I am interested in your product"},"messageTranslated":{"type":"string","example":"Saya tertarik dengan produk Anda"},"intent":{"type":"string","enum":["high_interest","price_request","problem_match","enterprise_request","support","general"]},"confidenceScore":{"type":"number","example":0.85},"status":{"type":"string","enum":["new","contacted","qualified","converted","lost","spam"]},"extractedData":{"type":"object"}}},"UpdateLeadStatusDto":{"type":"object","properties":{"status":{"type":"string","enum":["new","contacted","qualified","converted","lost","spam"]}},"required":["status"]},"CreateInteractionDto":{"type":"object","properties":{"type":{"type":"string","enum":["reply","create_invoice","add_note","status_change"]},"content":{"type":"string","example":"Thank you for your interest!"},"metadata":{"type":"object"}},"required":["type"]},"ConvertToInvoiceDto":{"type":"object","properties":{"clientName":{"type":"string","example":"PT Maju Jaya"},"clientEmail":{"type":"string","example":"client@example.com"},"clientPhone":{"type":"string","example":"+62812345678"},"clientAddress":{"type":"string","example":"Jakarta, Indonesia"},"dueDate":{"type":"string","example":"2024-12-31"}}},"UpdateSettingsDto":{"type":"object","properties":{"business":{"type":"object"},"invoice":{"type":"object"},"ai":{"type":"object"},"notifications":{"type":"object"},"banking":{"type":"object"}}},"UpdateBusinessDto":{"type":"object","properties":{"name":{"type":"string","example":"Chat Nota"},"logo":{"type":"string","example":"https://example.com/logo.png"},"address":{"type":"string","example":"Jakarta, Indonesia"},"phone":{"type":"string","example":"+62812345678"},"email":{"type":"string","example":"hello@brightflow.id"},"website":{"type":"string","example":"https://brightflow.id"},"taxId":{"type":"string","example":"01234567890"}}},"UpdateInvoiceSettingsDto":{"type":"object","properties":{"prefix":{"type":"string","example":"INV"},"nextNumber":{"type":"number","example":1001},"defaultDueDays":{"type":"number","example":30},"defaultTaxRate":{"type":"number","example":10},"defaultPaymentTerms":{"type":"string","example":"Net 30"},"notes":{"type":"string","example":"Thank you for your business"},"footerText":{"type":"string","example":"Payment due within 30 days"}}},"UpdateAiSettingsDto":{"type":"object","properties":{"confidenceThreshold":{"type":"number","example":0.7},"autoReply":{"type":"boolean","example":true},"autoCreateLead":{"type":"boolean","example":true},"sentimentAnalysis":{"type":"boolean","example":true}}},"UpdateNotificationsDto":{"type":"object","properties":{"newLead":{"type":"boolean","example":true},"invoicePaid":{"type":"boolean","example":true},"invoiceOverdue":{"type":"boolean","example":true},"weeklyReport":{"type":"boolean","example":false}}},"UpdateBankingDto":{"type":"object","properties":{"bankName":{"type":"string","example":"Bank Central Asia"},"accountNumber":{"type":"string","example":"1234567890"},"accountName":{"type":"string","example":"PT Chat Nota"},"swiftCode":{"type":"string","example":"BCAIDJA"}}}}}}
+{
+	"openapi": "3.0.0",
+	"paths": {
+		"/auth/google": {
+			"get": {
+				"operationId": "AuthController_getGoogleAuthUrl",
+				"parameters": [],
+				"responses": { "200": { "description": "Google OAuth URL" } },
+				"summary": "Get Google OAuth URL",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/google/callback": {
+			"get": {
+				"operationId": "AuthController_googleCallback",
+				"parameters": [
+					{
+						"name": "code",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Login successful" } },
+				"summary": "Google OAuth callback",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/register": {
+			"post": {
+				"operationId": "AuthController_register",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/RegisterDto" }
+						}
+					}
+				},
+				"responses": {
+					"201": { "description": "User registered successfully" },
+					"400": { "description": "Bad request" }
+				},
+				"summary": "Register a new user",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/login": {
+			"post": {
+				"operationId": "AuthController_login",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/LoginDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Login successful" },
+					"401": { "description": "Unauthorized" }
+				},
+				"summary": "Login with email and password",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/logout": {
+			"post": {
+				"operationId": "AuthController_logout",
+				"parameters": [],
+				"responses": { "200": { "description": "Logout successful" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Logout current user",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/refresh": {
+			"post": {
+				"operationId": "AuthController_refresh",
+				"parameters": [],
+				"responses": {
+					"200": { "description": "Token refreshed successfully" },
+					"401": { "description": "Unauthorized" }
+				},
+				"summary": "Refresh access token",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/me": {
+			"get": {
+				"operationId": "AuthController_getProfile",
+				"parameters": [],
+				"responses": { "200": { "description": "User profile retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get current user profile",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/forgot-password": {
+			"post": {
+				"operationId": "AuthController_forgotPassword",
+				"parameters": [],
+				"responses": { "200": { "description": "Password reset email sent" } },
+				"summary": "Request password reset",
+				"tags": ["Auth"]
+			}
+		},
+		"/auth/reset-password": {
+			"post": {
+				"operationId": "AuthController_resetPassword",
+				"parameters": [],
+				"responses": {
+					"200": { "description": "Password reset successfully" },
+					"400": { "description": "Invalid or expired token" }
+				},
+				"summary": "Reset password with token",
+				"tags": ["Auth"]
+			}
+		},
+		"/users/profile": {
+			"get": {
+				"operationId": "UsersController_getProfile",
+				"parameters": [],
+				"responses": { "200": { "description": "User profile retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get user profile",
+				"tags": ["Users"]
+			},
+			"patch": {
+				"operationId": "UsersController_updateProfile",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateUserDto" }
+						}
+					}
+				},
+				"responses": { "200": { "description": "User profile updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update user profile",
+				"tags": ["Users"]
+			}
+		},
+		"/users/password": {
+			"patch": {
+				"operationId": "UsersController_changePassword",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/ChangePasswordDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Password changed successfully" },
+					"400": { "description": "Invalid current password" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Change user password",
+				"tags": ["Users"]
+			}
+		},
+		"/users/account": {
+			"delete": {
+				"operationId": "UsersController_deleteAccount",
+				"parameters": [],
+				"responses": {
+					"204": { "description": "Account deleted successfully" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Delete user account",
+				"tags": ["Users"]
+			}
+		},
+		"/users/avatar": {
+			"post": {
+				"operationId": "UsersController_uploadAvatar",
+				"parameters": [],
+				"responses": {
+					"201": { "description": "Avatar uploaded successfully" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Upload user avatar",
+				"tags": ["Users"]
+			}
+		},
+		"/invoices": {
+			"get": {
+				"operationId": "InvoicesController_findAll",
+				"parameters": [],
+				"responses": { "200": { "description": "Invoices retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get all invoices",
+				"tags": ["Invoices"]
+			},
+			"post": {
+				"operationId": "InvoicesController_create",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/CreateInvoiceDto" }
+						}
+					}
+				},
+				"responses": { "201": { "description": "Invoice created" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Create a new invoice",
+				"tags": ["Invoices"]
+			}
+		},
+		"/invoices/{id}": {
+			"get": {
+				"operationId": "InvoicesController_findOne",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Invoice ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Invoice retrieved" },
+					"404": { "description": "Invoice not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get invoice by ID",
+				"tags": ["Invoices"]
+			},
+			"patch": {
+				"operationId": "InvoicesController_update",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Invoice ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateInvoiceDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Invoice updated" },
+					"404": { "description": "Invoice not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update an invoice",
+				"tags": ["Invoices"]
+			},
+			"delete": {
+				"operationId": "InvoicesController_remove",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Invoice ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"204": { "description": "Invoice deleted" },
+					"404": { "description": "Invoice not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Delete an invoice",
+				"tags": ["Invoices"]
+			}
+		},
+		"/invoices/{id}/send": {
+			"post": {
+				"operationId": "InvoicesController_send",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Invoice ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Invoice sent" },
+					"404": { "description": "Invoice not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Send invoice to client",
+				"tags": ["Invoices"]
+			}
+		},
+		"/invoices/{id}/mark-paid": {
+			"post": {
+				"operationId": "InvoicesController_markPaid",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Invoice ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Invoice marked as paid" },
+					"404": { "description": "Invoice not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Mark invoice as paid",
+				"tags": ["Invoices"]
+			}
+		},
+		"/invoices/{id}/pdf": {
+			"get": {
+				"operationId": "InvoicesController_getPdf",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Invoice ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "PDF generated" },
+					"404": { "description": "Invoice not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Generate PDF for invoice",
+				"tags": ["Invoices"]
+			}
+		},
+		"/leads": {
+			"get": {
+				"operationId": "LeadsController_findAll",
+				"parameters": [],
+				"responses": { "200": { "description": "Leads retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get all leads",
+				"tags": ["Leads"]
+			}
+		},
+		"/leads/stats": {
+			"get": {
+				"operationId": "LeadsController_getStats",
+				"parameters": [],
+				"responses": { "200": { "description": "Lead statistics retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get lead statistics",
+				"tags": ["Leads"]
+			}
+		},
+		"/leads/{id}": {
+			"get": {
+				"operationId": "LeadsController_findOne",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Lead ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Lead retrieved" },
+					"404": { "description": "Lead not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get lead by ID",
+				"tags": ["Leads"]
+			},
+			"patch": {
+				"operationId": "LeadsController_update",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Lead ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateLeadDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Lead updated" },
+					"404": { "description": "Lead not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update a lead",
+				"tags": ["Leads"]
+			},
+			"delete": {
+				"operationId": "LeadsController_remove",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Lead ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"204": { "description": "Lead deleted" },
+					"404": { "description": "Lead not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Delete a lead",
+				"tags": ["Leads"]
+			}
+		},
+		"/leads/{id}/status": {
+			"patch": {
+				"operationId": "LeadsController_updateStatus",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Lead ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateLeadStatusDto" }
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Lead status updated" },
+					"404": { "description": "Lead not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update lead status",
+				"tags": ["Leads"]
+			}
+		},
+		"/leads/{id}/interaction": {
+			"post": {
+				"operationId": "LeadsController_createInteraction",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Lead ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/CreateInteractionDto" }
+						}
+					}
+				},
+				"responses": {
+					"201": { "description": "Interaction created" },
+					"404": { "description": "Lead not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Create a lead interaction",
+				"tags": ["Leads"]
+			}
+		},
+		"/leads/{id}/convert": {
+			"post": {
+				"operationId": "LeadsController_convertToInvoice",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"description": "Lead ID",
+						"schema": { "type": "string" }
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/ConvertToInvoiceDto" }
+						}
+					}
+				},
+				"responses": {
+					"201": { "description": "Invoice created from lead" },
+					"404": { "description": "Lead not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Convert lead to invoice",
+				"tags": ["Leads"]
+			}
+		},
+		"/settings": {
+			"get": {
+				"operationId": "SettingsController_getSettings",
+				"parameters": [],
+				"responses": { "200": { "description": "Settings retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get user settings",
+				"tags": ["Settings"]
+			},
+			"patch": {
+				"operationId": "SettingsController_updateSettings",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateSettingsDto" }
+						}
+					}
+				},
+				"responses": { "200": { "description": "Settings updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update all settings",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/business": {
+			"patch": {
+				"operationId": "SettingsController_updateBusiness",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateBusinessDto" }
+						}
+					}
+				},
+				"responses": { "200": { "description": "Business info updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update business information",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/invoice": {
+			"patch": {
+				"operationId": "SettingsController_updateInvoiceSettings",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateInvoiceSettingsDto"
+							}
+						}
+					}
+				},
+				"responses": { "200": { "description": "Invoice settings updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update invoice settings",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/ai": {
+			"patch": {
+				"operationId": "SettingsController_updateAiSettings",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateAiSettingsDto" }
+						}
+					}
+				},
+				"responses": { "200": { "description": "AI settings updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update AI settings",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/notifications": {
+			"patch": {
+				"operationId": "SettingsController_updateNotifications",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateNotificationsDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Notification settings updated" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update notification settings",
+				"tags": ["Settings"]
+			}
+		},
+		"/settings/banking": {
+			"patch": {
+				"operationId": "SettingsController_updateBanking",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpdateBankingDto" }
+						}
+					}
+				},
+				"responses": { "200": { "description": "Banking info updated" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Update banking information",
+				"tags": ["Settings"]
+			}
+		},
+		"/analytics/dashboard": {
+			"get": {
+				"operationId": "AnalyticsController_getDashboard",
+				"parameters": [],
+				"responses": { "200": { "description": "Dashboard data retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get dashboard analytics",
+				"tags": ["Analytics"]
+			}
+		},
+		"/analytics/revenue": {
+			"get": {
+				"operationId": "AnalyticsController_getRevenue",
+				"parameters": [
+					{
+						"name": "period",
+						"required": false,
+						"in": "query",
+						"description": "Time period (e.g., 7d, 30d, 90d, 1y)",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Revenue data retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get revenue analytics",
+				"tags": ["Analytics"]
+			}
+		},
+		"/analytics/leads": {
+			"get": {
+				"operationId": "AnalyticsController_getLeadAnalytics",
+				"parameters": [],
+				"responses": { "200": { "description": "Lead analytics retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get lead analytics",
+				"tags": ["Analytics"]
+			}
+		},
+		"/analytics/invoices": {
+			"get": {
+				"operationId": "AnalyticsController_getInvoiceAnalytics",
+				"parameters": [],
+				"responses": {
+					"200": { "description": "Invoice analytics retrieved" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get invoice analytics",
+				"tags": ["Analytics"]
+			}
+		},
+		"/analytics/ai-insights": {
+			"get": {
+				"operationId": "AnalyticsController_getAiInsights",
+				"parameters": [],
+				"responses": { "200": { "description": "AI insights retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get AI insights",
+				"tags": ["Analytics"]
+			}
+		},
+		"/integrations/facebook": {
+			"get": {
+				"operationId": "IntegrationsController_getFacebookAuthUrl",
+				"parameters": [],
+				"responses": { "200": { "description": "Facebook OAuth URL" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get Facebook OAuth URL for login/connect",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/facebook/callback": {
+			"get": {
+				"operationId": "IntegrationsController_facebookCallback",
+				"parameters": [
+					{
+						"name": "code",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					},
+					{
+						"name": "state",
+						"required": false,
+						"in": "query",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Login/Connect successful" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Facebook OAuth callback",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/instagram": {
+			"get": {
+				"operationId": "IntegrationsController_getInstagramAuthUrl",
+				"parameters": [],
+				"responses": { "200": { "description": "Instagram OAuth URL" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get Instagram OAuth URL for login/connect",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/instagram/callback": {
+			"get": {
+				"operationId": "IntegrationsController_instagramCallback",
+				"parameters": [
+					{
+						"name": "code",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					},
+					{
+						"name": "state",
+						"required": false,
+						"in": "query",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Login/Connect successful" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Instagram OAuth callback",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations": {
+			"get": {
+				"operationId": "IntegrationsController_findAll",
+				"parameters": [],
+				"responses": { "200": { "description": "Integrations retrieved" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get all integrations",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/{provider}": {
+			"get": {
+				"operationId": "IntegrationsController_findOne",
+				"parameters": [
+					{
+						"name": "provider",
+						"required": true,
+						"in": "path",
+						"description": "Provider name (stripe, xendit, midtrans, instagram, whatsapp, twitter)",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Integration retrieved" },
+					"404": { "description": "Integration not found" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Get integration by provider",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/{provider}/connect": {
+			"post": {
+				"operationId": "IntegrationsController_connect",
+				"parameters": [
+					{
+						"name": "provider",
+						"required": true,
+						"in": "path",
+						"description": "Provider name",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"201": { "description": "Integration connected" },
+					"400": { "description": "Invalid provider or credentials" }
+				},
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Connect an integration",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/{provider}/disconnect": {
+			"post": {
+				"operationId": "IntegrationsController_disconnect",
+				"parameters": [
+					{
+						"name": "provider",
+						"required": true,
+						"in": "path",
+						"description": "Provider name",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Integration disconnected" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Disconnect an integration",
+				"tags": ["Integrations"]
+			}
+		},
+		"/integrations/{provider}/sync": {
+			"post": {
+				"operationId": "IntegrationsController_sync",
+				"parameters": [
+					{
+						"name": "provider",
+						"required": true,
+						"in": "path",
+						"description": "Provider name",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Integration synced" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Sync integration data",
+				"tags": ["Integrations"]
+			}
+		},
+		"/webhooks/stripe": {
+			"post": {
+				"operationId": "WebhooksController_handleStripeWebhook",
+				"parameters": [
+					{
+						"name": "stripe-signature",
+						"required": true,
+						"in": "header",
+						"description": "Stripe signature",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle Stripe webhook events",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/xendit": {
+			"post": {
+				"operationId": "WebhooksController_handleXenditWebhook",
+				"parameters": [
+					{
+						"name": "x-callback-token",
+						"required": true,
+						"in": "header",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle Xendit webhook events",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/midtrans": {
+			"post": {
+				"operationId": "WebhooksController_handleMidtransWebhook",
+				"parameters": [
+					{
+						"name": "x-midtrans-signature",
+						"required": true,
+						"in": "header",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle Midtrans webhook events",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/social/instagram": {
+			"post": {
+				"operationId": "WebhooksController_handleInstagramWebhook",
+				"parameters": [],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle Instagram webhook events",
+				"tags": ["Webhooks"]
+			},
+			"get": {
+				"operationId": "WebhooksController_verifyInstagramWebhook",
+				"parameters": [
+					{
+						"name": "hub.mode",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					},
+					{
+						"name": "hub.verify_token",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					},
+					{
+						"name": "hub.challenge",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Webhook verified" },
+					"403": { "description": "Invalid verify token" }
+				},
+				"summary": "Verify Instagram webhook subscription",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/social/whatsapp": {
+			"post": {
+				"operationId": "WebhooksController_handleWhatsAppWebhook",
+				"parameters": [],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle WhatsApp webhook events",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/social/twitter": {
+			"post": {
+				"operationId": "WebhooksController_handleTwitterWebhook",
+				"parameters": [],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle Twitter webhook events",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/social/facebook": {
+			"post": {
+				"operationId": "WebhooksController_handleFacebookWebhook",
+				"parameters": [],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle Facebook webhook events",
+				"tags": ["Webhooks"]
+			},
+			"get": {
+				"operationId": "WebhooksController_verifyFacebookWebhook",
+				"parameters": [
+					{
+						"name": "hub.mode",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					},
+					{
+						"name": "hub.verify_token",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					},
+					{
+						"name": "hub.challenge",
+						"required": true,
+						"in": "query",
+						"schema": { "type": "string" }
+					}
+				],
+				"responses": {
+					"200": { "description": "Webhook verified" },
+					"403": { "description": "Invalid verify token" }
+				},
+				"summary": "Verify Facebook webhook subscription",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/webhooks/social/tiktok": {
+			"post": {
+				"operationId": "WebhooksController_handleTikTokWebhook",
+				"parameters": [],
+				"responses": { "200": { "description": "Webhook processed" } },
+				"summary": "Handle TikTok webhook events",
+				"tags": ["Webhooks"]
+			}
+		},
+		"/notifications/send": {
+			"post": {
+				"operationId": "NotificationsController_send",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"type": { "type": "string", "example": "invoice_created" },
+									"data": { "type": "object", "example": {} }
+								}
+							}
+						}
+					}
+				},
+				"responses": { "201": { "description": "Notification sent" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Send a notification",
+				"tags": ["Notifications"]
+			}
+		},
+		"/notifications/email": {
+			"post": {
+				"operationId": "NotificationsController_sendEmail",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"subject": { "type": "string", "example": "Invoice Created" },
+									"body": {
+										"type": "string",
+										"example": "Your invoice has been created"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": { "201": { "description": "Email sent" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Send an email notification",
+				"tags": ["Notifications"]
+			}
+		},
+		"/notifications/push": {
+			"post": {
+				"operationId": "NotificationsController_sendPush",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"title": { "type": "string", "example": "New Lead" },
+									"body": {
+										"type": "string",
+										"example": "You have a new lead!"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": { "201": { "description": "Push notification sent" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Send a push notification",
+				"tags": ["Notifications"]
+			}
+		},
+		"/notifications/sms": {
+			"post": {
+				"operationId": "NotificationsController_sendSms",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"message": {
+										"type": "string",
+										"example": "Your invoice is due soon"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": { "201": { "description": "SMS sent" } },
+				"security": [{ "JWT-auth": [] }],
+				"summary": "Send an SMS notification",
+				"tags": ["Notifications"]
+			}
+		}
+	},
+	"info": {
+		"title": "Chat Nota API",
+		"description": "AI-powered Social Commerce Platform API",
+		"version": "1.0",
+		"contact": {}
+	},
+	"tags": [
+		{ "name": "Auth", "description": "Authentication endpoints" },
+		{ "name": "Users", "description": "User management" },
+		{ "name": "Invoices", "description": "Invoice operations" },
+		{ "name": "Leads", "description": "Lead management" },
+		{ "name": "Integrations", "description": "Third-party integrations" },
+		{ "name": "Analytics", "description": "Analytics and insights" },
+		{ "name": "Settings", "description": "User settings" },
+		{ "name": "Notifications", "description": "Notification system" },
+		{ "name": "Webhooks", "description": "Webhook handlers" }
+	],
+	"servers": [],
+	"components": {
+		"securitySchemes": {
+			"JWT-auth": {
+				"scheme": "bearer",
+				"bearerFormat": "JWT",
+				"type": "http",
+				"name": "JWT",
+				"description": "Enter JWT token",
+				"in": "header"
+			}
+		},
+		"schemas": {
+			"RegisterDto": {
+				"type": "object",
+				"properties": {
+					"email": { "type": "string", "example": "user@example.com" },
+					"password": { "type": "string", "example": "password123" },
+					"firstName": { "type": "string", "example": "John" },
+					"lastName": { "type": "string", "example": "Doe" }
+				},
+				"required": ["email", "password", "firstName"]
+			},
+			"LoginDto": {
+				"type": "object",
+				"properties": {
+					"email": { "type": "string", "example": "user@example.com" },
+					"password": { "type": "string", "example": "password123" }
+				},
+				"required": ["email", "password"]
+			},
+			"UpdateUserDto": {
+				"type": "object",
+				"properties": {
+					"firstName": { "type": "string", "example": "John" },
+					"lastName": { "type": "string", "example": "Doe" },
+					"avatar": {
+						"type": "string",
+						"example": "https://example.com/avatar.jpg"
+					},
+					"preferredPaymentProvider": {
+						"type": "string",
+						"enum": ["stripe", "xendit", "midtrans"]
+					},
+					"preferences": { "type": "object" }
+				}
+			},
+			"ChangePasswordDto": {
+				"type": "object",
+				"properties": {
+					"currentPassword": { "type": "string", "example": "oldPassword123" },
+					"newPassword": { "type": "string", "example": "newPassword123" }
+				},
+				"required": ["currentPassword", "newPassword"]
+			},
+			"CreateInvoiceItemDto": {
+				"type": "object",
+				"properties": {
+					"description": {
+						"type": "string",
+						"example": "Web Development Service"
+					},
+					"quantity": { "type": "number", "example": 1 },
+					"unitPrice": { "type": "number", "example": 100000 }
+				},
+				"required": ["description", "quantity", "unitPrice"]
+			},
+			"CreateInvoiceDto": {
+				"type": "object",
+				"properties": {
+					"clientEmail": { "type": "string", "example": "client@example.com" },
+					"clientName": { "type": "string", "example": "PT Maju Jaya" },
+					"clientPhone": { "type": "string", "example": "+62812345678" },
+					"clientAddress": {
+						"type": "string",
+						"example": "Jakarta, Indonesia"
+					},
+					"items": {
+						"type": "array",
+						"items": { "$ref": "#/components/schemas/CreateInvoiceItemDto" }
+					},
+					"taxRate": { "type": "number", "example": 10 },
+					"discountAmount": { "type": "number", "example": 0 },
+					"dueDate": { "type": "string", "example": "2024-12-31" },
+					"notes": {
+						"type": "string",
+						"example": "Thank you for your business"
+					},
+					"leadId": { "type": "string", "example": "lead-123" }
+				},
+				"required": ["clientEmail", "clientName", "items"]
+			},
+			"UpdateInvoiceDto": {
+				"type": "object",
+				"properties": {
+					"clientEmail": { "type": "string", "example": "client@example.com" },
+					"clientName": { "type": "string", "example": "PT Maju Jaya" },
+					"clientPhone": { "type": "string", "example": "+62812345678" },
+					"clientAddress": {
+						"type": "string",
+						"example": "Jakarta, Indonesia"
+					},
+					"taxRate": { "type": "number", "example": 10 },
+					"discountAmount": { "type": "number", "example": 0 },
+					"status": {
+						"type": "string",
+						"enum": ["draft", "pending", "paid", "overdue", "cancelled"]
+					},
+					"dueDate": { "type": "string", "example": "2024-12-31" },
+					"notes": {
+						"type": "string",
+						"example": "Thank you for your business"
+					}
+				}
+			},
+			"UpdateLeadDto": {
+				"type": "object",
+				"properties": {
+					"message": {
+						"type": "string",
+						"example": "I am interested in your product"
+					},
+					"messageTranslated": {
+						"type": "string",
+						"example": "Saya tertarik dengan produk Anda"
+					},
+					"intent": {
+						"type": "string",
+						"enum": [
+							"high_interest",
+							"price_request",
+							"problem_match",
+							"enterprise_request",
+							"support",
+							"general"
+						]
+					},
+					"confidenceScore": { "type": "number", "example": 0.85 },
+					"status": {
+						"type": "string",
+						"enum": [
+							"new",
+							"contacted",
+							"qualified",
+							"converted",
+							"lost",
+							"spam"
+						]
+					},
+					"extractedData": { "type": "object" }
+				}
+			},
+			"UpdateLeadStatusDto": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "string",
+						"enum": [
+							"new",
+							"contacted",
+							"qualified",
+							"converted",
+							"lost",
+							"spam"
+						]
+					}
+				},
+				"required": ["status"]
+			},
+			"CreateInteractionDto": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": ["reply", "create_invoice", "add_note", "status_change"]
+					},
+					"content": {
+						"type": "string",
+						"example": "Thank you for your interest!"
+					},
+					"metadata": { "type": "object" }
+				},
+				"required": ["type"]
+			},
+			"ConvertToInvoiceDto": {
+				"type": "object",
+				"properties": {
+					"clientName": { "type": "string", "example": "PT Maju Jaya" },
+					"clientEmail": { "type": "string", "example": "client@example.com" },
+					"clientPhone": { "type": "string", "example": "+62812345678" },
+					"clientAddress": {
+						"type": "string",
+						"example": "Jakarta, Indonesia"
+					},
+					"dueDate": { "type": "string", "example": "2024-12-31" }
+				}
+			},
+			"UpdateSettingsDto": {
+				"type": "object",
+				"properties": {
+					"business": { "type": "object" },
+					"invoice": { "type": "object" },
+					"ai": { "type": "object" },
+					"notifications": { "type": "object" },
+					"banking": { "type": "object" }
+				}
+			},
+			"UpdateBusinessDto": {
+				"type": "object",
+				"properties": {
+					"name": { "type": "string", "example": "Chat Nota" },
+					"logo": {
+						"type": "string",
+						"example": "https://example.com/logo.png"
+					},
+					"address": { "type": "string", "example": "Jakarta, Indonesia" },
+					"phone": { "type": "string", "example": "+62812345678" },
+					"email": { "type": "string", "example": "hello@brightflow.id" },
+					"website": { "type": "string", "example": "https://brightflow.id" },
+					"taxId": { "type": "string", "example": "01234567890" }
+				}
+			},
+			"UpdateInvoiceSettingsDto": {
+				"type": "object",
+				"properties": {
+					"prefix": { "type": "string", "example": "INV" },
+					"nextNumber": { "type": "number", "example": 1001 },
+					"defaultDueDays": { "type": "number", "example": 30 },
+					"defaultTaxRate": { "type": "number", "example": 10 },
+					"defaultPaymentTerms": { "type": "string", "example": "Net 30" },
+					"notes": {
+						"type": "string",
+						"example": "Thank you for your business"
+					},
+					"footerText": {
+						"type": "string",
+						"example": "Payment due within 30 days"
+					}
+				}
+			},
+			"UpdateAiSettingsDto": {
+				"type": "object",
+				"properties": {
+					"confidenceThreshold": { "type": "number", "example": 0.7 },
+					"autoReply": { "type": "boolean", "example": true },
+					"autoCreateLead": { "type": "boolean", "example": true },
+					"sentimentAnalysis": { "type": "boolean", "example": true }
+				}
+			},
+			"UpdateNotificationsDto": {
+				"type": "object",
+				"properties": {
+					"newLead": { "type": "boolean", "example": true },
+					"invoicePaid": { "type": "boolean", "example": true },
+					"invoiceOverdue": { "type": "boolean", "example": true },
+					"weeklyReport": { "type": "boolean", "example": false }
+				}
+			},
+			"UpdateBankingDto": {
+				"type": "object",
+				"properties": {
+					"bankName": { "type": "string", "example": "Bank Central Asia" },
+					"accountNumber": { "type": "string", "example": "1234567890" },
+					"accountName": { "type": "string", "example": "PT Chat Nota" },
+					"swiftCode": { "type": "string", "example": "BCAIDJA" }
+				}
+			}
+		}
+	}
+}

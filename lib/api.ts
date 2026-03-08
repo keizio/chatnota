@@ -230,6 +230,10 @@ export const api = {
   },
 
   integrations: {
+    getFacebookAuthUrl: () => request<{ url: string }>('/integrations/facebook'),
+    facebookCallback: (code: string, state?: string) => request(`/integrations/facebook/callback?code=${code}${state ? `&state=${state}` : ''}`),
+    getInstagramAuthUrl: () => request<{ url: string }>('/integrations/instagram'),
+    instagramCallback: (code: string, state?: string) => request(`/integrations/instagram/callback?code=${code}${state ? `&state=${state}` : ''}`),
     getAll: () => request<Array<{ provider: string; connected: boolean; lastSync?: string }>>('/integrations'),
     getByProvider: (provider: string) => request<{ provider: string; connected: boolean; lastSync?: string; config?: object }>(`/integrations/${provider}`),
     connect: (provider: string, data?: object) => request(`/integrations/${provider}/connect`, { method: 'POST', body: JSON.stringify(data || {}) }),
