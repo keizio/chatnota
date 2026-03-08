@@ -4,6 +4,21 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { useEffect, useState } from 'react';
+import { api } from '@/lib/api';
+
+interface Plan {
+  id: string;
+  name: string;
+  price: number;
+  priceDisplay: string;
+  description: string;
+  features: string[];
+  cta: string;
+  popular: boolean;
+  isActive: boolean;
+  billingPeriod: string;
+}
 
 const features = [
   {
@@ -62,56 +77,65 @@ const features = [
   }
 ];
 
-const pricingPlans = [
+const defaultPlans: Plan[] = [
   {
+    id: 'starter',
     name: 'Starter',
-    price: '0',
+    price: 0,
     priceDisplay: 'Gratis',
     description: 'Sempurna untuk freelancer dan bisnis kecil',
-    features: [
-      ' hingga 10 klien',
-      '5 invoice per bulan',
-      'Analytics dasar',
-      'Dukungan email'
-    ],
+    features: [' hingga 10 klien', '5 invoice per bulan', 'Analytics dasar', 'Dukungan email'],
     cta: 'Mulai Sekarang',
-    popular: false
+    popular: false,
+    isActive: true,
+    billingPeriod: 'monthly'
   },
   {
+    id: 'professional',
     name: 'Professional',
-    price: '290000',
+    price: 290000,
     priceDisplay: 'Rp 290.000',
     description: 'Terbaik untuk bisnis yang berkembang',
-    features: [
-      'Klien tak terbatas',
-      'Invoice tak terbatas',
-      'Analytics lanjutan',
-      'Dukungan prioritas',
-      'Branding kustom',
-      'Akses API'
-    ],
+    features: ['Klien tak terbatas', 'Invoice tak terbatas', 'Analytics lanjutan', 'Dukungan prioritas', 'Branding kustom', 'Akses API'],
     cta: 'Mulai Gratis 14 Hari',
-    popular: true
+    popular: true,
+    isActive: true,
+    billingPeriod: 'monthly'
   },
   {
+    id: 'enterprise',
     name: 'Enterprise',
-    price: '990000',
+    price: 990000,
     priceDisplay: 'Rp 990.000',
     description: 'Untuk organisasi besar',
-    features: [
-      'Semua yang ada di Professional',
-      'Manajer akun khusus',
-      'Integrasi kustom',
-      'Jaminan SLA',
-      'Keamanan lanjutan',
-      'Opsi on-premise'
-    ],
+    features: ['Semua yang ada di Professional', 'Manajer akun khusus', 'Integrasi kustom', 'Jaminan SLA', 'Keamanan lanjutan', 'Opsi on-premise'],
     cta: 'Hubungi Sales',
-    popular: false
+    popular: false,
+    isActive: true,
+    billingPeriod: 'monthly'
   }
 ];
 
 export default function LandingPage() {
+  const [plans, setPlans] = useState<Plan[]>(defaultPlans);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPlans = async () => {
+      try {
+        const data = await api.billing.getPlans();
+        if (data && data.length > 0) {
+          setPlans(data);
+        }
+      } catch (error) {
+        console.error('Failed to fetch plans:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlans();
+  }, []);
   return (
 		<div className="min-h-screen bg-white">
 			<Navigation />
@@ -296,7 +320,12 @@ export default function LandingPage() {
 					</div>
 
 					<div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-						{pricingPlans.map((plan, index) => (
+						{loading ? (
+							<div className="col-span-3 text-center py-12">
+								<div className="animate-spin w-8 h-8 border-4 border-[#00E6B8] border-t-transparent rounded-full mx-auto"></div>
+							</div>
+						) : (
+							plans.map((plan: Plan, index: number) => (
 							<div
 								key={index}
 								className={`relative p-8 rounded-2xl border ${
@@ -370,7 +399,7 @@ export default function LandingPage() {
 									</Button>
 								</Link>
 							</div>
-						))}
+						)))}
 					</div>
 				</div>
 			</section>
