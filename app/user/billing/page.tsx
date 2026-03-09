@@ -233,6 +233,11 @@ export default function BillingPage() {
       setShowUpgradeModal(false);
       return;
     }
+    if (paymentMethods.length === 0) {
+      setShowUpgradeModal(false);
+      setShowAddPaymentMethod(true);
+      return;
+    }
     setShowPaymentPicker(true);
   };
 

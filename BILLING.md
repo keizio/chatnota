@@ -1,84 +1,23 @@
-# Billing Module Documentation
+# Billing Client API Documentation
 
-The Billing module manages subscription plans, payment methods, and subscription lifecycle for users. It integrates with external payment providers (Xendit, Midtrans) through the Payment Client API.
+Base URL: `https://api.yourdomain.com/v1`
 
----
+All endpoints require authentication via JWT Bearer token.
 
-## Overview
+## Headers
 
-The billing module provides:
-
-- Subscription plan management
-- User subscription lifecycle (create, update, cancel, pause, resume)
-- Payment method management
-- Integration with Xendit and Midtrans payment providers
-- Webhook handling for payment events
-
----
-
-## Endpoints
-
-All endpoints except `/billing/plans` require JWT authentication.
-
-### Plans
-
-| Method | Endpoint         | Description                      |
-| ------ | ---------------- | -------------------------------- |
-| GET    | `/billing/plans` | Get available subscription plans |
-
-### Subscription
-
-| Method | Endpoint                           | Description                     |
-| ------ | ---------------------------------- | ------------------------------- |
-| GET    | `/billing/subscription`            | Get current user's subscription |
-| POST   | `/billing/subscription`            | Create or change subscription   |
-| POST   | `/billing/subscription/cancel`     | Cancel subscription             |
-| POST   | `/billing/subscription/reactivate` | Reactivate subscription         |
-
-### Payment Subscription (Xendit/Midtrans)
-
-| Method | Endpoint                               | Description                              |
-| ------ | -------------------------------------- | ---------------------------------------- |
-| POST   | `/billing/subscription/payment`        | Create subscription via payment provider |
-| POST   | `/billing/subscription/payment/cancel` | Cancel payment subscription              |
-| POST   | `/billing/subscription/payment/pause`  | Pause payment subscription               |
-| POST   | `/billing/subscription/payment/resume` | Resume payment subscription              |
-| POST   | `/billing/subscription/payment-link`   | Create payment link for subscription     |
-
-### Payment Methods
-
-| Method | Endpoint                               | Description                      |
-| ------ | -------------------------------------- | -------------------------------- |
-| GET    | `/billing/payment-methods`             | Get user's payment methods       |
-| POST   | `/billing/payment-methods`             | Add payment method               |
-| DELETE | `/billing/payment-methods/:id`         | Remove payment method            |
-| PATCH  | `/billing/payment-methods/:id/default` | Set default payment method       |
-| POST   | `/billing/payment-methods/save`        | Save payment method via provider |
-
-### History
-
-| Method | Endpoint           | Description              |
-| ------ | ------------------ | ------------------------ |
-| GET    | `/billing/history` | Get subscription history |
+| Header        | Required | Description        |
+| ------------- | -------- | ------------------ |
+| Authorization | Yes      | Bearer JWT token   |
+| Content-Type  | Yes      | `application/json` |
 
 ---
 
 ## Subscription Plans
 
-The system includes four default subscription plans:
+### Get Available Plans
 
-| Plan       | Price            | Features                                                                                                                             |
-| ---------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Free       | Rp 0             | Up to 50 leads/month, Basic AI detection, 1 invoice/month, Email support                                                             |
-| Starter    | Rp 149,000/month | Up to 500 leads/month, Advanced AI detection, Unlimited invoices, Priority support, Basic analytics                                  |
-| Pro        | Rp 299,000/month | Unlimited leads, Advanced AI detection, Unlimited invoices, Priority support, Advanced analytics, Custom branding, API access        |
-| Enterprise | Rp 799,000/month | Everything in Pro, Dedicated support, Custom integrations, SLA guarantee, Advanced security, Team collaboration, White-label options |
-
----
-
-## Request/Response Examples
-
-### Get Plans
+Retrieve all available subscription plans.
 
 ```http
 GET /billing/plans
@@ -99,21 +38,70 @@ GET /billing/plans
         "Unlimited leads",
         "Advanced AI lead detection",
         "Unlimited invoices",
-        ...
+        "Priority support",
+        "Advanced analytics",
+        "Custom branding",
+        "API access"
       ],
       "cta": "Start Free Trial",
       "popular": true,
+      "isActive": true,
       "billingPeriod": "monthly",
-      "isActive": true
+      "billingInterval": 1,
+      "createdAt": "2026-03-08T12:00:00.000Z",
+      "updatedAt": "2026-03-08T12:00:00.000Z"
     }
   ]
 }
 ```
 
-### Create Subscription via Payment Link
+---
+
+## Subscriptions
+
+### Get Current Subscription
+
+Get the authenticated user's current subscription.
 
 ```http
-POST /billing/subscription/payment-link
+GET /billing/subscription
+```
+
+**Response:**
+
+```json
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "planId": "uuid",
+  "plan": {
+    "id": "uuid",
+    "name": "Pro",
+    "price": 299000,
+    "priceDisplay": "Rp 299.000/month"
+  },
+  "status": "active",
+  "startDate": "2026-01-01T00:00:00.000Z",
+  "endDate": "2027-01-01T00:00:00.000Z",
+  "nextBillingDate": "2026-04-01T00:00:00.000Z",
+  "amount": 299000,
+  "externalSubscriptionId": "sub-xxx",
+  "provider": "XENDIT",
+  "paymentMethod": "CARD",
+  "billingCycle": "MONTHLY",
+  "intervalCount": 1,
+  "cancelAtPeriodEnd": false,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-03-08T12:00:00.000Z"
+}
+```
+
+### Create Subscription
+
+Create a new subscription via Xendit or Midtrans.
+
+```http
+POST /billing/subscription/payment
 ```
 
 **Request Body:**
@@ -122,16 +110,46 @@ POST /billing/subscription/payment-link
 {
   "planId": "uuid",
   "provider": "XENDIT",
+  "xenditPaymentMethod": "CARD",
   "customerEmail": "customer@example.com",
-  "customerName": "John Doe",
-  "description": "Subscription to Pro plan",
-  "successRedirectUrl": "https://yoursite.com/payment/success",
-  "failureRedirectUrl": "https://yoursite.com/payment/failed",
-  "xenditOptions": {
-    "invoiceDuration": 86400
-  }
+  "customerPhone": "+62812345678",
+  "successUrl": "https://yoursite.com/payment/success",
+  "cancelUrl": "https://yoursite.com/payment/cancel"
 }
 ```
+
+**Parameters:**
+
+| Field                   | Type   | Required | Description                            |
+| ----------------------- | ------ | -------- | -------------------------------------- |
+| `planId`                | string | Yes      | Subscription plan ID                   |
+| `provider`              | string | Yes      | `XENDIT` or `MIDTRANS`                 |
+| `xenditPaymentMethod`   | string | No       | Xendit payment method (for XENDIT)     |
+| `midtransPaymentMethod` | string | No       | Midtrans payment method (for MIDTRANS) |
+| `midtransBankCode`      | string | No       | Bank code for bank transfer            |
+| `customerEmail`         | string | No       | Customer email                         |
+| `customerPhone`         | string | No       | Customer phone number                  |
+| `successUrl`            | string | No       | URL after successful payment           |
+| `cancelUrl`             | string | No       | URL after cancelled payment            |
+
+**Xendit Payment Methods:**
+
+| Method                                                              | Type          |
+| ------------------------------------------------------------------- | ------------- |
+| `BCA`, `BRI`, `BNI`, `MANDIRI`, `PERMATA`, `CIMB`, `DANAMON`, `BSI` | Bank Transfer |
+| `OVO`, `DANA`, `LINKAJA`, `SHOPEEPAY`, `GRABPAY`, `PAYMAYA`         | E-Wallet      |
+| `CARD`                                                              | Credit Card   |
+| `QRIS`                                                              | QR Code       |
+
+**Midtrans Payment Methods:**
+
+| Method                               | Bank Code                                                           |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| `bank_transfer`                      | `bca`, `bni`, `bri`, `mandiri`, `permata`, `cimb`, `danamon`, `bsi` |
+| `gopay`, `shopeepay`, `qris`, `dana` | E-Wallet/QR                                                         |
+| `credit_card`                        | Credit Card                                                         |
+| `indomaret`, `alfamart`              | OTC                                                                 |
+| `akulaku`, `kredivo`                 | Cardless                                                            |
 
 **Response:**
 
@@ -146,19 +164,271 @@ POST /billing/subscription/payment-link
     "endDate": "2027-03-08T12:00:00.000Z",
     "nextBillingDate": "2026-04-08T12:00:00.000Z",
     "amount": 299000,
-    ...
+    "externalSubscriptionId": "sub-xxx",
+    "provider": "XENDIT",
+    "paymentMethod": "CARD",
+    "billingCycle": "MONTHLY",
+    "intervalCount": 1,
+    "createdAt": "2026-03-08T12:00:00.000Z",
+    "updatedAt": "2026-03-08T12:00:00.000Z"
   },
-  "checkoutUrl": "https://checkout.xendit.co/web/..."
+  "checkoutUrl": "https://checkout.xendit.co/web/xxx"
 }
 ```
 
-### Save Payment Method (Xendit)
+### Cancel Subscription
+
+Cancel the current subscription.
+
+```http
+POST /billing/subscription/payment/cancel
+```
+
+**Response:**
+
+```json
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "planId": "uuid",
+  "status": "cancelled",
+  "startDate": "2026-01-01T00:00:00.000Z",
+  "endDate": "2027-01-01T00:00:00.000Z",
+  "amount": 299000,
+  "provider": "XENDIT",
+  "paymentMethod": "CARD",
+  "canceledAt": "2026-03-08T12:00:00.000Z",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-03-08T12:00:00.000Z"
+}
+```
+
+### Pause Subscription
+
+Pause the current subscription (Xendit/Midtrans).
+
+```http
+POST /billing/subscription/payment/pause
+```
+
+**Response:**
+
+```json
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "planId": "uuid",
+  "status": "paused",
+  "startDate": "2026-01-01T00:00:00.000Z",
+  "amount": 299000,
+  "provider": "XENDIT",
+  "paymentMethod": "CARD",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-03-08T12:00:00.000Z"
+}
+```
+
+### Resume Subscription
+
+Resume a paused subscription.
+
+```http
+POST /billing/subscription/payment/resume
+```
+
+**Response:**
+
+```json
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "planId": "uuid",
+  "status": "active",
+  "startDate": "2026-01-01T00:00:00.000Z",
+  "amount": 299000,
+  "provider": "XENDIT",
+  "paymentMethod": "CARD",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-03-08T12:00:00.000Z"
+}
+```
+
+### Create Payment Link
+
+Create a payment link for subscription checkout.
+
+```http
+POST /billing/subscription/payment-link
+```
+
+**Request Body:**
+
+```json
+{
+  "planId": "uuid",
+  "provider": "XENDIT",
+  "customerEmail": "customer@example.com",
+  "customerPhone": "+62812345678",
+  "customerName": "John Doe",
+  "description": "Subscription to Pro plan",
+  "successRedirectUrl": "https://yoursite.com/payment/success",
+  "failureRedirectUrl": "https://yoursite.com/payment/failed",
+  "xenditOptions": {
+    "invoiceDuration": 86400
+  },
+  "midtransOptions": {
+    "enabledPayments": ["credit_card", "gopay"],
+    "expiry": {
+      "duration": 60,
+      "unit": "minutes"
+    }
+  }
+}
+```
+
+**Parameters:**
+
+| Field                | Type   | Required | Description                  |
+| -------------------- | ------ | -------- | ---------------------------- |
+| `planId`             | string | Yes      | Subscription plan ID         |
+| `provider`           | string | Yes      | `XENDIT` or `MIDTRANS`       |
+| `customerEmail`      | string | No       | Customer email               |
+| `customerPhone`      | string | No       | Customer phone number        |
+| `customerName`       | string | No       | Customer name                |
+| `description`        | string | No       | Payment description          |
+| `successRedirectUrl` | string | No       | URL after successful payment |
+| `failureRedirectUrl` | string | No       | URL after failed payment     |
+| `xenditOptions`      | object | No       | Xendit-specific options      |
+| `midtransOptions`    | object | No       | Midtrans-specific options    |
+
+**Xendit Options (`xenditOptions`):**
+
+| Field                | Type   | Description                        |
+| -------------------- | ------ | ---------------------------------- |
+| `invoiceDuration`    | number | Invoice expiry in seconds (min 60) |
+| `successRedirectUrl` | string | Override success redirect URL      |
+| `failureRedirectUrl` | string | Override failure redirect URL      |
+
+**Midtrans Options (`midtransOptions`):**
+
+| Field              | Type   | Description                             |
+| ------------------ | ------ | --------------------------------------- |
+| `enabledPayments`  | array  | Payment methods to show                 |
+| `finishUrl`        | string | URL after payment completion            |
+| `unfinishUrl`      | string | URL if payment not completed            |
+| `errorUrl`         | string | URL on payment error                    |
+| `expiry.duration`  | number | Expiry duration                         |
+| `expiry.unit`      | string | Expiry unit: `minutes`, `hours`, `days` |
+| `expiry.startTime` | string | Start time for expiry (ISO8601)         |
+
+**Response:**
+
+```json
+{
+  "subscription": {
+    "id": "uuid",
+    "userId": "uuid",
+    "planId": "uuid",
+    "status": "pending",
+    "startDate": "2026-03-08T12:00:00.000Z",
+    "amount": 299000,
+    "provider": "XENDIT",
+    "createdAt": "2026-03-08T12:00:00.000Z",
+    "updatedAt": "2026-03-08T12:00:00.000Z"
+  },
+  "checkoutUrl": "https://checkout.xendit.co/web/xxx"
+}
+```
+
+---
+
+## Payment Methods
+
+### Get Payment Methods
+
+Get all saved payment methods for the authenticated user.
+
+```http
+GET /billing/payment-methods
+```
+
+**Response:**
+
+```json
+{
+  "data": [
+    {
+      "id": "uuid",
+      "userId": "uuid",
+      "type": "card",
+      "provider": "XENDIT",
+      "last4": "1005",
+      "brand": "Visa",
+      "expiryMonth": 9,
+      "expiryYear": 2028,
+      "isDefault": true,
+      "isActive": true,
+      "createdAt": "2026-03-08T12:00:00.000Z",
+      "updatedAt": "2026-03-08T12:00:00.000Z"
+    }
+  ]
+}
+```
+
+### Add Payment Method
+
+Add a payment method manually.
+
+```http
+POST /billing/payment-methods
+```
+
+**Request Body:**
+
+```json
+{
+  "tokenId": "tok_xxx",
+  "last4": "1005",
+  "cardBrand": "Visa",
+  "setAsDefault": true
+}
+```
+
+**Parameters:**
+
+| Field          | Type    | Required | Description                   |
+| -------------- | ------- | -------- | ----------------------------- |
+| `tokenId`      | string  | Yes      | Payment token from provider   |
+| `last4`        | string  | No       | Last 4 digits of card         |
+| `cardBrand`    | string  | No       | Card brand (Visa, Mastercard) |
+| `setAsDefault` | boolean | No       | Set as default payment method |
+
+**Response:**
+
+```json
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "type": "card",
+  "provider": "payment_app",
+  "last4": "1005",
+  "brand": "Visa",
+  "isDefault": true,
+  "isActive": true,
+  "createdAt": "2026-03-08T12:00:00.000Z",
+  "updatedAt": "2026-03-08T12:00:00.000Z"
+}
+```
+
+### Save Payment Method
+
+Save a payment method via Xendit or Midtrans for future subscriptions.
 
 ```http
 POST /billing/payment-methods/save
 ```
 
-**Request Body:**
+#### Xendit - Save Card
 
 ```json
 {
@@ -184,154 +454,257 @@ POST /billing/payment-methods/save
     "mobileNumber": "+621234567890"
   },
   "country": "ID",
-  "currency": "IDR"
+  "currency": "IDR",
+  "setAsDefault": true
 }
 ```
 
-**Response:**
+#### Xendit Parameters
 
-```json
-{
-  "paymentTokenId": "pt-56ef1da0-6c92-490a-9ea8-803eaf404ce1",
-  "status": "SUCCESS",
-  "message": "Payment method saved successfully"
-}
-```
+| Field                     | Type    | Required | Description                 |
+| ------------------------- | ------- | -------- | --------------------------- |
+| `provider`                | string  | Yes      | `XENDIT`                    |
+| `xenditChannelCode`       | string  | Yes      | Payment channel code        |
+| `xenditChannelProperties` | object  | No       | Channel-specific properties |
+| `customer`                | object  | No       | Customer information        |
+| `country`                 | string  | No       | Country code (default: ID)  |
+| `currency`                | string  | No       | Currency (default: IDR)     |
+| `setAsDefault`            | boolean | No       | Set as default              |
 
-### Save Payment Method (Midtrans)
+**Xendit Channel Codes:**
 
-```http
-POST /billing/payment-methods/save
-```
+| Code        | Type               |
+| ----------- | ------------------ |
+| `CARDS`     | Credit/Debit Card  |
+| `OVO`       | OVO E-Wallet       |
+| `DANA`      | DANA E-Wallet      |
+| `LINKAJA`   | LinkAja E-Wallet   |
+| `SHOPEEPAY` | ShopeePay E-Wallet |
+| `GRABPAY`   | GrabPay E-Wallet   |
+| `PAYMAYA`   | PayMaya E-Wallet   |
 
-**Request Body:**
+**Xendit Card Details:**
+
+| Field                 | Type   | Required | Description             |
+| --------------------- | ------ | -------- | ----------------------- |
+| `cardNumber`          | string | Yes      | Card number (16 digits) |
+| `expiryMonth`         | string | Yes      | Expiry month (MM)       |
+| `expiryYear`          | string | Yes      | Expiry year (YYYY)      |
+| `cvn`                 | string | Yes      | CVV/CVC                 |
+| `cardholderFirstName` | string | No       | Cardholder first name   |
+| `cardholderLastName`  | string | No       | Cardholder last name    |
+| `cardholderEmail`     | string | No       | Cardholder email        |
+
+#### Midtrans - Save Card
 
 ```json
 {
   "provider": "MIDTRANS",
   "cardNumber": "5200000000001005",
   "cardExpMonth": "09",
-  "cardExpYear": "2028"
+  "cardExpYear": "2028",
+  "setAsDefault": true
 }
+```
+
+#### Midtrans Parameters
+
+| Field          | Type    | Required | Description             |
+| -------------- | ------- | -------- | ----------------------- |
+| `provider`     | string  | Yes      | `MIDTRANS`              |
+| `cardNumber`   | string  | Yes      | Card number (16 digits) |
+| `cardExpMonth` | string  | Yes      | Expiry month (MM)       |
+| `cardExpYear`  | string  | Yes      | Expiry year (YYYY)      |
+| `setAsDefault` | boolean | No       | Set as default          |
+
+**Response:**
+
+```json
+{
+  "paymentTokenId": "pt-56ef1da0-6c92-490a-9ea8-803eaf404ce1",
+  "pm_id": "pm-1234567890",
+  "status": "SUCCESS",
+  "message": "Payment method saved successfully"
+}
+```
+
+### Remove Payment Method
+
+Remove a payment method.
+
+```http
+DELETE /billing/payment-methods/:id
+```
+
+**Parameters:**
+
+| Parameter | Type   | Description       |
+| --------- | ------ | ----------------- |
+| `id`      | string | Payment method ID |
+
+**Response:**
+
+```json
+{
+  "message": "Payment method removed successfully"
+}
+```
+
+### Set Default Payment Method
+
+Set a payment method as the default.
+
+```http
+PATCH /billing/payment-methods/:id/default
+```
+
+**Parameters:**
+
+| Parameter | Type   | Description       |
+| --------- | ------ | ----------------- |
+| `id`      | string | Payment method ID |
+
+**Response:**
+
+```json
+{
+  "id": "uuid",
+  "userId": "uuid",
+  "type": "card",
+  "provider": "XENDIT",
+  "last4": "1005",
+  "brand": "Visa",
+  "isDefault": true,
+  "isActive": true,
+  "createdAt": "2026-03-08T12:00:00.000Z",
+  "updatedAt": "2026-03-08T12:00:00.000Z"
+}
+```
+
+---
+
+## Subscription History
+
+### Get Subscription History
+
+Get the subscription history for the authenticated user.
+
+```http
+GET /billing/history
 ```
 
 **Response:**
 
 ```json
 {
-  "savedTokenId": "4811117d16c884-2cc7-4624-b0a8-10273b7f6cc8",
-  "status": "SUCCESS",
-  "message": "Payment method saved successfully"
+  "data": [
+    {
+      "id": "uuid",
+      "userId": "uuid",
+      "plan": "Pro",
+      "status": "active",
+      "startDate": "2026-01-01T00:00:00.000Z",
+      "endDate": "2027-01-01T00:00:00.000Z",
+      "amount": 299000,
+      "externalSubscriptionId": "sub-xxx",
+      "provider": "XENDIT",
+      "paymentMethod": "CARD",
+      "eventType": "payment_subscription_created",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ]
 }
 ```
 
 ---
 
-## Payment Provider Options
+## Webhooks
 
-### Xendit Options
+Receive subscription status updates from the payment client.
 
-| Field                | Type   | Description                        |
-| -------------------- | ------ | ---------------------------------- |
-| `invoiceDuration`    | number | Invoice expiry in seconds (min 60) |
-| `successRedirectUrl` | string | Override success redirect URL      |
-| `failureRedirectUrl` | string | Override failure redirect URL      |
+### Webhook Endpoint
 
-### Midtrans Options
+```http
+POST /billing/webhook
+```
 
-| Field              | Type     | Description                             |
-| ------------------ | -------- | --------------------------------------- |
-| `enabledPayments`  | string[] | Payment methods to show                 |
-| `finishUrl`        | string   | URL after payment completion            |
-| `unfinishUrl`      | string   | URL if payment not completed            |
-| `errorUrl`         | string   | URL on payment error                    |
-| `expiry.duration`  | number   | Expiry duration                         |
-| `expiry.unit`      | string   | Expiry unit: `minutes`, `hours`, `days` |
-| `expiry.startTime` | string   | Start time for expiry (ISO8601)         |
+**Webhook Headers:**
 
-### Xendit Payment Methods
+| Header              | Description                        |
+| ------------------- | ---------------------------------- |
+| X-Webhook-Signature | Webhook signature for verification |
 
-| Method                                                              | Type          |
-| ------------------------------------------------------------------- | ------------- |
-| `BCA`, `BRI`, `BNI`, `MANDIRI`, `PERMATA`, `CIMB`, `DANAMON`, `BSI` | Bank Transfer |
-| `OVO`, `DANA`, `LINKAJA`, `SHOPEEPAY`, `GRABPAY`, `PAYMAYA`         | E-Wallet      |
-| `CARD`                                                              | Credit Card   |
-| `QRIS`                                                              | QR Code       |
-
-### Midtrans Payment Methods
-
-| Method                               | Type          |
-| ------------------------------------ | ------------- |
-| `bank_transfer` (with bank code)     | Bank Transfer |
-| `gopay`, `shopeepay`, `qris`, `dana` | E-Wallet/QR   |
-| `credit_card`                        | Credit Card   |
-| `indomaret`, `alfamart`              | OTC           |
-| `akulaku`, `kredivo`                 | Cardless      |
-
----
-
-## Webhook Handling
-
-The billing module processes webhooks from payment providers to update subscription status.
-
-### Webhook Payload
+**Subscription Webhook Payload:**
 
 ```json
 {
   "subscriptionId": "uuid",
   "applicationSubscriptionId": "uuid",
-  "externalSubscriptionId": "sub-...",
-  "amount": 100000,
+  "externalSubscriptionId": "sub-xxx",
+  "amount": 299000,
   "currency": "IDR",
   "status": "ACTIVE",
   "provider": "XENDIT",
-  "paymentMethod": "BCA",
+  "paymentMethod": "CARD",
   "customerEmail": "customer@example.com",
   "description": "Monthly subscription",
   "billingCycle": "MONTHLY",
-  "nextBillingDate": "2026-05-01T00:00:00.000Z",
+  "nextBillingDate": "2026-04-01T00:00:00.000Z",
   "metadata": {}
 }
 ```
 
-### Status Mapping
+---
 
-| Provider Status | Subscription Status |
-| --------------- | ------------------- |
-| `ACTIVE`        | `active`            |
-| `PAUSED`        | `cancelled`         |
-| `CANCELLED`     | `cancelled`         |
-| `EXPIRED`       | `cancelled`         |
-| `FAILED`        | `past_due`          |
+## Status Codes
+
+### Subscription Status
+
+| Status      | Description            |
+| ----------- | ---------------------- |
+| `active`    | Subscription active    |
+| `trialing`  | In trial period        |
+| `paused`    | Subscription paused    |
+| `cancelled` | Subscription cancelled |
+| `expired`   | Subscription expired   |
+| `past_due`  | Payment overdue        |
+| `failed`    | Payment failed         |
+
+### Payment Method Type
+
+| Type            | Description       |
+| --------------- | ----------------- |
+| `card`          | Credit/Debit Card |
+| `bank_transfer` | Bank Transfer     |
+| `e_wallet`      | E-Wallet          |
+
+### Billing Cycle
+
+| Cycle     | Description     |
+| --------- | --------------- |
+| `DAILY`   | Daily billing   |
+| `WEEKLY`  | Weekly billing  |
+| `MONTHLY` | Monthly billing |
+| `YEARLY`  | Yearly billing  |
 
 ---
 
-## Environment Configuration
-
-```env
-# Payment App Configuration
-PAYMENT_APP_URL=https://api.yourdomain.com/v1
-PAYMENT_APP_KEY=your-api-key
-```
-
----
-
-## Error Responses
+## Error Response
 
 ```json
 {
-  "status": "error",
+  "statusCode": 400,
   "message": "Error message",
-  "code": "ERROR_CODE"
+  "error": "Bad Request"
 }
 ```
 
 **Common Error Codes:**
 
-| Code                         | Description                 |
-| ---------------------------- | --------------------------- |
-| `PLAN_NOT_FOUND`             | Subscription plan not found |
-| `SUBSCRIPTION_NOT_FOUND`     | Subscription not found      |
-| `PAYMENT_METHOD_NOT_FOUND`   | Payment method not found    |
-| `PAYMENT_APP_NOT_CONFIGURED` | Payment app not configured  |
-| `PAYMENT_FAILED`             | Payment processing failed   |
+| Code                     | Description                 |
+| ------------------------ | --------------------------- |
+| `PLAN_NOT_FOUND`         | Subscription plan not found |
+| `SUBSCRIPTION_NOT_FOUND` | Subscription not found      |
+| `PAYMENT_FAILED`         | Payment processing failed   |
+| `INVALID_PAYMENT_METHOD` | Invalid payment method      |
+| `PROVIDER_ERROR`         | Payment provider error      |
