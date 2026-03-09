@@ -171,13 +171,43 @@ export default function BillingPage() {
   const handleAddPaymentMethod = async () => {
     setIsLoadingAction(true);
     try {
-      await api.billing.savePaymentMethod({
+      const cardNumber = newCardNumber.replace(/\s/g, '');
+      const nameParts = newCardName.trim().split(' ');
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ') || '';
+
+      const paymentData: AddPaymentMethodData = {
         provider: activeProvider,
-        cardNumber: newCardNumber.replace(/\s/g, ''),
-        cardExpMonth: newCardExpMonth,
-        cardExpYear: newCardExpYear,
         setAsDefault,
-      });
+      };
+
+      if (activeProvider === 'XENDIT') {
+        paymentData.xenditChannelCode = 'CREDIT_CARD';
+        paymentData.xenditChannelProperties = {
+          cardDetails: {
+            cardNumber,
+            expiryMonth: newCardExpMonth,
+            expiryYear: newCardExpYear,
+            cvn: newCardCvv,
+            cardholderFirstName: firstName,
+            cardholderLastName: lastName,
+            cardholderEmail: '',
+          },
+        };
+        paymentData.customer = {
+          type: 'INDIVIDUAL',
+          givenNames: firstName,
+          surname: lastName,
+        };
+        paymentData.country = 'ID';
+        paymentData.currency = 'IDR';
+      } else if (activeProvider === 'MIDTRANS') {
+        paymentData.cardNumber = cardNumber;
+        paymentData.cardExpMonth = newCardExpMonth;
+        paymentData.cardExpYear = newCardExpYear;
+      }
+
+      await api.billing.savePaymentMethod(paymentData);
       setShowAddPaymentMethod(false);
       setNewCardNumber('');
       setNewCardExpMonth('');
