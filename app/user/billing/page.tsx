@@ -184,7 +184,7 @@ export default function BillingPage() {
       };
 
       if (activeProvider === 'XENDIT') {
-        paymentData.xenditChannelCode = 'CREDIT_CARD';
+        paymentData.xenditChannelCode = 'CARD'
         paymentData.xenditChannelProperties = {
           cardDetails: {
             cardNumber,
