@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/auth-card';
 import Logo from '@/components/icons/Logo'
 import { useAuth } from '@/hooks/useAuth';
+import { api, ApiError } from '@/lib/api';
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -30,10 +32,20 @@ export default function ForgotPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setTimeout(() => {
+    setError('');
+
+    try {
+      await api.auth.forgotPassword(email);
       setIsSubmitted(true);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message || 'Failed to send reset link. Please try again.');
+      } else {
+        setError('An unexpected error occurred');
+      }
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -138,6 +150,12 @@ export default function ForgotPasswordPage() {
 							</div>
 
 							<AuthForm onSubmit={handleSubmit}>
+								{error && (
+									<div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+										{error}
+									</div>
+								)}
+
 								<div>
 									<label className="block text-sm font-semibold text-[#0f0f0f] mb-2">
 										Email
