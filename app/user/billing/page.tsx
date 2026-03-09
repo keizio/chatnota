@@ -5,10 +5,7 @@ import { CheckCircle, XCircle, CreditCard, Clock, AlertCircle, Loader2 } from 'l
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 import { api } from '@/lib/api';
-import {
-  PaymentMethodPicker,
-  PaymentProvider,
-} from '@/components/payment-method-picker';
+
 
 interface Plan {
   id: string;
@@ -106,11 +103,8 @@ export default function BillingPage() {
   const [error, setError] = useState<string | null>(null);
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [showPaymentPicker, setShowPaymentPicker] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
-  const [selectedProvider, setSelectedProvider] = useState<PaymentProvider>('XENDIT');
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>('');
-  const [selectedBankCode, setSelectedBankCode] = useState<string>('');
+  const [selectedProvider, setSelectedProvider] = useState<'XENDIT' | 'MIDTRANS'>('XENDIT');
   const [showAddPaymentMethod, setShowAddPaymentMethod] = useState(false);
   const [newCardNumber, setNewCardNumber] = useState('');
   const [newCardExpMonth, setNewCardExpMonth] = useState('');
@@ -238,28 +232,18 @@ export default function BillingPage() {
       setShowAddPaymentMethod(true);
       return;
     }
-    setShowPaymentPicker(true);
+    await handlePaymentConfirm();
   };
 
-  const handlePaymentConfirm = async (provider: PaymentProvider, method: string, bankCode?: string) => {
+  const handlePaymentConfirm = async () => {
     if (!selectedPlan) return;
     setIsLoadingAction(true);
     try {
-      let result;
-      if (provider === 'XENDIT') {
-        result = await api.billing.createPaymentSubscription({
-          planId: selectedPlan.id,
-          provider: 'XENDIT',
-          xenditPaymentMethod: method,
-        });
-      } else {
-        result = await api.billing.createPaymentSubscription({
-          planId: selectedPlan.id,
-          provider: 'MIDTRANS',
-          midtransPaymentMethod: method,
-          midtransBankCode: bankCode,
-        });
-      }
+      const result = await api.billing.createPaymentSubscription({
+        planId: selectedPlan.id,
+        provider: 'XENDIT',
+        xenditPaymentMethod: 'CARD',
+      });
       if (result.checkoutUrl) {
         window.location.href = result.checkoutUrl;
       } else {
@@ -270,7 +254,6 @@ export default function BillingPage() {
       setError('Failed to upgrade plan');
     } finally {
       setIsLoadingAction(false);
-      setShowPaymentPicker(false);
       setShowUpgradeModal(false);
     }
   };
@@ -793,24 +776,12 @@ export default function BillingPage() {
 								disabled={isLoadingAction}
 							>
 								{selectedPlan && selectedPlan.price > 0
-									? 'Pilih Pembayaran'
+									? 'Upgrade'
 									: 'Konfirmasi'}
 							</Button>
 						</div>
 					</div>
 				</div>
-			)}
-
-			{/* Payment Method Picker */}
-			{showPaymentPicker && selectedPlan && (
-				<PaymentMethodPicker
-					open={showPaymentPicker}
-					onOpenChange={setShowPaymentPicker}
-					onConfirm={handlePaymentConfirm}
-					isLoading={isLoadingAction}
-					selectedPlanName={selectedPlan.name}
-					selectedPlanPrice={selectedPlan.priceDisplay}
-				/>
 			)}
 
 			{/* Add Payment Method Modal */}
@@ -827,7 +798,7 @@ export default function BillingPage() {
 									Penyedia Pembayaran
 								</label>
 								<div className="grid grid-cols-2 gap-3">
-									{(['XENDIT', 'MIDTRANS'] as PaymentProvider[]).map((p) => (
+									{(['XENDIT', 'MIDTRANS'] as const).map((p) => (
 										<button
 											key={p}
 											onClick={() => setSelectedProvider(p)}
