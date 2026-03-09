@@ -65,33 +65,32 @@ interface PaymentMethod {
 }
 
 interface AddPaymentMethodData {
-  provider: 'XENDIT' | 'MIDTRANS';
-  xenditChannelCode?: string;
-  xenditChannelProperties?: {
-    cardDetails?: {
-      cardNumber: string;
-      expiryMonth: string;
-      expiryYear: string;
-      cvn: string;
-      cardholderFirstName: string;
-      cardholderLastName: string;
-      cardholderEmail: string;
-    };
-  };
-  customer?: {
-    referenceId?: string;
-    type?: 'INDIVIDUAL' | 'BUSINESS';
-    givenNames?: string;
-    surname?: string;
-    email?: string;
-    mobileNumber?: string;
-  };
-  country?: string;
-  currency?: string;
-  cardNumber?: string;
-  cardExpMonth?: string;
-  cardExpYear?: string;
-  setAsDefault?: boolean;
+	provider: 'XENDIT' | 'MIDTRANS'
+	xenditChannelProperties?: {
+		cardDetails?: {
+			cardNumber: string
+			expiryMonth: string
+			expiryYear: string
+			cvn: string
+			cardholderFirstName: string
+			cardholderLastName: string
+			cardholderEmail: string
+		}
+	}
+	customer?: {
+		referenceId?: string
+		type?: 'INDIVIDUAL' | 'BUSINESS'
+		givenNames?: string
+		surname?: string
+		email?: string
+		mobileNumber?: string
+	}
+	country?: string
+	currency?: string
+	cardNumber?: string
+	cardExpMonth?: string
+	cardExpYear?: string
+	setAsDefault?: boolean
 }
 
 export default function BillingPage() {
@@ -184,30 +183,29 @@ export default function BillingPage() {
       };
 
       if (activeProvider === 'XENDIT') {
-        paymentData.xenditChannelCode = 'CARD'
-        paymentData.xenditChannelProperties = {
-          cardDetails: {
-            cardNumber,
-            expiryMonth: newCardExpMonth,
-            expiryYear: newCardExpYear,
-            cvn: newCardCvv,
-            cardholderFirstName: firstName,
-            cardholderLastName: lastName,
-            cardholderEmail: user?.email || '',
-          },
-        };
-        paymentData.customer = {
-          type: 'INDIVIDUAL',
-          givenNames: firstName,
-          surname: lastName,
-        };
-        paymentData.country = 'ID';
-        paymentData.currency = 'IDR';
-      } else if (activeProvider === 'MIDTRANS') {
-        paymentData.cardNumber = cardNumber;
-        paymentData.cardExpMonth = newCardExpMonth;
-        paymentData.cardExpYear = newCardExpYear;
-      }
+				paymentData.xenditChannelProperties = {
+					cardDetails: {
+						cardNumber,
+						expiryMonth: newCardExpMonth,
+						expiryYear: newCardExpYear,
+						cvn: newCardCvv,
+						cardholderFirstName: firstName,
+						cardholderLastName: lastName,
+						cardholderEmail: user?.email || '',
+					},
+				}
+				paymentData.customer = {
+					type: 'INDIVIDUAL',
+					givenNames: firstName,
+					surname: lastName,
+				}
+				paymentData.country = 'ID'
+				paymentData.currency = 'IDR'
+			} else if (activeProvider === 'MIDTRANS') {
+				paymentData.cardNumber = cardNumber
+				paymentData.cardExpMonth = newCardExpMonth
+				paymentData.cardExpYear = newCardExpYear
+			}
 
       await api.billing.savePaymentMethod(paymentData);
       setShowAddPaymentMethod(false);
