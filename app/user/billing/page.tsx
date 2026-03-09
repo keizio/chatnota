@@ -227,22 +227,38 @@ export default function BillingPage() {
       setShowUpgradeModal(false);
       return;
     }
+    await handlePaymentConfirm();
+  };
+
+  const handleBuySubscription = async (plan: Plan) => {
     if (paymentMethods.length === 0) {
-      setShowUpgradeModal(false);
       setShowAddPaymentMethod(true);
       return;
     }
-    await handlePaymentConfirm();
+    setIsLoadingAction(true);
+    try {
+      const result = await api.billing.createPaymentLink({
+        planId: plan.id,
+        provider: 'XENDIT',
+      });
+      if (result.checkoutUrl) {
+        window.location.href = result.checkoutUrl;
+      }
+    } catch (err) {
+      console.error('Failed to create payment:', err);
+      setError('Failed to create payment');
+    } finally {
+      setIsLoadingAction(false);
+    }
   };
 
   const handlePaymentConfirm = async () => {
     if (!selectedPlan) return;
     setIsLoadingAction(true);
     try {
-      const result = await api.billing.createPaymentSubscription({
+      const result = await api.billing.createPaymentLink({
         planId: selectedPlan.id,
         provider: 'XENDIT',
-        xenditPaymentMethod: 'CARD',
       });
       if (result.checkoutUrl) {
         window.location.href = result.checkoutUrl;
@@ -633,10 +649,7 @@ export default function BillingPage() {
 											: 'bg-[#0f0f0f] text-white hover:bg-[#1a1a1a]'
 									}`}
 									disabled={isCurrentPlan || isLoadingAction}
-									onClick={() => {
-										setSelectedPlan(plan)
-										setShowUpgradeModal(true)
-									}}
+									onClick={() => handleBuySubscription(plan)}
 								>
 									{isCurrentPlan
 										? 'Paket Saat Ini'
