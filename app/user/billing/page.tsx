@@ -104,7 +104,8 @@ export default function BillingPage() {
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
-  const [selectedProvider, setSelectedProvider] = useState<'XENDIT' | 'MIDTRANS'>('XENDIT');
+  const [paymentMethodType, setPaymentMethodType] = useState<'link' | 'subscription'>('link');
+  const activeProvider = (process.env.NEXT_PUBLIC_BILLING_PROVIDER as 'XENDIT' | 'MIDTRANS') || 'XENDIT';
   const [showAddPaymentMethod, setShowAddPaymentMethod] = useState(false);
   const [newCardNumber, setNewCardNumber] = useState('');
   const [newCardExpMonth, setNewCardExpMonth] = useState('');
@@ -171,7 +172,7 @@ export default function BillingPage() {
     setIsLoadingAction(true);
     try {
       await api.billing.savePaymentMethod({
-        provider: selectedProvider,
+        provider: activeProvider,
         cardNumber: newCardNumber.replace(/\s/g, ''),
         cardExpMonth: newCardExpMonth,
         cardExpYear: newCardExpYear,
@@ -222,44 +223,54 @@ export default function BillingPage() {
   const handleUpgradePlan = async () => {
     if (!selectedPlan) return;
     if (selectedPlan.price === 0) {
-      setError(null);
-      await fetchData();
-      setShowUpgradeModal(false);
-      return;
-    }
-    await handlePaymentConfirm();
-  };
-
-  const handleBuySubscription = async (plan: Plan) => {
-    if (paymentMethods.length === 0) {
-      setShowAddPaymentMethod(true);
-      return;
-    }
-    setIsLoadingAction(true);
-    try {
-      const result = await api.billing.createPaymentLink({
-        planId: plan.id,
-        provider: 'XENDIT',
-      });
-      if (result.checkoutUrl) {
-        window.location.href = result.checkoutUrl;
+			setError(null)
+			await fetchData()
+			setShowUpgradeModal(false)
+			return
+		}
+    if (paymentMethodType === 'link') {
+      await handlePaymentLink();
+    } else {
+      if (paymentMethods.length === 0) {
+        setShowUpgradeModal(false)
+        setShowAddPaymentMethod(true);
+        return;
       }
-    } catch (err) {
-      console.error('Failed to create payment:', err);
-      setError('Failed to create payment');
-    } finally {
-      setIsLoadingAction(false);
+      await handlePaymentSubscription();
     }
   };
 
-  const handlePaymentConfirm = async () => {
+  const handlePaymentLink = async () => {
     if (!selectedPlan) return;
     setIsLoadingAction(true);
     try {
       const result = await api.billing.createPaymentLink({
         planId: selectedPlan.id,
         provider: 'XENDIT',
-      });
+      })
+      if (result.checkoutUrl) {
+        window.location.href = result.checkoutUrl;
+      } else {
+        await fetchData();
+      }
+    } catch (err) {
+      console.error('Failed to upgrade plan:', err);
+      setError('Failed to upgrade plan');
+    } finally {
+      setIsLoadingAction(false);
+      setShowUpgradeModal(false);
+    }
+  };
+
+  const handlePaymentSubscription = async () => {
+    if (!selectedPlan) return;
+    setIsLoadingAction(true);
+    try {
+      const result = await api.billing.createPaymentSubscription({
+        planId: selectedPlan.id,
+        provider: 'XENDIT',
+        xenditPaymentMethod: 'CARD',
+      })
       if (result.checkoutUrl) {
         window.location.href = result.checkoutUrl;
       } else {
@@ -649,7 +660,11 @@ export default function BillingPage() {
 											: 'bg-[#0f0f0f] text-white hover:bg-[#1a1a1a]'
 									}`}
 									disabled={isCurrentPlan || isLoadingAction}
-									onClick={() => handleBuySubscription(plan)}
+									onClick={() => {
+										setSelectedPlan(plan)
+										setPaymentMethodType('subscription')
+										setShowUpgradeModal(true)
+									}}
 								>
 									{isCurrentPlan
 										? 'Paket Saat Ini'
@@ -657,6 +672,22 @@ export default function BillingPage() {
 											? 'Daftar Gratis'
 											: plan.cta}
 								</Button>
+
+								{!isCurrentPlan && (
+									<Button
+										className={`w-full mt-2 bg-[#0C2340] text-white hover:bg-[#1a3a5c] ${
+											plan.popular ? 'border-2 border-[#00E6B8]' : ''
+										}`}
+										disabled={isLoadingAction}
+										onClick={() => {
+											setSelectedPlan(plan)
+											setPaymentMethodType('link')
+											setShowUpgradeModal(true)
+										}}
+									>
+										Beli
+									</Button>
+								)}
 							</div>
 						)
 					})}
@@ -806,26 +837,7 @@ export default function BillingPage() {
 						</h3>
 
 						<div className="space-y-4">
-							<div>
-								<label className="text-sm font-medium text-gray-700 mb-2 block">
-									Penyedia Pembayaran
-								</label>
-								<div className="grid grid-cols-2 gap-3">
-									{(['XENDIT', 'MIDTRANS'] as const).map((p) => (
-										<button
-											key={p}
-											onClick={() => setSelectedProvider(p)}
-											className={`flex items-center justify-center gap-2 p-3 rounded-lg border-2 transition-all ${
-												selectedProvider === p
-													? 'border-[#00E6B8] bg-[#00E6B8]/10 text-[#0f0f0f]'
-													: 'border-gray-200 hover:border-gray-300 text-gray-600'
-											}`}
-										>
-											<span className="font-medium">{p}</span>
-										</button>
-									))}
-								</div>
-							</div>
+							<input type="hidden" value={activeProvider} />
 
 							<div>
 								<label className="text-sm font-medium text-gray-700 mb-2 block">
