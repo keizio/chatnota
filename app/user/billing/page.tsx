@@ -5,6 +5,7 @@ import { CheckCircle, XCircle, CreditCard, Clock, AlertCircle, Loader2 } from 'l
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 import { api } from '@/lib/api';
+import { useAuth } from '@/hooks/useAuth';
 
 
 interface Plan {
@@ -94,6 +95,7 @@ interface AddPaymentMethodData {
 }
 
 export default function BillingPage() {
+  const { user } = useAuth();
   const [plans, setPlans] = useState<Plan[]>([]);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [history, setHistory] = useState<SubscriptionHistory[]>([]);
@@ -191,7 +193,7 @@ export default function BillingPage() {
             cvn: newCardCvv,
             cardholderFirstName: firstName,
             cardholderLastName: lastName,
-            cardholderEmail: '',
+            cardholderEmail: user?.email || '',
           },
         };
         paymentData.customer = {
