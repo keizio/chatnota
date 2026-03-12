@@ -415,9 +415,24 @@ export default function SocialInbox() {
 										</Button>
 										{selectedConversation.lead.authorAvatar ? (
 											<Avatar className="w-10 h-10 shadow-md">
-												<AvatarImage src={selectedConversation.lead.authorAvatar} alt={selectedConversation.username} />
-												<AvatarFallback className={cn('bg-gradient-to-br text-white font-semibold', selectedConversation.platform === 'instagram' && 'from-purple-500 via-pink-500 to-orange-500', selectedConversation.platform === 'whatsapp' && 'from-green-400 to-green-600', selectedConversation.platform === 'twitter' && 'from-blue-400 to-blue-600')}>
-													{selectedConversation.username.charAt(0).toUpperCase()}
+												<AvatarImage
+													src={selectedConversation.lead.authorAvatar}
+													alt={selectedConversation.username}
+												/>
+												<AvatarFallback
+													className={cn(
+														'bg-gradient-to-br text-white font-semibold',
+														selectedConversation.platform === 'instagram' &&
+															'from-purple-500 via-pink-500 to-orange-500',
+														selectedConversation.platform === 'whatsapp' &&
+															'from-green-400 to-green-600',
+														selectedConversation.platform === 'twitter' &&
+															'from-blue-400 to-blue-600',
+													)}
+												>
+													{selectedConversation.username
+														.charAt(0)
+														.toUpperCase()}
 												</AvatarFallback>
 											</Avatar>
 										) : (
@@ -522,7 +537,7 @@ export default function SocialInbox() {
 									<Button
 										onClick={handleSendMessage}
 										size="icon"
-										className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-gray-900 hover:shadow-lg hover:shadow-[#1877F2]/25 transition-all"
+										className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-white hover:shadow-lg hover:shadow-[#1877F2]/25 transition-all"
 									>
 										<SendIcon className="w-4 h-4" />
 									</Button>
