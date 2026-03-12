@@ -227,7 +227,7 @@ export function PaymentMethodPicker({
           <DialogTitle>Pilih Metode Pembayaran</DialogTitle>
           <DialogDescription>
             {selectedPlanName && selectedPlanPrice && (
-              <span className="text-[#00E6B8]">
+              <span className="text-[#1877F2]">
                 {selectedPlanName} - {selectedPlanPrice}
               </span>
             )}
@@ -246,7 +246,7 @@ export function PaymentMethodPicker({
                   className={cn(
                     "flex items-center justify-center gap-2 p-3 rounded-lg border-2 transition-all",
                     provider === p
-                      ? "border-[#00E6B8] bg-[#00E6B8]/10 text-[#0f0f0f]"
+                      ? "border-[#1877F2] bg-[#1877F2]/10 text-[#1877F2]"
                       : "border-gray-200 hover:border-gray-300 text-gray-600"
                   )}
                 >
@@ -276,13 +276,13 @@ export function PaymentMethodPicker({
                   className={cn(
                     "flex flex-col items-center gap-1 p-3 rounded-lg border transition-all",
                     selectedCategory === category.id
-                      ? "border-[#00E6B8] bg-[#00E6B8]/10 text-[#0f0f0f]"
+                      ? "border-[#1877F2] bg-[#1877F2]/10 text-[#1877F2]"
                       : "border-gray-200 hover:border-gray-300 text-gray-600"
                   )}
                 >
                   <div className={cn(
                     "p-2 rounded-full",
-                    selectedCategory === category.id ? "bg-[#00E6B8]/20" : "bg-gray-100"
+                    selectedCategory === category.id ? "bg-[#1877F2]/20" : "bg-gray-100"
                   )}>
                     {category.icon}
                   </div>
@@ -306,21 +306,21 @@ export function PaymentMethodPicker({
                     "flex items-center gap-3 p-3 rounded-lg border transition-all",
                     (selectedMethod === method.id || 
                       (provider === 'MIDTRANS' && selectedCategory === 'bank_transfer' && selectedBankCode === method.id))
-                      ? "border-[#00E6B8] bg-[#00E6B8]/10 text-[#0f0f0f]"
+                      ? "border-[#1877F2] bg-[#1877F2]/10 text-[#1877F2]"
                       : "border-gray-200 hover:border-gray-300 text-gray-600"
                   )}
                 >
                   <div className={cn(
                     "p-1.5 rounded",
                     (selectedMethod === method.id ||
-              (provider === 'MIDTRANS' && selectedCategory === 'bank_transfer' && selectedBankCode === method.id)) ? "bg-[#00E6B8]/20" : "bg-gray-100"
+              (provider === 'MIDTRANS' && selectedCategory === 'bank_transfer' && selectedBankCode === method.id)) ? "bg-[#1877F2]/20" : "bg-gray-100"
                   )}>
                     {method.icon}
                   </div>
                   <span className="text-sm font-medium">{method.name}</span>
                   {(selectedMethod === method.id ||
                     (provider === 'MIDTRANS' && selectedCategory === 'bank_transfer' && selectedBankCode === method.id)) && (
-                    <Check className="w-4 h-4 ml-auto text-[#00E6B8]" />
+                    <Check className="w-4 h-4 ml-auto text-[#1877F2]" />
                   )}
                 </button>
               ))}
@@ -335,7 +335,7 @@ export function PaymentMethodPicker({
           <Button
             onClick={handleConfirm}
             disabled={!canConfirm || isLoading}
-            className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+            className="bg-[#1877F2] text-white hover:bg-[#0d5bbd]"
           >
             {isLoading ? (
               <>

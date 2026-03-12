@@ -359,7 +359,7 @@ export default function BillingPage() {
     return (
       <main className="p-6 lg:p-8">
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="w-8 h-8 animate-spin text-[#00E6B8]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#1877F2]" />
         </div>
       </main>
     );
@@ -409,7 +409,7 @@ export default function BillingPage() {
 												{method.brand || method.provider} •••• {method.last4}
 											</p>
 											{method.isDefault && (
-												<span className="px-2 py-0.5 text-xs font-medium bg-[#00E6B8]/20 text-[#0f0f0f] rounded-full">
+												<span className="px-2 py-0.5 text-xs font-medium bg-[#1877F2]/20 text-[#1877F2] rounded-full">
 													Utama
 												</span>
 											)}
@@ -464,7 +464,7 @@ export default function BillingPage() {
 						<div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
 							<div className="flex items-center gap-4">
 								<div className="w-14 h-14 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-									<CreditCard className="w-7 h-7 text-[#00E6B8]" />
+									<CreditCard className="w-7 h-7 text-[#1877F2]" />
 								</div>
 								<div>
 									<div className="flex items-center gap-2">
@@ -595,7 +595,7 @@ export default function BillingPage() {
 							Anda belum memiliki langganan aktif
 						</p>
 						<Button
-							className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+							className="bg-[#1877F2] text-white hover:bg-[#0d5bbd]"
 							onClick={() => {
 								const freePlan = plans.find((p) => p.price === 0) || plans[0]
 								if (freePlan) {
@@ -622,12 +622,12 @@ export default function BillingPage() {
 								key={plan.id}
 								className={`relative p-6 rounded-2xl border ${
 									plan.popular
-										? 'border-[#00E6B8] bg-[#0f0f0f]'
+										? 'border-[#1877F2] bg-[#0f0f0f]'
 										: 'border-gray-200 bg-white'
 								}`}
 							>
 								{plan.popular && (
-									<div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-[#00E6B8] text-[#0f0f0f] text-xs font-bold rounded-full">
+									<div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-[#1877F2] text-white text-xs font-bold rounded-full">
 										Paling Populer
 									</div>
 								)}
@@ -663,7 +663,7 @@ export default function BillingPage() {
 									{plan.features.map((feature, i) => (
 										<li key={i} className="flex items-center gap-2">
 											<svg
-												className={`w-4 h-4 flex-shrink-0 text-[#00E6B8]`}
+												className={`w-4 h-4 flex-shrink-0 text-[#1877F2]`}
 												fill="none"
 												viewBox="0 0 24 24"
 												stroke="currentColor"
@@ -686,7 +686,7 @@ export default function BillingPage() {
 								<Button
 									className={`w-full ${
 										plan.popular
-											? 'bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]'
+											? 'bg-[#1877F2] text-white hover:bg-[#0d5bbd]'
 											: 'bg-[#0f0f0f] text-white hover:bg-[#1a1a1a]'
 									}`}
 									disabled={isCurrentPlan || isLoadingAction}
@@ -706,7 +706,7 @@ export default function BillingPage() {
 								{!isCurrentPlan && (
 									<Button
 										className={`w-full mt-2 bg-[#0C2340] text-white hover:bg-[#1a3a5c] ${
-											plan.popular ? 'border-2 border-[#00E6B8]' : ''
+											plan.popular ? 'border-2 border-[#1877F2]' : ''
 										}`}
 										disabled={isLoadingAction}
 										onClick={() => {
@@ -827,7 +827,7 @@ export default function BillingPage() {
 							<ul className="text-sm text-gray-600 space-y-1">
 								{selectedPlan.features.slice(0, 4).map((feature, i) => (
 									<li key={i} className="flex items-center gap-2">
-										<CheckCircle className="w-4 h-4 text-[#00E6B8]" />
+										<CheckCircle className="w-4 h-4 text-[#1877F2]" />
 										{feature}
 									</li>
 								))}
@@ -845,7 +845,7 @@ export default function BillingPage() {
 								Batal
 							</Button>
 							<Button
-								className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+								className="bg-[#1877F2] text-white hover:bg-[#0d5bbd]"
 								onClick={handleUpgradePlan}
 								disabled={isLoadingAction}
 							>
@@ -885,7 +885,7 @@ export default function BillingPage() {
 										)
 									}
 									placeholder="1234 5678 9012 3456"
-									className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+									className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] outline-none"
 									maxLength={19}
 								/>
 							</div>
@@ -904,7 +904,7 @@ export default function BillingPage() {
 											)
 										}
 										placeholder="MM"
-										className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+										className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] outline-none"
 										maxLength={2}
 									/>
 								</div>
@@ -921,7 +921,7 @@ export default function BillingPage() {
 											)
 										}
 										placeholder="YY"
-										className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+										className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] outline-none"
 										maxLength={2}
 									/>
 								</div>
@@ -938,7 +938,7 @@ export default function BillingPage() {
 											)
 										}
 										placeholder="123"
-										className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none"
+										className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] outline-none"
 										maxLength={4}
 									/>
 								</div>
@@ -953,7 +953,7 @@ export default function BillingPage() {
 									value={newCardName}
 									onChange={(e) => setNewCardName(e.target.value)}
 									placeholder="JOHN DOE"
-									className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#00E6B8] focus:ring-1 focus:ring-[#00E6B8] outline-none uppercase"
+									className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] outline-none uppercase"
 								/>
 							</div>
 
@@ -962,7 +962,7 @@ export default function BillingPage() {
 									type="checkbox"
 									checked={setAsDefault}
 									onChange={(e) => setSetAsDefault(e.target.checked)}
-									className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]"
+									className="w-4 h-4 rounded border-gray-300 text-[#1877F2] focus:ring-[#1877F2]"
 								/>
 								<span className="text-sm text-gray-600">
 									Jadikan metode pembayaran utama
@@ -987,7 +987,7 @@ export default function BillingPage() {
 								Batal
 							</Button>
 							<Button
-								className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00d4a5]"
+								className="bg-[#1877F2] text-white hover:bg-[#0d5bbd]"
 								onClick={handleAddPaymentMethod}
 								disabled={
 									isLoadingAction ||

@@ -8,6 +8,8 @@ import { Input } from '@/components/ui/input';
 import {
   AuthCard,
   AuthBranding,
+  AuthBrandingContent,
+  AuthBrandingFeatures,
   AuthFormContainer,
   AuthForm,
 } from '@/components/ui/auth-card';
@@ -78,58 +80,8 @@ function ResetPasswordForm() {
   return (
 		<AuthCard>
 			<AuthBranding>
-				<div>
-					<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
-					<p className="text-gray-400 text-lg max-w-md">
-						Platform social commerce berbasis AI yang membantu Anda
-						mengidentifikasi lead dan mengelola invoice dengan mudah.
-					</p>
-				</div>
-
-				<div className="space-y-4">
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<svg
-								className="w-4 h-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 13l4 4L19 7" />
-							</svg>
-						</div>
-						<span>Deteksi lead cerdas</span>
-					</div>
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<svg
-								className="w-4 h-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 13l4 4L19 7" />
-							</svg>
-						</div>
-						<span>Generasi invoice otomatis</span>
-					</div>
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<svg
-								className="w-4 h-4"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-							>
-								<path d="M5 13l4 4L19 7" />
-							</svg>
-						</div>
-						<span>Analytics real-time</span>
-					</div>
-				</div>
+				<AuthBrandingContent />
+				<AuthBrandingFeatures />
 			</AuthBranding>
 
 			<AuthFormContainer>
@@ -140,9 +92,9 @@ function ResetPasswordForm() {
 
 					{isSuccess ? (
 						<div className="text-center">
-							<div className="w-16 h-16 bg-[#00E6B8]/20 rounded-full flex items-center justify-center mx-auto mb-6">
+							<div className="w-16 h-16 bg-[#1877F2]/20 rounded-full flex items-center justify-center mx-auto mb-6">
 								<svg
-									className="w-8 h-8 text-[#00E6B8]"
+									className="w-8 h-8 text-[#1877F2]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -155,11 +107,12 @@ function ResetPasswordForm() {
 								Kata sandi direset
 							</h2>
 							<p className="text-gray-500 mb-8">
-								Kata sandi Anda telah berhasil direset. Silakan masuk dengan kata sandi baru.
+								Kata sandi Anda telah berhasil direset. Silakan masuk dengan
+								kata sandi baru.
 							</p>
 							<Link
 								href="/login"
-								className="inline-flex items-center justify-center w-full py-3 px-4 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors"
+								className="inline-flex items-center justify-center w-full py-3 px-4 bg-[#1877F2] text-white font-bold rounded-lg hover:bg-[#0d5bbd] transition-colors"
 							>
 								Masuk
 							</Link>
@@ -170,9 +123,7 @@ function ResetPasswordForm() {
 								<h2 className="text-2xl font-bold text-[#0f0f0f] mb-2">
 									Reset kata sandi
 								</h2>
-								<p className="text-gray-500">
-									Masukkan kata sandi baru Anda
-								</p>
+								<p className="text-gray-500">Masukkan kata sandi baru Anda</p>
 							</div>
 
 							<AuthForm onSubmit={handleSubmit}>
@@ -190,7 +141,7 @@ function ResetPasswordForm() {
 										type="password"
 										value={password}
 										onChange={(e) => setPassword(e.target.value)}
-										className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+										className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 										placeholder="Minimal 8 karakter"
 										required
 										disabled={!token}
@@ -205,7 +156,7 @@ function ResetPasswordForm() {
 										type="password"
 										value={confirmPassword}
 										onChange={(e) => setConfirmPassword(e.target.value)}
-										className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+										className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 										placeholder="Masukkan kata sandi lagi"
 										required
 										disabled={!token}
@@ -215,7 +166,7 @@ function ResetPasswordForm() {
 								<Button
 									type="submit"
 									disabled={isLoading || !token}
-									className="w-full py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+									className="w-full py-3 bg-[#1877F2] text-white font-bold rounded-lg hover:bg-[#0d5bbd] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 								>
 									{isLoading ? 'Mereset...' : 'Reset kata sandi'}
 								</Button>
@@ -248,12 +199,14 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
-      </div>
-    }>
-      <ResetPasswordForm />
-    </Suspense>
-  );
+		<Suspense
+			fallback={
+				<div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
+					<div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1877F2]"></div>
+				</div>
+			}
+		>
+			<ResetPasswordForm />
+		</Suspense>
+	)
 }

@@ -248,8 +248,8 @@ export default function SecuritySettings() {
             {sessions.map((session) => (
               <div key={session.id} className="flex items-center justify-between p-4 rounded-xl bg-gray-50/50 hover:bg-gray-50 transition-colors border border-gray-100">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00E6B8]/20 to-[#00E6B8]/5 flex items-center justify-center">
-                    <svg className="w-5 h-5 text-[#00E6B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#1877F2]/20 to-[#1877F2]/5 flex items-center justify-center">
+                    <svg className="w-5 h-5 text-[#1877F2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <rect x="2" y="3" width="20" height="14" rx="2" />
                       <path d="M8 21h8m-4-4v4" />
                     </svg>

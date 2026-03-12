@@ -22,7 +22,7 @@ export default function HomeLayout({
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1877F2]"></div>
       </div>
     );
   }

@@ -104,7 +104,7 @@ function ConversationItem({
 			className={cn(
 				'p-3 cursor-pointer transition-all duration-200 border-b border-gray-100/50',
 				isSelected
-					? 'bg-gradient-to-r from-[#00E6B8]/10 to-transparent border-l-2 border-l-[#00E6B8]'
+					? 'bg-gradient-to-r from-[#1877F2]/10 to-transparent border-l-2 border-l-[#1877F2]'
 					: 'hover:bg-gray-50/80 hover:shadow-sm',
 			)}
 		>
@@ -180,7 +180,7 @@ function ChatBubble({ message }: { message: Message }) {
 				className={cn(
 					'max-w-[80%] px-4 py-3 rounded-2xl text-sm shadow-sm',
 					message.sender === 'user'
-						? 'bg-gradient-to-r from-[#00E6B8] to-[#00c9a0] text-gray-900 font-medium rounded-br-md'
+						? 'bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-gray-900 font-medium rounded-br-md'
 						: 'bg-white border border-gray-100 text-gray-800 rounded-bl-md',
 				)}
 			>
@@ -201,8 +201,8 @@ function ChatBubble({ message }: { message: Message }) {
 function EmptyState() {
   return (
 		<div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-			<div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#00E6B8]/20 to-[#00E6B8]/5 flex items-center justify-center mb-4 shadow-inner">
-				<SparklesIcon className="w-10 h-10 text-[#00E6B8]" />
+			<div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#1877F2]/20 to-[#1877F2]/5 flex items-center justify-center mb-4 shadow-inner">
+				<SparklesIcon className="w-10 h-10 text-[#1877F2]" />
 			</div>
 			<h3 className="font-bold text-lg text-gray-900 mb-2">
 				Belum Ada Percakapan
@@ -332,7 +332,7 @@ export default function SocialInbox() {
 			<main className="p-6 lg:p-8">
 				<div className="flex items-center justify-center h-[calc(100vh-180px)]">
 					<div className="flex flex-col items-center gap-4">
-						<div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00E6B8] to-[#00b396] flex items-center justify-center shadow-lg shadow-[#00E6B8]/20">
+						<div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1877F2] to-[#0d5bbd] flex items-center justify-center shadow-lg shadow-[#1877F2]/20">
 							<div className="animate-spin rounded-full h-6 w-6 border-2 border-gray-900 border-t-transparent"></div>
 						</div>
 						<p className="text-sm text-gray-500">Memuat percakapan...</p>
@@ -370,7 +370,7 @@ export default function SocialInbox() {
 								placeholder="Cari percakapan..."
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
-								className="pl-9 bg-white border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#00E6B8]/20 focus:border-[#00E6B8]"
+								className="pl-9 bg-white border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#1877F2]/20 focus:border-[#1877F2]"
 							/>
 						</div>
 					</div>
@@ -486,7 +486,7 @@ export default function SocialInbox() {
 									<Button
 										size="sm"
 										onClick={handleApproveInvoice}
-										className="bg-gradient-to-r from-[#00E6B8] to-[#00b396] text-gray-900 font-semibold hover:shadow-lg hover:shadow-[#00E6B8]/25 transition-all"
+										className="bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-gray-900 font-semibold hover:shadow-lg hover:shadow-[#1877F2]/25 transition-all"
 									>
 										Tinjau Invoice
 									</Button>
@@ -517,12 +517,12 @@ export default function SocialInbox() {
 										onChange={(e) => setMessageInput(e.target.value)}
 										onKeyDown={handleKeyPress}
 										placeholder="Ketik pesan..."
-										className="flex-1 bg-gray-50 border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#00E6B8]/20 focus:border-[#00E6B8]"
+										className="flex-1 bg-gray-50 border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#1877F2]/20 focus:border-[#1877F2]"
 									/>
 									<Button
 										onClick={handleSendMessage}
 										size="icon"
-										className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#00E6B8] to-[#00b396] text-gray-900 hover:shadow-lg hover:shadow-[#00E6B8]/25 transition-all"
+										className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-gray-900 hover:shadow-lg hover:shadow-[#1877F2]/25 transition-all"
 									>
 										<SendIcon className="w-4 h-4" />
 									</Button>

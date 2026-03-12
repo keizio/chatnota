@@ -119,7 +119,7 @@ export default function InvoiceList() {
     return (
       <main className="p-8 relative z-10">
         <div className="flex items-center justify-center h-[calc(100vh-150px)]">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1877F2]"></div>
         </div>
       </main>
     );
@@ -211,7 +211,7 @@ export default function InvoiceList() {
 							</SelectContent>
 						</Select>
 
-						<Button className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]">
+						<Button className="bg-[#1877F2] text-white hover:bg-[#0d5bbd]">
 							<FileText className="w-4 h-4" />
 							Invoice Baru
 						</Button>
@@ -349,7 +349,7 @@ export default function InvoiceList() {
 						<Button
 							variant="default"
 							size="sm"
-							className="bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]"
+							className="bg-[#1877F2] text-white hover:bg-[#0d5bbd]"
 						>
 							1
 						</Button>

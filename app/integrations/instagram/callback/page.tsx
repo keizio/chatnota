@@ -37,7 +37,7 @@ function InstagramCallbackContent() {
           <p className="text-red-500 mb-4">{error}</p>
           <button
             onClick={() => router.push('/user/integrations')}
-            className="text-[#00E6B8] hover:underline"
+            className="text-[#1877F2] hover:underline"
           >
             Kembali ke Integrasi
           </button>
@@ -49,7 +49,7 @@ function InstagramCallbackContent() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center">
-        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-[#00E6B8]" />
+        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-[#1877F2]" />
         <p className="text-gray-600">Menghubungkan ke Instagram...</p>
       </div>
     </div>
@@ -60,7 +60,7 @@ export default function InstagramCallbackPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Loader2 className="w-8 h-8 animate-spin text-[#00E6B8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#1877F2]" />
       </div>
     }>
       <InstagramCallbackContent />

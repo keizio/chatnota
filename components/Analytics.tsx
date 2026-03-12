@@ -92,14 +92,14 @@ export default function Analytics() {
         <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Social Revenue This Month</p>
           <p className="text-4xl font-bold text-[#0f0f0f]">{formatCurrency(305000000)}</p>
-          <p className="text-xs text-[#00CC99] mt-2 font-semibold">+12.5% from last month</p>
+          <p className="text-xs text-[#1877F2] mt-2 font-semibold">+12.5% from last month</p>
         </div>
 
         <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Most Frequent Platform</p>
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-[#0f0f0f] flex items-center justify-center">
-              <InstagramIcon className="w-6 h-6 text-[#00E6B8]" />
+              <InstagramIcon className="w-6 h-6 text-[#1877F2]" />
             </div>
             <div>
               <p className="text-xl font-bold text-[#0f0f0f]">{mostFrequent.platform}</p>
@@ -129,7 +129,7 @@ export default function Analytics() {
             <span className="text-xs font-semibold text-[#0f0f0f]">Matte Black</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#00FFCC' }}></div>
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#1877F2' }}></div>
             <span className="text-xs font-semibold text-[#0f0f0f]">Neon Mint</span>
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function Analytics() {
                     className="h-full rounded-full"
                     style={{
                       width: `${(item.revenue / totalRevenue) * 100}%`,
-                      backgroundColor: '#00FFCC',
+                      backgroundColor: '#1877F2',
                     }}
                   />
                 </div>
@@ -179,7 +179,7 @@ export default function Analytics() {
           </div>
           <div>
             <p className="font-semibold text-[#0f0f0f] mb-1">Collection Rate</p>
-            <p className="text-[#00CC99] font-semibold">87% paid</p>
+            <p className="text-[#1877F2] font-semibold">87% paid</p>
           </div>
         </div>
       </footer>

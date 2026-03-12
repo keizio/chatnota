@@ -269,7 +269,7 @@ export default function Dashboard() {
 							</div>
 							<div className="flex items-center gap-2">
 								<span className="flex items-center gap-2 text-sm text-gray-500">
-									<span className="w-3 h-3 rounded-full bg-[#00E6B8]"></span>
+									<span className="w-3 h-3 rounded-full bg-[#1877F2]"></span>
 									Pendapatan
 								</span>
 							</div>
@@ -288,8 +288,8 @@ export default function Dashboard() {
 											x2="0"
 											y2="1"
 										>
-											<stop offset="5%" stopColor="#00FFCC" stopOpacity={0.3} />
-											<stop offset="95%" stopColor="#00FFCC" stopOpacity={0} />
+											<stop offset="5%" stopColor="#1877F2" stopOpacity={0.3} />
+											<stop offset="95%" stopColor="#1877F2" stopOpacity={0} />
 										</linearGradient>
 									</defs>
 									<CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -309,7 +309,7 @@ export default function Dashboard() {
 									<Area
 										type="monotone"
 										dataKey="revenue"
-										stroke="#00FFCC"
+										stroke="#1877F2"
 										strokeWidth={3}
 										fillOpacity={1}
 										fill="url(#colorRevenue)"
@@ -411,7 +411,7 @@ export default function Dashboard() {
 									<Bar
 										dataKey="converted"
 										name="Converted"
-										fill="#00FFCC"
+										fill="#1877F2"
 										radius={[4, 4, 0, 0]}
 									/>
 								</BarChart>
@@ -479,7 +479,7 @@ export default function Dashboard() {
 									{dashboardData ? formatCurrency(dashboardData.invoices.pending * 100000) : formatCurrency(124500)}
 								</p>
 							</div>
-							<div className="w-3 h-3 rounded-full bg-[#00E6B8]"></div>
+							<div className="w-3 h-3 rounded-full bg-[#1877F2]"></div>
 						</div>
 						<p className="text-xs text-gray-400">
 							{dashboardData ? `${dashboardData.invoices.pending} invoice` : '3 invoice'} tertunda · Pembayaran terakhir 5 hari lalu
@@ -521,7 +521,7 @@ export default function Dashboard() {
 						{(leads.length > 0 ? leads : defaultSocialLeads).map((lead: any) => (
 							<div
 								key={lead.id}
-								className="bg-white rounded-xl p-4 md:p-5 border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:border-[#00E6B8] hover:shadow-md transition-all duration-200"
+								className="bg-white rounded-xl p-4 md:p-5 border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:border-[#1877F2] hover:shadow-md transition-all duration-200"
 							>
 								{/* Left Section - Platform & Lead Info */}
 								<div className="flex items-start gap-3 sm:gap-4 flex-1">
@@ -546,7 +546,7 @@ export default function Dashboard() {
 											{lead.message || 'No message'}
 										</p>
 										<div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-											<span className="text-xs font-semibold text-[#00E6B8] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
+											<span className="text-xs font-semibold text-[#1877F2] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
 												{lead.intent || lead.status || 'new'}
 											</span>
 											<span className="text-xs text-gray-400">
@@ -557,7 +557,7 @@ export default function Dashboard() {
 								</div>
 
 								{/* Action Button */}
-								<Button className="flex-shrink-0 sm:ml-4 w-full sm:w-auto bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold">
+								<Button className="flex-shrink-0 sm:ml-4 w-full sm:w-auto bg-[#1877F2] text-white hover:bg-[#0d5bbd] font-bold">
 									Buat Invoice
 								</Button>
 							</div>
@@ -568,7 +568,7 @@ export default function Dashboard() {
 
 			{/* Floating Action Button */}
 			<Button
-				className="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold text-3xl shadow-xl z-50"
+				className="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-[#1877F2] text-white hover:bg-[#0d5bbd] font-bold text-3xl shadow-xl z-50"
 				aria-label="Create new invoice"
 			>
 				<Plus className="w-6 h-6" />

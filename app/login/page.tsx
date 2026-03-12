@@ -9,13 +9,14 @@ import { Input } from '@/components/ui/input';
 import {
   AuthCard,
   AuthBranding,
+  AuthBrandingContent,
+  AuthBrandingFeatures,
   AuthFormContainer,
   AuthForm,
 } from '@/components/ui/auth-card';
 import Logo from '@/components/icons/Logo'
 import { useAuth } from '@/hooks/useAuth';
 import { api, ApiError } from '@/lib/api';
-import { CheckIcon } from '@/components/icons/Icons';
 
 function LoginForm() {
   const router = useRouter();
@@ -90,34 +91,8 @@ function LoginForm() {
   return (
 		<AuthCard>
 			<AuthBranding>
-				<div>
-					<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
-					<p className="text-gray-400 text-lg max-w-md">
-						Platform social commerce berbasis AI yang membantu Anda
-						mengidentifikasi lead dan mengelola invoice dengan mudah.
-					</p>
-				</div>
-
-				<div className="space-y-4">
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<CheckIcon className="w-4 h-4" />
-						</div>
-						<span>Deteksi lead cerdas</span>
-					</div>
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<CheckIcon className="w-4 h-4" />
-						</div>
-						<span>Generasi invoice otomatis</span>
-					</div>
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<CheckIcon className="w-4 h-4" />
-						</div>
-						<span>Analytics real-time</span>
-					</div>
-				</div>
+				<AuthBrandingContent />
+				<AuthBrandingFeatures />
 			</AuthBranding>
 
 			<AuthFormContainer>
@@ -144,7 +119,7 @@ function LoginForm() {
 								type="email"
 								value={email}
 								onChange={(e) => setEmail(e.target.value)}
-								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 								placeholder="nama@perusahaan.com"
 								required
 							/>
@@ -158,7 +133,7 @@ function LoginForm() {
 								type="password"
 								value={password}
 								onChange={(e) => setPassword(e.target.value)}
-								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 								placeholder="••••••••"
 								required
 							/>
@@ -171,13 +146,13 @@ function LoginForm() {
 									onCheckedChange={(checked) =>
 										setRememberMe(checked as boolean)
 									}
-									className="w-4 h-4 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]"
+									className="w-4 h-4 rounded border-gray-300 text-[#1877F2] focus:ring-[#1877F2]"
 								/>
 								<span className="text-sm text-gray-500">Ingat saya</span>
 							</label>
 							<Link
 								href="/forgot-password"
-								className="text-sm font-semibold text-[#00E6B8] hover:underline"
+								className="text-sm font-semibold text-[#1877F2] hover:underline"
 							>
 								Lupa kata sandi?
 							</Link>
@@ -192,7 +167,7 @@ function LoginForm() {
 						<Button
 							type="submit"
 							disabled={isProcessing}
-							className="w-full py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+							className="w-full py-3 bg-[#1877F2] text-white font-bold rounded-lg hover:bg-[#0d5bbd] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							{isProcessing ? 'Masuk...' : 'Masuk'}
 						</Button>
@@ -244,7 +219,7 @@ function LoginForm() {
 						Belum punya akun?{' '}
 						<Link
 							href="/register"
-							className="font-semibold text-[#00E6B8] hover:underline"
+							className="font-semibold text-[#1877F2] hover:underline"
 						>
 							Daftar
 						</Link>
@@ -257,12 +232,14 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
-      </div>
-    }>
-      <LoginForm />
-    </Suspense>
-  );
+		<Suspense
+			fallback={
+				<div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
+					<div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1877F2]"></div>
+				</div>
+			}
+		>
+			<LoginForm />
+		</Suspense>
+	)
 }

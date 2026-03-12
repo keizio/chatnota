@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import ParallaxBackground from '@/components/ParallaxBackground'
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import Image from 'next/image'
@@ -98,8 +99,9 @@ export default function LandingPage() {
 
     fetchPlans();
   }, []);
-  return (
+	return (
 		<div className="min-h-screen bg-white">
+			<ParallaxBackground />
 			<Navigation />
 
 			{/* Hero Section */}
@@ -108,7 +110,7 @@ export default function LandingPage() {
 					<div className="text-center max-w-3xl mx-auto">
 						<h1 className="text-5xl md:text-6xl font-bold text-[#0f0f0f] mb-6 leading-tight">
 							Platform Social Commerce{' '}
-							<span className="text-[#00E6B8]">Powered AI</span>
+							<span className="text-[#1877F2]">Powered AI</span>
 						</h1>
 						<p className="text-xl text-gray-600 mb-10">
 							Identifikasi lead secara otomatis dari media sosial, hasilkan
@@ -117,14 +119,14 @@ export default function LandingPage() {
 						</p>
 						<div className="flex flex-col sm:flex-row items-center justify-center gap-4">
 							<Link href="/register">
-								<Button className="w-full sm:w-auto px-8 py-4 bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold text-lg rounded-xl">
+								<Button className="w-full sm:w-auto px-8 py-4 bg-[#1877F2] text-white hover:bg-[#0d5bbd] font-bold text-lg rounded-xl">
 									Mulai Gratis 14 Hari
 								</Button>
 							</Link>
 							<Link href="#features">
 								<Button
 									variant="outline"
-									className="w-full sm:w-auto px-8 py-4 border-2 border-gray-200 text-[#0f0f0f] hover:border-[#00E6B8] hover:text-[#00E6B8] font-semibold text-lg rounded-xl"
+									className="w-full sm:w-auto px-8 py-4 border-2 border-gray-200 text-[#0f0f0f] hover:border-[#1877F2] hover:text-[#1877F2] font-semibold text-lg rounded-xl"
 								>
 									Pelajari Lebih Lanjut
 								</Button>
@@ -161,7 +163,10 @@ export default function LandingPage() {
 			</section>
 
 			{/* Features Section */}
-			<section id="features" className="py-20 px-4 sm:px-6 lg:px-8">
+			<section
+				id="features"
+				className="relative z-10 py-20 px-4 sm:px-6 lg:px-8"
+			>
 				<div className="max-w-7xl mx-auto">
 					<div className="text-center mb-16">
 						<h2 className="text-4xl font-bold text-[#0f0f0f] mb-4">
@@ -177,9 +182,9 @@ export default function LandingPage() {
 						{features.map((feature, index) => (
 							<div
 								key={index}
-								className="p-8 rounded-2xl border border-gray-100 hover:border-[#00E6B8]/30 hover:shadow-lg transition-all duration-300"
+								className="p-8 rounded-2xl border border-gray-100 z-20 bg-white hover:border-[#1877F2]/30 hover:shadow-lg transition-all duration-300"
 							>
-								<div className="w-14 h-14 bg-[#00E6B8]/10 rounded-xl flex items-center justify-center text-[#00E6B8] mb-6">
+								<div className="w-14 h-14 bg-[#1877F2]/10 rounded-xl flex items-center justify-center text-[#1877F2] mb-6">
 									{feature.icon}
 								</div>
 								<h3 className="text-xl font-bold text-[#0f0f0f] mb-3">
@@ -193,7 +198,10 @@ export default function LandingPage() {
 			</section>
 
 			{/* Product Info Section */}
-			<section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+			<section
+				id="about"
+				className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-gray-50"
+			>
 				<div className="max-w-7xl mx-auto">
 					<div className="grid lg:grid-cols-2 gap-16 items-center">
 						<div>
@@ -233,13 +241,13 @@ export default function LandingPage() {
 							</div>
 						</div>
 						<div className="relative">
-							<div className="bg-gradient-to-br from-[#00E6B8]/20 to-[#00E6B8]/5 rounded-2xl p-8">
+							<div className="bg-gradient-to-br from-[#1877F2]/20 to-[#1877F2]/5 rounded-2xl p-8">
 								<div className="bg-white rounded-xl shadow-lg p-6">
 									<div className="flex items-center justify-between mb-6">
 										<span className="text-sm font-medium text-gray-500">
 											Total Pendapatan
 										</span>
-										<span className="text-2xl font-bold text-[#00E6B8]">
+										<span className="text-2xl font-bold text-[#1877F2]">
 											+24.5%
 										</span>
 									</div>
@@ -248,7 +256,7 @@ export default function LandingPage() {
 											(height, i) => (
 												<div
 													key={i}
-													className="flex-1 bg-[#00E6B8] rounded-t-sm"
+													className="flex-1 bg-[#1877F2] rounded-t-sm"
 													style={{ height: `${height}%` }}
 												></div>
 											),
@@ -266,7 +274,10 @@ export default function LandingPage() {
 			</section>
 
 			{/* Pricing Section */}
-			<section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8">
+			<section
+				id="pricing"
+				className="relative z-10 py-20 px-4 sm:px-6 lg:px-8"
+			>
 				<div className="max-w-7xl mx-auto">
 					<div className="text-center mb-16">
 						<h2 className="text-4xl font-bold text-[#0f0f0f] mb-4">
@@ -280,20 +291,20 @@ export default function LandingPage() {
 					<div className="flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 lg:mx-0 lg:px-0">
 						{loading ? (
 							<div className="flex-none w-full lg:col-span-4 text-center py-12">
-								<div className="animate-spin w-8 h-8 border-4 border-[#00E6B8] border-t-transparent rounded-full mx-auto"></div>
+								<div className="animate-spin w-8 h-8 border-4 border-[#1877F2] border-t-transparent rounded-full mx-auto"></div>
 							</div>
 						) : (
 							plans.map((plan: Plan, index: number) => (
 								<div
 									key={index}
-									className={`flex-none w-[280px] lg:w-auto snap-center p-8 rounded-2xl border ${
+									className={`flex-none w-[280px] lg:w-auto snap-center p-8 rounded-2xl border relative ${
 										plan.popular
-											? 'border-[#00E6B8] bg-[#0f0f0f]'
+											? 'border-[#1877F2] bg-blue-gradient'
 											: 'border-gray-200 bg-white'
 									}`}
 								>
 									{plan.popular && (
-										<div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#00E6B8] text-[#0f0f0f] text-sm font-bold rounded-full">
+										<div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-[#1877F2] text-sm font-bold rounded-full">
 											Paling Populer
 										</div>
 									)}
@@ -325,7 +336,7 @@ export default function LandingPage() {
 										{plan.features.map((feature, i) => (
 											<li key={i} className="flex items-center gap-3">
 												<svg
-													className={`w-5 h-5 ${plan.popular ? 'text-[#00E6B8]' : 'text-[#00E6B8]'}`}
+													className={`w-5 h-5 ${plan.popular ? 'text-[#1877F2]' : 'text-[#1877F2]'}`}
 													fill="none"
 													viewBox="0 0 24 24"
 													stroke="currentColor"
@@ -351,7 +362,7 @@ export default function LandingPage() {
 										<Button
 											className={`w-full py-3 font-bold rounded-xl ${
 												plan.popular
-													? 'bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8]'
+													? 'bg-[#1877F2] text-white hover:bg-[#0d5bbd]'
 													: 'bg-[#0f0f0f] text-white hover:bg-gray-800'
 											}`}
 										>
@@ -366,25 +377,25 @@ export default function LandingPage() {
 			</section>
 
 			{/* CTA Section */}
-			<section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0f0f0f]">
+			<section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-blue-gradient">
 				<div className="max-w-4xl mx-auto text-center">
 					<h2 className="text-4xl font-bold text-white mb-6">
 						Siap Mengubah Bisnis Anda?
 					</h2>
-					<p className="text-xl text-gray-400 mb-10">
+					<p className="text-xl text-blue-100 mb-10">
 						Bergabunglah dengan ribuan bisnis yang sudah menggunakan Chat Nota
 						untuk mengembangkan pendapatan mereka.
 					</p>
 					<div className="flex flex-col sm:flex-row items-center justify-center gap-4">
 						<Link href="/register">
-							<Button className="px-8 py-4 bg-[#00E6B8] text-[#0f0f0f] hover:bg-[#00e6b8] font-bold text-lg rounded-xl">
+							<Button className="px-8 py-4 bg-white text-[#1877F2] hover:bg-gray-100 font-bold text-lg rounded-xl">
 								Mulai Gratis Sekarang
 							</Button>
 						</Link>
 						<Link href="/login">
 							<Button
 								variant="outline"
-								className="px-8 py-4 border-2 border-gray-600 text-white hover:border-[#00E6B8] hover:text-[#00E6B8] font-semibold text-lg rounded-xl"
+								className="px-8 py-4 border-2 border-white text-white hover:bg-white hover:text-[#1877F2] font-semibold text-lg rounded-xl"
 							>
 								Masuk
 							</Button>
@@ -393,7 +404,9 @@ export default function LandingPage() {
 				</div>
 			</section>
 
-			<Footer />
+			<div className="relative z-10">
+				<Footer />
+			</div>
 		</div>
 	)
 }

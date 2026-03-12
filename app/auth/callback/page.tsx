@@ -74,7 +74,7 @@ function AuthCallbackContent() {
           <p className="text-gray-500 mb-6">{error}</p>
           <button
             onClick={() => router.push('/login')}
-            className="inline-flex items-center justify-center px-6 py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 bg-[#1877F2] text-white font-bold rounded-lg hover:bg-[#00e6b8] transition-colors"
           >
             Kembali ke Login
           </button>
@@ -86,7 +86,7 @@ function AuthCallbackContent() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
       <div className="text-center">
-        <div className="w-12 h-12 mx-auto mb-4 border-4 border-[#00E6B8] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 mx-auto mb-4 border-4 border-[#1877F2] border-t-transparent rounded-full animate-spin"></div>
         <p className="text-gray-500">Memproses login...</p>
       </div>
     </div>
@@ -98,7 +98,7 @@ export default function AuthCallbackPage() {
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
         <div className="text-center">
-          <div className="w-12 h-12 mx-auto mb-4 border-4 border-[#00E6B8] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-12 h-12 mx-auto mb-4 border-4 border-[#1877F2] border-t-transparent rounded-full animate-spin"></div>
           <p className="text-gray-500">Memproses login...</p>
         </div>
       </div>

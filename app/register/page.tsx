@@ -9,13 +9,14 @@ import { Input } from '@/components/ui/input';
 import {
   AuthCard,
   AuthBranding,
+  AuthBrandingContent,
+  AuthBrandingFeatures,
   AuthFormContainer,
   AuthForm,
 } from '@/components/ui/auth-card';
 import Logo from '@/components/icons/Logo'
 import { useAuth } from '@/hooks/useAuth';
 import { api, ApiError } from '@/lib/api';
-import { CheckIcon } from '@/components/icons/Icons';
 
 function RegisterForm() {
   const router = useRouter();
@@ -95,34 +96,8 @@ function RegisterForm() {
   return (
 		<AuthCard>
 			<AuthBranding>
-				<div>
-					<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
-					<p className="text-gray-400 text-lg max-w-md">
-						Platform social commerce berbasis AI yang membantu Anda
-						mengidentifikasi lead dan mengelola invoice dengan mudah.
-					</p>
-				</div>
-
-				<div className="space-y-4">
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<CheckIcon className="w-4 h-4" />
-						</div>
-						<span>Deteksi lead cerdas</span>
-					</div>
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<CheckIcon className="w-4 h-4" />
-						</div>
-						<span>Generasi invoice otomatis</span>
-					</div>
-					<div className="flex items-center gap-3 text-gray-400">
-						<div className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
-							<CheckIcon className="w-4 h-4" />
-						</div>
-						<span>Analytics real-time</span>
-					</div>
-				</div>
+				<AuthBrandingContent />
+				<AuthBrandingFeatures />
 			</AuthBranding>
 
 			<AuthFormContainer>
@@ -147,7 +122,7 @@ function RegisterForm() {
 								type="text"
 								value={name}
 								onChange={(e) => setName(e.target.value)}
-								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 								placeholder="John Doe"
 								required
 							/>
@@ -161,7 +136,7 @@ function RegisterForm() {
 								type="email"
 								value={email}
 								onChange={(e) => setEmail(e.target.value)}
-								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 								placeholder="nama@perusahaan.com"
 								required
 							/>
@@ -175,7 +150,7 @@ function RegisterForm() {
 								type="password"
 								value={password}
 								onChange={(e) => setPassword(e.target.value)}
-								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#00E6B8] focus:ring-2 focus:ring-[#00E6B8]/20 transition-all"
+								className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-[#0f0f0f] font-medium focus:outline-none focus:border-[#1877F2] focus:ring-2 focus:ring-[#1877F2]/20 transition-all"
 								placeholder="••••••••"
 								required
 							/>
@@ -186,21 +161,21 @@ function RegisterForm() {
 							<Checkbox
 								checked={agreeTerms}
 								onCheckedChange={(checked) => setAgreeTerms(checked as boolean)}
-								className="w-4 h-4 mt-0.5 rounded border-gray-300 text-[#00E6B8] focus:ring-[#00E6B8]"
+								className="w-4 h-4 mt-0.5 rounded border-gray-300 text-[#1877F2] focus:ring-[#1877F2]"
 								required
 							/>
 							<span className="text-sm text-gray-500">
 								Saya setuju dengan{' '}
 								<Link
 									href="/terms"
-									className="font-semibold text-[#00E6B8] hover:underline"
+									className="font-semibold text-[#1877F2] hover:underline"
 								>
 									Ketentuan
 								</Link>{' '}
 								dan{' '}
 								<Link
 									href="/privacy"
-									className="font-semibold text-[#00E6B8] hover:underline"
+									className="font-semibold text-[#1877F2] hover:underline"
 								>
 									Kebijakan Privasi
 								</Link>
@@ -216,7 +191,7 @@ function RegisterForm() {
 						<Button
 							type="submit"
 							disabled={isProcessing}
-							className="w-full py-3 bg-[#00E6B8] text-[#0f0f0f] font-bold rounded-lg hover:bg-[#00e6b8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+							className="w-full py-3 bg-[#1877F2] text-white font-bold rounded-lg hover:bg-[#0d5bbd] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							{isProcessing ? 'Membuat akun...' : 'Buat akun'}
 						</Button>
@@ -268,7 +243,7 @@ function RegisterForm() {
 						Sudah punya akun?{' '}
 						<Link
 							href="/login"
-							className="font-semibold text-[#00E6B8] hover:underline"
+							className="font-semibold text-[#1877F2] hover:underline"
 						>
 							Masuk
 						</Link>
@@ -281,12 +256,14 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#00E6B8]"></div>
-      </div>
-    }>
-      <RegisterForm />
-    </Suspense>
-  );
+		<Suspense
+			fallback={
+				<div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
+					<div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1877F2]"></div>
+				</div>
+			}
+		>
+			<RegisterForm />
+		</Suspense>
+	)
 }

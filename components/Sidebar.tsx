@@ -108,7 +108,12 @@ export default function Sidebar() {
 						className="flex items-center gap-3"
 						onClick={closeMobileMenu}
 					>
-						<Logo width={240} height={120} color="#FFFFFF" bgColor="#0C2340" />
+						<Logo
+							width={240}
+							height={120}
+							color="#3b82f6"
+							bgColor="transparent"
+						/>
 					</Link>
 				</div>
 
@@ -133,7 +138,7 @@ export default function Sidebar() {
 									onClick={closeMobileMenu}
 									className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
 										active
-											? 'bg-[#00E6B8] text-[#0f0f0f]'
+											? 'bg-[#1877F2] text-white'
 											: 'text-gray-400 hover:bg-[#1a1a1a] hover:text-white'
 									}`}
 								>
@@ -150,7 +155,11 @@ export default function Sidebar() {
 					<div className="flex items-center gap-3 px-4 py-3">
 						<div className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center">
 							{user?.avatar ? (
-								<img src={user.avatar} alt="" className="w-10 h-10 rounded-full object-cover" />
+								<img
+									src={user.avatar}
+									alt=""
+									className="w-10 h-10 rounded-full object-cover"
+								/>
 							) : (
 								<span className="text-white font-bold text-sm">
 									{user?.firstName?.charAt(0).toUpperCase() || 'U'}
@@ -159,7 +168,9 @@ export default function Sidebar() {
 						</div>
 						<div className="flex-1 min-w-0">
 							<p className="text-white font-medium text-sm truncate">
-								{user ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Pengguna'}
+								{user
+									? `${user.firstName} ${user.lastName || ''}`.trim()
+									: 'Pengguna'}
 							</p>
 							<p className="text-gray-500 text-xs truncate">
 								{user?.email || 'Loading...'}

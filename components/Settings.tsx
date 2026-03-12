@@ -72,7 +72,7 @@ export default function Settings() {
 
 			<div className="space-y-0 max-w-2xl">
 				<Link href="/user/settings/security" className="block">
-					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer">
+					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#1877F2] hover:shadow-md transition-all cursor-pointer">
 						<div className="flex items-center gap-4">
 							<div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
 								<ShieldIcon className="w-6 h-6 text-white" />
@@ -89,7 +89,7 @@ export default function Settings() {
 				</Link>
 
 				<Link href="/user/settings/ai-confidence" className="block">
-					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
+					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#1877F2] hover:shadow-md transition-all cursor-pointer mt-3">
 						<div className="flex items-center gap-4">
 							<div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
 								<ZapIcon className="w-6 h-6 text-white" />
@@ -108,7 +108,7 @@ export default function Settings() {
 				</Link>
 
 				<Link href="/user/settings/tax-shipping" className="block">
-					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
+					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#1877F2] hover:shadow-md transition-all cursor-pointer mt-3">
 						<div className="flex items-center gap-4">
 							<div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
 								<FileTextIcon className="w-6 h-6 text-white" />
@@ -120,7 +120,7 @@ export default function Settings() {
 								</p>
 							</div>
 							<div className="flex items-center gap-2">
-								<span className="text-xs font-semibold text-[#00CC99]">
+								<span className="text-xs font-semibold text-[#1877F2]">
 									● Connected
 								</span>
 								<ChevronRightIcon className="w-5 h-5 text-gray-400" />
@@ -130,7 +130,7 @@ export default function Settings() {
 				</Link>
 
 				<Link href="/user/settings/banking" className="block">
-					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#00E6B8] hover:shadow-md transition-all cursor-pointer mt-3">
+					<div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:border-[#1877F2] hover:shadow-md transition-all cursor-pointer mt-3">
 						<div className="flex items-center gap-4">
 							<div className="w-12 h-12 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
 								<CreditCardIcon className="w-6 h-6 text-white" />
@@ -142,7 +142,7 @@ export default function Settings() {
 								</p>
 							</div>
 							<div className="flex items-center gap-2">
-								<span className="text-xs font-semibold text-[#00CC99]">
+								<span className="text-xs font-semibold text-[#1877F2]">
 									● {settings?.banking?.bankName ? 'Configured' : 'Not Set'}
 								</span>
 								<ChevronRightIcon className="w-5 h-5 text-gray-400" />
