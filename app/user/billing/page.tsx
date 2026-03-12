@@ -464,7 +464,7 @@ export default function BillingPage() {
 						<div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
 							<div className="flex items-center gap-4">
 								<div className="w-14 h-14 bg-[#0f0f0f] rounded-xl flex items-center justify-center">
-									<CreditCard className="w-7 h-7 text-[#1877F2]" />
+									<CreditCard className="w-7 h-7 text-white" />
 								</div>
 								<div>
 									<div className="flex items-center gap-2">
@@ -687,7 +687,7 @@ export default function BillingPage() {
 									className={`w-full ${
 										plan.popular
 											? 'bg-[#1877F2] text-white hover:bg-[#0d5bbd]'
-											: 'bg-[#0f0f0f] text-white hover:bg-[#1a1a1a]'
+											: 'bg-[#00E6B8] text-[#0C2340] hover:bg-[#00d1a8]'
 									}`}
 									disabled={isCurrentPlan || isLoadingAction}
 									onClick={() => {

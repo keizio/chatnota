@@ -56,7 +56,7 @@ export default function Header() {
 							href={item.href}
 							className={`px-4 py-2 text-sm font-bold rounded-[4px] transition-all duration-200 ${
 								currentScreen === item.id
-									? 'bg-primary text-secondary'
+									? 'bg-primary text-primary-foreground'
 									: 'text-text-secondary hover:bg-surface active:scale-95'
 							}`}
 						>

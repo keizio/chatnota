@@ -151,7 +151,7 @@ export default function InvoiceDetail() {
       <button
         onClick={handleResendLink}
         disabled={isResending}
-        className="w-full bg-primary text-secondary font-bold py-4 px-6 rounded-[4px] transition-all duration-200 hover:bg-primary-dark active:scale-95 disabled:opacity-50 text-base flex items-center justify-center gap-3"
+        className="w-full bg-primary text-primary-foreground font-bold py-4 px-6 rounded-[4px] transition-all duration-200 hover:bg-primary-dark active:scale-95 disabled:opacity-50 text-base flex items-center justify-center gap-3"
       >
         {isResending ? (
           <>
