@@ -180,7 +180,7 @@ function ChatBubble({ message }: { message: Message }) {
 				className={cn(
 					'max-w-[80%] px-4 py-3 rounded-2xl text-sm shadow-sm',
 					message.sender === 'user'
-						? 'bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-gray-900 font-medium rounded-br-md'
+						? 'bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-white font-medium rounded-br-md'
 						: 'bg-white border border-gray-100 text-gray-800 rounded-bl-md',
 				)}
 			>
@@ -188,7 +188,7 @@ function ChatBubble({ message }: { message: Message }) {
 				<p
 					className={cn(
 						'text-[10px] mt-1.5 opacity-70',
-						message.sender === 'user' ? 'text-gray-900/70' : 'text-gray-400',
+						message.sender === 'user' ? 'text-white/70' : 'text-gray-400',
 					)}
 				>
 					{message.timestamp}
@@ -486,7 +486,7 @@ export default function SocialInbox() {
 									<Button
 										size="sm"
 										onClick={handleApproveInvoice}
-										className="bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-gray-900 font-semibold hover:shadow-lg hover:shadow-[#1877F2]/25 transition-all"
+										className="bg-gradient-to-r from-[#1877F2] to-[#0d5bbd] text-white font-semibold hover:shadow-lg hover:shadow-[#1877F2]/25 transition-all"
 									>
 										Tinjau Invoice
 									</Button>

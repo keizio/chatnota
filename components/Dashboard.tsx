@@ -546,7 +546,7 @@ export default function Dashboard() {
 											{lead.message || 'No message'}
 										</p>
 										<div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-											<span className="text-xs font-semibold text-[#1877F2] uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
+											<span className="text-xs font-semibold text-white uppercase tracking-wider bg-[#0f0f0f] px-2 py-1 rounded">
 												{lead.intent || lead.status || 'new'}
 											</span>
 											<span className="text-xs text-gray-400">
