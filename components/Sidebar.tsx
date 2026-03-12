@@ -79,7 +79,7 @@ export default function Sidebar() {
 			{/* Mobile Menu Button */}
 			<button
 				onClick={() => setIsMobileMenuOpen(true)}
-				className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-[#0f0f0f] rounded-lg text-white"
+				className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-gradient-to-br from-[#0C2340] to-[#1a3a5c] rounded-lg text-white"
 			>
 				<MenuIcon className="w-6 h-6" />
 			</button>
@@ -95,14 +95,14 @@ export default function Sidebar() {
 			{/* Sidebar */}
 			<aside
 				className={`
-        fixed top-0 left-0 z-50 h-screen bg-[#0f0f0f] flex flex-col transition-transform duration-300 ease-in-out
+        fixed top-0 left-0 z-50 h-screen bg-gradient-to-b from-[#0C2340] via-[#0d2847] to-[#0C2340] flex flex-col transition-transform duration-300 ease-in-out
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
         lg:translate-x-0
         w-64
       `}
 			>
 				{/* Logo */}
-				<div className="p-6 border-b border-[#1a1a1a]">
+				<div className="p-6 border-b border-white/10">
 					<Link
 						href="/user"
 						className="flex items-center gap-3"
@@ -120,7 +120,7 @@ export default function Sidebar() {
 				{/* Close Button (Mobile) */}
 				<button
 					onClick={closeMobileMenu}
-					className="lg:hidden absolute top-4 right-4 p-2 text-gray-400 hover:text-white"
+					className="lg:hidden absolute top-4 right-4 p-2 text-gray-300 hover:text-[#00E6B8]"
 				>
 					<XIcon className="w-6 h-6" />
 				</button>
@@ -138,8 +138,8 @@ export default function Sidebar() {
 									onClick={closeMobileMenu}
 									className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
 										active
-											? 'bg-[#1877F2] text-white'
-											: 'text-gray-400 hover:bg-[#1a1a1a] hover:text-white'
+											? 'bg-gradient-to-r from-[#00E6B8]/20 to-[#00E6B8]/10 text-[#00E6B8] border-l-2 border-[#00E6B8]'
+											: 'text-gray-300 hover:bg-white/10 hover:text-white'
 									}`}
 								>
 									{item.icon}
@@ -151,9 +151,9 @@ export default function Sidebar() {
 				</nav>
 
 				{/* User Section */}
-				<div className="p-4 border-t border-[#1a1a1a]">
+				<div className="p-4 border-t border-white/10">
 					<div className="flex items-center gap-3 px-4 py-3">
-						<div className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center">
+						<div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
 							{user?.avatar ? (
 								<img
 									src={user.avatar}
@@ -172,13 +172,13 @@ export default function Sidebar() {
 									? `${user.firstName} ${user.lastName || ''}`.trim()
 									: 'Pengguna'}
 							</p>
-							<p className="text-gray-500 text-xs truncate">
+							<p className="text-gray-400 text-xs truncate">
 								{user?.email || 'Loading...'}
 							</p>
 						</div>
 						<button
 							onClick={handleLogout}
-							className="text-gray-500 hover:text-white transition-colors"
+							className="text-gray-400 hover:text-[#00E6B8] transition-colors"
 							title="Logout"
 						>
 							<LogoutIcon />

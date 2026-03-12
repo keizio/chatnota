@@ -2,7 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { InstagramIcon, WhatsAppIcon, TwitterIcon } from '@/components/icons/SocialIcons';
+import {
+	InstagramIcon,
+	WhatsAppIcon,
+	TwitterIcon,
+	FacebookIcon,
+	TikTokIcon,
+} from '@/components/icons/SocialIcons'
 import { StripeIcon, QuickBooksIcon } from '@/components/icons/Icons';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -42,13 +48,15 @@ const PlatformIcon = ({
   integration, 
   onConnect, 
   onDisconnect,
-  loading 
+  loading,
+  size 
 }: { 
   platform: Platform; 
   integration?: Integration;
   onConnect?: () => void; 
   onDisconnect?: () => void;
-  loading?: boolean 
+  loading?: boolean;
+  size?: 'sm' | 'md' | 'lg'
 }) => {
   const isConnected = integration?.status === 'connected';
   const hasError = integration?.status === 'error';
@@ -58,8 +66,14 @@ const PlatformIcon = ({
   const connectedDisabledClasses = 'bg-muted text-muted-foreground cursor-not-allowed';
   const disconnectedClasses = 'bg-muted text-muted-foreground';
   
-  const iconSize = platform.category === 'social' ? 'w-16 h-16' : 'w-12 h-12';
-  const loadingSize = platform.category === 'social' ? 'w-16 h-16' : 'w-12 h-12';
+  const getSizeClass = () => {
+    if (size === 'sm') return 'w-16 h-16';
+    if (size === 'lg') return 'w-32 h-32';
+    return platform.category === 'social' ? 'w-24 h-24' : 'w-20 h-20';
+  };
+  
+  const iconSize = getSizeClass();
+  const loadingSize = iconSize;
   
   const iconClasses = isConnected 
     ? (loading ? connectedDisabledClasses : connectedClasses)
@@ -74,7 +88,9 @@ const PlatformIcon = ({
       case 'twitter':
         return <TwitterIcon className={iconSize} />;
       case 'facebook':
-        return <svg className={iconSize} viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>;
+        return  <FacebookIcon className={iconSize} />;
+      case 'tiktok':
+        return <TikTokIcon className={iconSize} />;
       case 'stripe':
         return <StripeIcon className={iconSize} />;
       case 'quickbooks':
@@ -196,181 +212,244 @@ export default function Integrations() {
   };
 
   return (
-    <main className="p-6 lg:p-8 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Integrasi</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">
-          Kelola platform dan sumber data yang terhubung
-        </p>
-      </div>
+		<main className="p-6 lg:p-8 space-y-6">
+			<div>
+				<h1 className="text-2xl font-bold">Integrasi</h1>
+				<p className="text-sm text-muted-foreground mt-0.5">
+					Kelola platform dan sumber data yang terhubung
+				</p>
+			</div>
 
-      <div className="bg-primary text-primary-foreground rounded-xl p-5 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-2.5 h-2.5 bg-primary-foreground rounded-full animate-pulse"></div>
-            <div>
-              <p className="font-semibold text-sm">Status Sinkronisasi: Aktif</p>
-              <p className="text-xs opacity-80">Terakhir disinkronkan beberapa menit lalu</p>
-            </div>
-          </div>
-          <div className="text-sm font-semibold">
-            {connectedCount}/{defaultPlatforms.length} Terhubung
-          </div>
-        </div>
-      </div>
+			<div className="bg-primary text-white rounded-xl p-5 shadow-sm">
+				<div className="flex items-center justify-between">
+					<div className="flex items-center gap-3">
+						<div className="w-2.5 h-2.5 bg-primary-foreground rounded-full animate-pulse"></div>
+						<div>
+							<p className="font-semibold text-sm">
+								Status Sinkronisasi: Aktif
+							</p>
+							<p className="text-xs opacity-80">
+								Terakhir disinkronkan beberapa menit lalu
+							</p>
+						</div>
+					</div>
+					<div className="text-sm font-semibold">
+						{connectedCount}/{defaultPlatforms.length} Terhubung
+					</div>
+				</div>
+			</div>
 
-      <div className="space-y-8">
-        <section>
-          <h2 className="text-lg font-semibold mb-4">Saluran Sosial & Penjualan</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-            {defaultPlatforms
-              .filter(p => p.category === 'social')
-              .map(platform => {
-                const integration = getIntegration(platform.id);
-                const statusColors = getStatusColor(integration?.status || 'disconnected');
-                return (
-                  <div key={platform.id} className="flex flex-col items-center gap-3">
-                    <PlatformIcon 
-                      platform={platform} 
-                      integration={integration}
-                      onConnect={() => handleConnect(platform.id)}
-                      onDisconnect={() => handleDisconnect(platform.id)}
-                      loading={loading[platform.id]}
-                    />
-                    <div className="text-center">
-                      <p className="text-sm font-medium">{platform.name}</p>
-                      <div className={cn('flex items-center justify-center gap-1 mt-1', statusColors.text)}>
-                        {integration?.status === 'connected' ? (
-                          <CheckCircleIcon className="w-3 h-3" />
-                        ) : integration?.status === 'error' ? (
-                          <AlertCircleIcon className="w-3 h-3" />
-                        ) : (
-                          <XCircleIcon className="w-3 h-3" />
-                        )}
-                        <p className="text-xs font-semibold tracking-wider">
-                          {getStatusLabel(integration?.status || 'disconnected')}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-          </div>
-        </section>
+			<div className="space-y-8">
+				<section>
+					<h2 className="text-lg font-semibold mb-4">
+						Saluran Sosial & Penjualan
+					</h2>
+					<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+						{defaultPlatforms
+							.filter((p) => p.category === 'social')
+							.map((platform) => {
+								const integration = getIntegration(platform.id)
+								const statusColors = getStatusColor(
+									integration?.status || 'disconnected',
+								)
+								return (
+									<div
+										key={platform.id}
+										className="flex flex-col items-center gap-3"
+									>
+										<span
+											className={cn(
+												'text-black',
+												integration?.status === 'connected' && 'text-white',
+											)}
+										>
+											<PlatformIcon
+												platform={platform}
+												integration={integration}
+												onConnect={() => handleConnect(platform.id)}
+												onDisconnect={() => handleDisconnect(platform.id)}
+												loading={loading[platform.id]}
+											/>
+										</span>
+										<div className="text-center">
+											<p className="text-sm font-medium">{platform.name}</p>
+											<div
+												className={cn(
+													'flex items-center justify-center gap-1 mt-1',
+													statusColors.text,
+												)}
+											>
+												<p className="text-xs font-semibold tracking-wider">
+													{getStatusLabel(
+														integration?.status || 'disconnected',
+													)}
+												</p>
+											</div>
+										</div>
+									</div>
+								)
+							})}
+					</div>
+				</section>
 
-        <section>
-          <h2 className="text-lg font-semibold mb-4">Pembayaran & Tagihan</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-            {defaultPlatforms
-              .filter(p => p.category === 'payment')
-              .map(platform => {
-                const integration = getIntegration(platform.id);
-                const statusColors = getStatusColor(integration?.status || 'disconnected');
-                return (
-                  <div key={platform.id} className="flex flex-col items-center gap-3">
-                    <PlatformIcon 
-                      platform={platform} 
-                      integration={integration}
-                      onConnect={() => handleConnect(platform.id)}
-                      onDisconnect={() => handleDisconnect(platform.id)}
-                      loading={loading[platform.id]}
-                    />
-                    <div className="text-center">
-                      <p className="text-sm font-medium">{platform.name}</p>
-                      <div className={cn('flex items-center justify-center gap-1 mt-1', statusColors.text)}>
-                        {integration?.status === 'connected' ? (
-                          <CheckCircleIcon className="w-3 h-3" />
-                        ) : integration?.status === 'error' ? (
-                          <AlertCircleIcon className="w-3 h-3" />
-                        ) : (
-                          <XCircleIcon className="w-3 h-3" />
-                        )}
-                        <p className="text-xs font-semibold tracking-wider">
-                          {getStatusLabel(integration?.status || 'disconnected')}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-          </div>
-        </section>
+				<section>
+					<h2 className="text-lg font-semibold mb-4">Pembayaran & Tagihan</h2>
+					<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+						{defaultPlatforms
+							.filter((p) => p.category === 'payment')
+							.map((platform) => {
+								const integration = getIntegration(platform.id)
+								const statusColors = getStatusColor(
+									integration?.status || 'disconnected',
+								)
+								return (
+									<div
+										key={platform.id}
+										className="flex flex-col items-center gap-3"
+									>
+										<PlatformIcon
+											platform={platform}
+											integration={integration}
+											onConnect={() => handleConnect(platform.id)}
+											onDisconnect={() => handleDisconnect(platform.id)}
+											loading={loading[platform.id]}
+										/>
+										<div className="text-center">
+											<p className="text-sm font-medium">{platform.name}</p>
+											<div
+												className={cn(
+													'flex items-center justify-center gap-1 mt-1',
+													statusColors.text,
+												)}
+											>
+												{integration?.status === 'connected' ? (
+													<CheckCircleIcon className="w-3 h-3" />
+												) : integration?.status === 'error' ? (
+													<AlertCircleIcon className="w-3 h-3" />
+												) : (
+													<XCircleIcon className="w-3 h-3" />
+												)}
+												<p className="text-xs font-semibold tracking-wider">
+													{getStatusLabel(
+														integration?.status || 'disconnected',
+													)}
+												</p>
+											</div>
+										</div>
+									</div>
+								)
+							})}
+					</div>
+				</section>
 
-        <section>
-          <h2 className="text-lg font-semibold mb-4">Akuntansi & Keuangan</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-            {defaultPlatforms
-              .filter(p => p.category === 'accounting')
-              .map(platform => {
-                const integration = getIntegration(platform.id);
-                const statusColors = getStatusColor(integration?.status || 'disconnected');
-                return (
-                  <div key={platform.id} className="flex flex-col items-center gap-3">
-                    <PlatformIcon 
-                      platform={platform} 
-                      integration={integration}
-                      onConnect={() => handleConnect(platform.id)}
-                      onDisconnect={() => handleDisconnect(platform.id)}
-                      loading={loading[platform.id]}
-                    />
-                    <div className="text-center">
-                      <p className="text-sm font-medium">{platform.name}</p>
-                      <div className={cn('flex items-center justify-center gap-1 mt-1', statusColors.text)}>
-                        {integration?.status === 'connected' ? (
-                          <CheckCircleIcon className="w-3 h-3" />
-                        ) : integration?.status === 'error' ? (
-                          <AlertCircleIcon className="w-3 h-3" />
-                        ) : (
-                          <XCircleIcon className="w-3 h-3" />
-                        )}
-                        <p className="text-xs font-semibold tracking-wider">
-                          {getStatusLabel(integration?.status || 'disconnected')}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-          </div>
-        </section>
-      </div>
+				<section>
+					<h2 className="text-lg font-semibold mb-4">Akuntansi & Keuangan</h2>
+					<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+						{defaultPlatforms
+							.filter((p) => p.category === 'accounting')
+							.map((platform) => {
+								const integration = getIntegration(platform.id)
+								const statusColors = getStatusColor(
+									integration?.status || 'disconnected',
+								)
+								return (
+									<div
+										key={platform.id}
+										className="flex flex-col items-center gap-3"
+									>
+										<PlatformIcon
+											platform={platform}
+											integration={integration}
+											onConnect={() => handleConnect(platform.id)}
+											onDisconnect={() => handleDisconnect(platform.id)}
+											loading={loading[platform.id]}
+										/>
+										<div className="text-center">
+											<p className="text-sm font-medium">{platform.name}</p>
+											<div
+												className={cn(
+													'flex items-center justify-center gap-1 mt-1',
+													statusColors.text,
+												)}
+											>
+												{integration?.status === 'connected' ? (
+													<CheckCircleIcon className="w-3 h-3" />
+												) : integration?.status === 'error' ? (
+													<AlertCircleIcon className="w-3 h-3" />
+												) : (
+													<XCircleIcon className="w-3 h-3" />
+												)}
+												<p className="text-xs font-semibold tracking-wider">
+													{getStatusLabel(
+														integration?.status || 'disconnected',
+													)}
+												</p>
+											</div>
+										</div>
+									</div>
+								)
+							})}
+					</div>
+				</section>
+			</div>
 
-      <footer className="border-t border-border pt-6 mt-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div>
-            <p className="font-semibold mb-1">Keamanan Data</p>
-            <p className="text-muted-foreground">Semua koneksi menggunakan enkripsi OAuth 2.0 standar industri</p>
-          </div>
-          <div>
-            <p className="font-semibold mb-1">Sinkronisasi Otomatis</p>
-            <p className="text-muted-foreground">Data disinkronkan setiap 5 menit secara otomatis</p>
-          </div>
-          <div>
-            <p className="font-semibold mb-1">Dukungan</p>
-            <p className="text-muted-foreground">Butuh bantuan? Hubungi tim integrasi kami</p>
-          </div>
-        </div>
-      </footer>
+			<footer className="border-t border-border pt-6 mt-12">
+				<div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+					<div>
+						<p className="font-semibold mb-1">Keamanan Data</p>
+						<p className="text-muted-foreground">
+							Semua koneksi menggunakan enkripsi OAuth 2.0 standar industri
+						</p>
+					</div>
+					<div>
+						<p className="font-semibold mb-1">Sinkronisasi Otomatis</p>
+						<p className="text-muted-foreground">
+							Data disinkronkan setiap 5 menit secara otomatis
+						</p>
+					</div>
+					<div>
+						<p className="font-semibold mb-1">Dukungan</p>
+						<p className="text-muted-foreground">
+							Butuh bantuan? Hubungi tim integrasi kami
+						</p>
+					</div>
+				</div>
+			</footer>
 
-      <Dialog open={disconnectDialog.open} onOpenChange={(open) => setDisconnectDialog({ open, platformId: null, platformName: '' })}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Putus Koneksi</DialogTitle>
-            <DialogDescription>
-              Apakah Anda yakin ingin memutuskan koneksi dengan {disconnectDialog.platformName}? 
-              Anda perlu menghubungkan kembali untuk menggunakan fitur ini.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDisconnectDialog({ open: false, platformId: null, platformName: '' })}>
-              Batal
-            </Button>
-            <Button variant="destructive" onClick={confirmDisconnect}>
-              Putus Koneksi
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </main>
-  );
+			<Dialog
+				open={disconnectDialog.open}
+				onOpenChange={(open) =>
+					setDisconnectDialog({ open, platformId: null, platformName: '' })
+				}
+			>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Putus Koneksi</DialogTitle>
+						<DialogDescription>
+							Apakah Anda yakin ingin memutuskan koneksi dengan{' '}
+							{disconnectDialog.platformName}? Anda perlu menghubungkan kembali
+							untuk menggunakan fitur ini.
+						</DialogDescription>
+					</DialogHeader>
+					<DialogFooter>
+						<Button
+							variant="outline"
+							onClick={() =>
+								setDisconnectDialog({
+									open: false,
+									platformId: null,
+									platformName: '',
+								})
+							}
+						>
+							Batal
+						</Button>
+						<Button variant="destructive" onClick={confirmDisconnect}>
+							Putus Koneksi
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+		</main>
+	)
 }
